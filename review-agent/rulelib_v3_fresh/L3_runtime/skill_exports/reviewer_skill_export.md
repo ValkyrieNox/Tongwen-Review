@@ -1,0 +1,1688 @@
+# Skill Export
+
+This runtime export is generated automatically from L2 and should not be edited by hand.
+
+## Angle 01 — Naming And Identifiers
+
+- `must` `documentation` `00d3478ea08a1ecd7a` — ' Suffix on Lemmas: Document the Semantic Relationship When a lemma name ends with ' (prime), the docstring must explain how the primed lemma relates to the unprimed version.
+- `must` `naming` `0a3f51240fe64f63e4` — Audit Mechanical Renames for Semantic Drift Bulk rename passes must be followed by statement-level checks.
+- `must` `general` `8662295da836657ee5` — Capitalization | Category | Convention | Example | |----------|------------|---------| | Props (predicates, Type*) | snake_case | Set.Subsingleton | | Types / Sort | UpperCamelCase | Set.Union, QuotientGroup | | Functions returning Props |…
+- `must` `module` `4b71abdc5db6775cb7` — Centralize Shared Utility Imports Move commonly-used utility imports (e.g., Mathport.Rename, Tactic.SimpTrace) into a single low-level file (e.g., Logic.Basic) to keep leaf files clean.
+- `must` `naming` `c6f03c7c51b34eb3bf` — Disambiguate Near-Duplicate Names Declarations with the same purpose but different types/arity must use a disambiguating suffix (e.g., prime or type token).
+- `must` `naming` `bced7f8bfb6385e3f1` — Do Not Expose Mathport Artifact Suffixes in New Names Names like _x / ₓ are migration artifacts.
+- `must` `module` `fb2d067f9853d2cc46` — End Foo Matches namespace Foo When closing a namespace, the end must match the namespace name.
+- `must` `naming` `2bb720016e7d99770d` — Explicit Universe Name u Over Type* When a universe must be explicit, use the named form u rather than Type*.
+- `must` `naming` `032e83b27abf59c8fe` — Match cast_eq_zero Naming with cast Prefix for New Lemmas When adding a new lemma about casting a natural number to a ring, use the cast prefix to match cast_eq_zero.
+- `must` `naming` `c2fef78a020f8305ac` — Name explicit instances with the `inst` prefix If an instance needs an explicit name, start it with `inst...`, and do not use `inst` for non-instances.
+- `must` `naming` `d95fa80072c63047fa` — Names Must Match Behavior A command's name must accurately reflect its operational semantics.
+- `must` `instance` `13127acb3479ab5028` — No .carrier; Use Coercion to Set Instead Never use .carrier to access the underlying set of a structure — use the coercion to Set instead.
+- `must` `naming` `935ff2c7fcdcf6ba40` — Of_lt Suffix for Strict Inequality Variants Strict inequality variants of lemmas should use the of_lt suffix, following the established le_of_lt / of_lt naming symmetry.
+- `must` `naming` `4634abbb0697124062` — Protect Function.Commute to Avoid Ambiguous Overloads When Function.Commute is opened alongside a local Commute instance, name clashes arise.
+- `must` `naming` `f1c417daaac9647462` — Recursor Hypothesis Names Must Match Constructor Semantics When refactoring custom recursors and induction helpers, use branch names that match the actual constructor behavior.
+- `must` `naming` `d7296f1e38e67d3d65` — Terminology Must Be Technically Correct Names must not imply a concept stronger than what the code actually implements.
+- `must` `naming` `b3f63559d2dab2a662` — Type Variable Letters Must Match Actual Structure Binder letters should reflect the structure available on that type, not a nearby naming habit.
+- `must` `instance` `4ba649efd6885f23d6` — Universe Polymorphism for Typeclass-Directed Definitions When a definition is directed by a typeclass (e.g., Arity), universe polymorphism may be needed for it to work as a drop-in replacement.
+- `must` `documentation` `d591e20704aa678a9f` — Use Backticks for Lean Identifiers in Docstrings When referencing a Lean identifier in a docstring, wrap it in backticks so it renders as code and links correctly in generated docs.
+- `must` `naming` `a14a8596529693cbc3` — Use `_iff` only for actual `↔` lemmas If the statement is an equivalence, use an `_iff` name; if it is not, do not.
+- `must` `naming` `0d4683ea1b39260d3f` — Use `comp` consistently for composition lemmas If a statement is about composition, include `comp` in the name and place it to reflect the composition order in the statement.
+- `must` `naming` `22fe58518a921d6b80` — Use established category names and abbreviations For bundled categories, use the standard short name if one already exists (`Grp`, `Ring`, `Top`, ...); otherwise use the structure name with `Cat`.
+- `must` `naming` `12f23834e190b7b0ec` — Use words like `zero`, `one`, `top`, and `bot` in names Prefer identifier words over numerals or symbols in declaration names, such as `map_zero`, `pow_two`, and `eq_top_iff`.
+- `should` `notation` `8c2ac9ee4530238091` — (α := αᵒᵈ) Dual View Trick When a structure needs a dual view without a separate definition, use the (α := αᵒᵈ) syntax to get the dual type without additional definitions.
+- `should` `general` `18a799386c4de01b6b` — A ≠ 1 over 1 < a for Composable Inequality Use a ≠ 1 over 1 < a for composable inequality (use .ne' accessor).
+- `should` `review_process` `c85b53fc4f5fa27364` — Abbrev Over structure for Thin Wrapper Types When a definition is just a thin wrapper around another type (especially for category theory IsKan over Limits.IsInitial), prefer abbrev to avoid forcing structure nesting on users.
+- `should` `naming` `982cd6ef4f572535a0` — Acronym Token Normalization When a compound identifier starts with an acronym, lowercase the acronym as a single token.
+- `should` `naming` `f35a165edd71c18229` — Alias ⟨_, Name⟩ for Forward Direction of _iff Lemmas When attaching a canonical name to the forward direction of an _iff lemma, use alias ⟨_, Name⟩ := iff_lemma.
+- `should` `naming` `0f17a037a13dfd1b7b` — Avoid .1/.2 Projection Notation — Use Full Field Names
+- `should` `rewrite` `58849143812f6ea7c8` — Avoid Unnecessary Lambdas in Theorem Statements Intended for Rewriting Do not include unnecessary fun lambdas in theorem statements that are meant to serve as rewrite rules.
+- `should` `notation` `27c5ee6f14e0ef8857` — Avoid Using Backtick Code Blocks for Non-Lean Content Use backtick code blocks only for Lean code.
+- `should` `proof` `26069aeee8314a26d4` — Bif for Bool-Result Conditionals; if for Propositions Use bif when the result type is Bool; use if for propositions.
+- `should` `naming` `a30383ce0f5085d305` — CommMul / AddCommMul for Commutative Multiplicative/Additive Structures For commutative multiplicative and additive structures, prefer CommMul and AddCommMul as the canonical names.
+- `should` `naming` `ef03d8bd183124345e` — Constructor Naming: Of Preferred over From For constructor-style definitions that build a structure from data, prefer of_* naming over from_*.
+- `should` `statement` `4185d71b6363462bde` — Counter-example from PR 6051: A lemma named rank_mul_isUnit_eq_rank was corrected to rank_mul_eq_right_of_isUnit_det because the IsUnit hypothesis belongs after _of_.
+- `should` `naming` `15f6253c9088bae358` — Distinct Names for Distinct Commands If two commands differ by only one character, rename one to avoid user confusion.
+- `should` `naming` `9a2ece69d45eb1bb4a` — Distinguish `_inj` from `_injective`, and similarly for surjectivity Use `foo_inj` for lemmas of the form `foo a = foo b ↔ a = b`, and `foo_injective` for lemmas concluding `Function.Injective foo`.
+- `should` `naming` `c710f9d8c2accbb050` — Distinguish equivalences from categorical isomorphisms Use `equiv` for equivalences (`α ≃ β`) and `iso` for categorical isomorphisms (`X ≅ Y`).
+- `should` `naming` `cd61eb2598bbd239e1` — Do not distinguish public names only by case or a trailing underscore Avoid identifiers whose only difference is capitalization, and do not use trailing `_` in public names.
+- `should` `module` `7b0f429ffcccd20387` — Do not repeat the namespace inside the identifier Inside `namespace Foo`, write `bar`, not `fooBar` or `FooBar`, unless extra disambiguation is genuinely necessary.
+- `should` `naming` `e2f0be566b3276fc39` — Do not use underscores in definition names Name definitions in `lowerCamelCase`, not `snake_case`.
+- `should` `documentation` `811bd19debac101a07` — Docstrings for Non-Obvious Lemma Statements Lemmas with non-obvious or unusual statements should have docstrings explaining their meaning.
+- `should` `general` `0b5b3ab01b45ee2e76` — Don't Use "volume" When No Volume Measure Is Involved
+- `should` `module` `32e9fc730bac5f63a3` — Dots for Namespaces Use dots to indicate namespace hierarchy: → Group.inverse_injective not inverse_injective_group
+- `should` `naming` `95789492bb7e367787` — Drop Implicits in Names Don't include implicit variables (α, β, γ) in lemma names.
+- `should` `naming` `94666245911a7a79e9` — Established Algebra Names Are Preferred Use canonical distributivity names over directional variants.
+- `should` `notation` `08e5c0663f389fe080` — Explicit (s : Set α) Annotation in Proof Terms When declaring proof terms with set variables, use explicit type annotations for clarity.
+- `should` `module` `458d48b9efd24ecda2` — Filenames Start with Capital Letter File names follow Lean convention of starting with a capital letter.
+- `should` `naming` `1c6083ae03155f2d6a` — For generic types a, b, c, ...
+- `should` `tactic` `7566fe69660710a20f` — Greek Letters as Type Parameters Can Mislead When Types Carry Additional Structure When a type variable appears in a context where the type has additional structure (e.g., topological spaces, measurable spaces), prefer named variables like…
+- `should` `module` `3558f727769636e8c4` — Include Domain Tokens in Broad Lemma Families When a name shape could plausibly belong to many domains, include the owning domain token for discoverability.
+- `should` `module` `98dea86d8a3706a69d` — Inclusion for Subalgebra/Submodule Embeddings When defining the embedding map from a subalgebra (or submodule) to its parent, use the name inclusion (not ofLe).
+- `should` `naming` `8007f470dec9b15c71` — Inequality naming: Use le/lt (not ge/gt) for first occurrence of ≤/< Use ge/gt to indicate arguments are swapped
+- `should` `naming` `8f0517c6224c74ee27` — Keep Abbreviation Tokens Lowercase in snake_case Names aemeasurable_withDensity_ennreal_iff, ae_withDensity_iff_ae_restrict Do not aEMeasurable_withDensity_eNNReal_iff or mixed-case abbreviation tokens inside snake_case names
+- `should` `naming` `a9c2f85ac6e438dac5` — Keep Backward-Compatible Aliases When Compressing Long Names Rename cleanups that shorten unwieldy names should preserve migration paths when old names are still useful and not dangerously ambiguous.
+- `should` `instance` `617e418ee584859dcf` — Keep Cardinality Lemma Families on One API Surface Use Nat.card names with [Finite α] for new generalized cardinality lemmas, and keep Fintype.card names for explicitly fintype-level lemmas.
+- `should` `instance` `9a8b0fee317d00cd53` — Keep Coercion Lemma Families Complete Add the basic companion lemmas (coe_one, coe_mul, coe_pow, coe_zpow, and direct-coercion compatibility lemmas) together when introducing a new coercion path.
+- `should` `naming` `48654a760620f22123` — Keep Established Mixed-Case API Tokens Inside snake_case Names When an API family already uses mixed-case tokens, preserve those tokens in new declarations.
+- `should` `naming` `8ff683ddedf87ee41e` — Keep Instance-Name Token Families Consistent in Mechanical Renames When renaming a core naming family (for example FunLike → DFunLike), keep instance-name token style consistent across the sweep.
+- `should` `module` `a29faf20e615b35dd8` — Keep Potentially Ambiguous Names Qualified When unqualifying names would make semantics depend on local open context, keep explicit qualification.
+- `should` `naming` `bbcec6e74022a2d173` — Keep generated names sensible When using `@[simps]`, `@[ext]`, `@[mk_iff]`, `@[to_additive]`, instance generation, or similar automation, choose source names so the generated declarations are conventional and informative.
+- `should` `naming` `34ee1d8ce1c714e144` — Keep tactic, elaborator, syntax, and command names descriptive and non-conflicting Name tactics and elaborators by behavior and scope, mirroring analogous existing tools.
+- `should` `naming` `d4119994b7c6a14b5e` — Lean 4 Monad Operation Names Use pure When porting Lean 3 code, use Lean 4 monad-operation terminology.
+- `should` `general` `be0c9a48e52eb41b66` — LeftInverse over RightInverse for Injectivity LeftInverse is more idiomatic than RightInverse for proving injectivity — RightInverse.injective is a wrapper.
+- `should` `naming` `097200fee409711979` — Mark protected on Single-Letter and Subscripted Names Single-letter theorem/definition names (especially those using Greek letters) and names with subscripts should be marked protected to avoid naming conflicts when the same letter is used…
+- `should` `naming` `2b7a387a138c91499f` — Match local naming conventions Choose declaration names that follow the patterns already used nearby and in the target namespace.
+- `should` `proof` `7c9767357ae76683f7` — Mathlib Style Guide for Lean 4 Quick reference for mathlib style conventions when writing Lean 4 proofs.
+- `should` `statement` `d6d586e71a0e7f5c0b` — Measure_{norm_,}{ge,gt}_lt_top Distinction for Norm vs Raw Value When the same measure-of-level-set relation holds for both raw values and norm values, use measure_norm_{ge,gt}_lt_top for the norm version to distinguish from the raw measur…
+- `should` `naming` `8af80b7d5533643ed9` — MulEquiv/ofMulEquiv for Group Representation Maps When defining the canonical isomorphism between a group and a presented group, prefer mulEquiv and ofMulEquiv over repr/ofRepr.
+- `should` `general` `94f81c53898097d69e` — N+1 over n.succ for Consistency Prefer n+1 over n.succ for consistency with surrounding code.
+- `should` `naming` `1bc478cb528c224eef` — Name Lemmas After the Conclusion, Not the Hypothesis When a lemma's conclusion mentions a concept X and its hypothesis mentions an intermediate projection Y, name the lemma X_of_Y, not Y_X.
+- `should` `module` `b7a3c5379bf7416776` — Name `Tendsto` lemmas with `tendsto_...` when that is the main content For lemmas whose main content is a `Tendsto` statement, prefer a `tendsto_...` prefix unless an established namespace method is better.
+- `should` `naming` `a82415ac10b702c307` — Name and State Coercion Lemmas on Coercions, Not Projections Public lemmas about hom-like objects should be phrased in terms of coercions/application, not internal projections like .toFun.
+- `should` `naming` `3f5aee8f57be021828` — Name lemmas from outermost to innermost structure When naming lemmas after expressions, follow the application structure from outermost to innermost, typically left-to-right.
+- `should` `naming` `aa4c3b548f4b3d775a` — Name the General Form with Base Name; Specialized Versions Get Suffixes When multiple versions of a lemma exist (e.g., sum_subgroup_pow_eq_zero for general and specific fields), keep the base name for the most general form and suffix the s…
+- `should` `naming` `60229c9062dcc58236` — Named Instances: inst Prefix for Manually Named Instances When naming an instance manually (not auto-generated), use inst prefix.
+- `should` `naming` `bcad0e44cc434c02b9` — Nat.cast over Int.ofNat in Names Use Nat.cast in lemma names (the surface API) even when Int.ofNat appears internally.
+- `should` `review_process` `0fece3b77fbec82a4b` — NeZero n over n+1 When defining bounded order on Fin, prefer [NeZero n] constraint over forcing n+1.
+- `should` `naming` `fb4a39bb23760c4f7e` — No unicode math symbols in lemma names (λ, ∀, →, ×, etc.)
+- `should` `documentation` `3ca6d618fea0fdd095` — No_index Around OfNat.ofNat — Standard Comment and Workaround When a lemma's LHS uses OfNat.ofNat with no_index to prevent universal matching, add a standard comment block and a TODO explaining why @[simp] is withheld.
+- `should` `naming` `62e6a0d9053bbb0a5c` — Normal_X Naming over is_normal_X Use normal_X naming convention for normal-subgroup theorems, not is_normal_X.
+- `should` `naming` `d99f0b53516cb3b379` — Nr Prefix for Number-Of Counting Constants When defining a constant that counts objects of a given type, use Nr (number of) as a prefix.
+- `should` `naming` `d1bb787247d4676c61` — Numbered Suffixes t₁, t₂ over Primed t, t' In topology and mathematical contexts, t₁, t₂ (subscript) preferred over t, t'.
+- `should` `proof` `72fc0586fcd4925fd1` — Part with Existence Hypothesis Over Arbitrary Representative Selection When a Finpartition chooses a part containing a given element, prefer a definition that takes the existence hypothesis explicitly over one that picks an arbitrary eleme…
+- `should` `naming` `99c994430c81ebd980` — Pow vs iterate Naming — Check for Existing Lemmas First Confusing naming hides existing lemmas.
+- `should` `instance` `be861c57e374629b45` — Prefer Pow / GPow Typeclass over HasPow R ℕ Prefer bundled Pow typeclass over unbundled HasPow with explicit exponent type.
+- `should` `naming` `c73b69a28a573c7fd5` — Prefer standard mathematical and Mathlib terminology Choose names from standard mathematical usage and existing Mathlib vocabulary.
+- `should` `module` `98a92385cc5f1380c3` — Preserve Established All-Caps Acronym Families When a namespace or type family is established with an all-caps acronym token, keep that token unchanged.
+- `should` `module` `bb53e4a52751858799` — Preserve Role-Based Binder Tokens in Refactors Binder names encode role conventions in mathlib and should stay stable across refactors.
+- `should` `naming` `ade1f5876e7f23eae3` — Preserve upstream and core names unless there is a compelling reason not to Do not rename Lean core or upstream identifiers just to match Mathlib style.
+- `should` `naming` `2197c7b1a86afbed19` — Proof Identifiers: lowercase; Proposition Names: Capitalized Proof helper names (functions used in proofs) are lowercase.
+- `should` `naming` `7d0c80f0dd2b4ea2a4` — Prop Definitions: Explicit Type Annotation and PascalCase Name When defining a Prop-valued def (not a theorem), use an explicit : Prop return type annotation and a PascalCase name.
+- `should` `naming` `2ab461f7fe5715314c` — Protected alias for Theorem Aliases with Projection Names When creating aliases for theorems that share a name with a structure projection, use protected alias to prevent shadowing.
+- `should` `formatting` `aadc990c82322a76b6` — Put the More Complicated Side on the Left in _iff Lemmas When one side of an equivalence is syntactically more complicated or less canonical, put that side on the left and normalize toward the simpler side.
+- `should` `general` `d3c603025b63e97406` — Rare exceptions permitted
+- `should` `instance` `5acae4c6b9bfd187de` — Remove Genuine Syntactic Tautology Lemmas Delete tautology lemmas only after confirming the statement is not malformed by coercion placement.
+- `should` `naming` `bc0208a9e3e5c3bfb6` — Remove Legacy restate_axiom Prime Field Scaffolding Lean 4 ports should use canonical unprimed structure-field names without duplicated compatibility scaffolding.
+- `should` `documentation` `a54a628c392210fb53` — Rename Prod to × is Prod, Not Mul in Product Contexts When referring to the product type's constructor in docstrings or comments, use Prod (capitalized), not Mul.
+- `should` `naming` `e657d135dea351e3a1` — Rename tensorHom to tensor_hom in Category Theory When porting or writing category theory code, rename tensorHom to tensor_hom (snake_case).
+- `should` `module` `9cdf323932a86a02bd` — Reserve `ext` for genuine extensionality lemmas Use `ext` only for lemmas characterizing equality of arbitrary objects by their fields or evaluations.
+- `should` `general` `bc20ebe49743d176c7` — Set For image/preimage: image, preimage, range, restrict
+- `should` `naming` `c03786c2c35ad1e55a` — Split _iff APIs When Directions Need Different Hypotheses State each direction as a separate theorem when one direction needs weaker assumptions, then derive the _iff theorem from them.
+- `should` `statement` `64c6ddef6ae1fbbeb6` — Structural Lemmas
+- `should` `naming` `0b64cb425c36d35037` — Structure Field Casing Follows Field Kind Case structure fields according to what they represent, not by a single mechanical rule.
+- `should` `documentation` `f32bff6fca50d0d0f4` — Structure Fields: Docstring Capitalization Convention Definition docstrings start with uppercase.
+- `should` `naming` `d8b0e200962585a905` — SymmDiff Token for Symmetric Difference of Sets When naming theorems about the symmetric difference of sets, use the symmDiff token.
+- `should` `statement` `a9674d6749fe1457aa` — Symmetric Lemmas Use consistent patterns for symmetric lemmas: → iff_and, and_comm, and_assoc
+- `should` `documentation` `be35ae9cffed2e3053` — TODO Comments Should Record the Full Desired Statement TODO comments for unimplemented features should record the complete desired result, not a vague note.
+- `should` `naming` `92b7f869baccb5a3b8` — Token 顺序：exists_j_of_forall_i 而非 forall_i_exists_j
+- `should` `tactic` `634127734c38679678` — Types with a mathematical content are expressed with the usual mathematical notation, often with an upper case letter (G for a group, R for a ring, K or 𝕜 for a field, E for a vector space, ...).
+- `should` `naming` `173dfbdaa686eea0a2` — Underscore-internal-cap Naming for Internal Structures Internal structures with underscores use capitalized segments: Comon_EquivMon_OpOp.
+- `should` `naming` `059d1c6ee7c9b895ad` — Unused Arguments: Use _ or Descriptive _name for Unreferenced Binders Unused arguments use _ or _name when the name is referenced in hypotheses.
+- `should` `general` `33d6525e1c16ede65d` — UpperCamelCase: AlgebraicGeometry/Scheme.lean
+- `should` `general` `1989501f102d698547` — Use <| Over $ for Function Application Pipes In pipe chains and function application, use the back-pipe <| rather than $.
+- `should` `general` `b822d5e03d182fba9a` — Use Descriptive Verbs Prefer action verbs: exists, forall, map, lift, induce
+- `should` `module` `4c71f970fb40af4108` — Use Dot Notation for Namespaced Projection-Style Names When a declaration is inside a namespace and has a projection-style name, use explicit dot notation for readability.
+- `should` `naming` `66cf26aec85f90bfb1` — Use Equiv Suffix for Equivalence Constructions When a construction produces an Equiv (bijection), name it with the Equiv suffix to signal its type.
+- `should` `naming` `d3af80bbe1b1ce8770` — Use Named Arguments ((α := αᵒᵈ)) When Applying Order Dual Lemmas When applying a lemma with orderDual, use named argument syntax rather than changing implicit variable bindings.
+- `should` `rewrite` `1e08739e0fdb0fdd97` — Use Set.compl and Disjoint for Complement and Disjointness When stating results about set complement or disjointness, prefer the standard mathlib idioms Set.compl and Disjoint over ad hoc rewrites.
+- `should` `naming` `5bed7559f61d667482` — Use Snake_Case for All Lemma Names; Avoid CamelCase Residues max_power_factor, symm_apply Do not max_powerFactor, symmApply CamelCase in lemma identifiers is a mathlib3 residual.
+- `should` `naming` `c9b1a15b41d1a4f425` — Use `_eq_` or `_eq` only when equality is genuinely the point Use `_eq_` when the key content is an equality between two named notions, and use a trailing `_eq` only when it actually disambiguates.
+- `should` `naming` `887f9219721f94086e` — Use `to...` only for genuine projections or conversions Reserve `toX` names for canonical projections, forgetful maps, or explicit conversions.
+- `should` `naming` `d7703da91c0ec195d7` — Use `₀` only for established zero-variant families Reserve subscript `₀` for standard Mathlib families such as `MonoidWithZero` variants.
+- `should` `naming` `b4c1a873cdf7e7cc7d` — Use conventional names for induction principles and recursors Follow established names such as `induction_on` rather than `inductionOn` for theorem-style induction principles.
+- `should` `naming` `4d60e26b6692ae6c57` — Use coprodᵢ Tokens for Filter Coproduct APIs Filter coproduct lemmas should use Lean 4 token forms in names.
+- `should` `naming` `89e407b65cb1c6a922` — Use ker_eq_bot Over ker_eq_zero for Kernel Equality Lemmas When a lemma states that a kernel is trivial, prefer ker_eq_bot (consistent with SetLike-based structure APIs) over ker_eq_zero.
+- `should` `module` `f42f28e06c94fc7a72` — Use liftOn/recOn Constructor Documentation for New Inductive Structures When introducing a new inductive structure with liftOn/recOn constructors, document what the constructor does in the docstring.
+- `should` `module` `773cb45bbe96a2bb68` — Use namespace Over open When Defining Notation When creating notation within a module, prefer namespace ...
+- `should` `naming` `4eeefed38492782ec8` — Use public, stable API rather than internal implementation details Prefer exported user-facing lemmas and constructors over private declarations, tactic-only helpers, autogenerated instance names, or implementation lemmas.
+- `should` `naming` `d3444373ae987b7393` — Use singular names for predicates and plurals for collections A predicate on elements should usually be singular or adjectival, while plural names are for bundled collections or sets.
+- `should` `module` `73048ad3df8bb55485` — Use standard PR and commit title format Write PR and commit titles in the project’s conventional format, such as `feat: ...`, `fix: ...`, `refactor: ...`, or `chore: ...`.
+- `should` `naming` `7499e8fa427582cc60` — Use standard projection and sum-side names Use `fst`/`snd` for product projections and `inl`/`inr` for coproduct sides.
+- `should` `tactic` `61e951472845c865f2` — Use the same variable ordering as the statement
+- `should` `module` `a9e7f6d89ec4913102` — Use theorem for Primary Declarations; lemma for Auxiliary Mathlib4 convention prefers theorem for primary/important declarations and lemma for auxiliary or subordinate results.
+- `should` `naming` `034aa1a5ee8c086963` — Use theorem-name segmentation that preserves existing API chunks Theorem names should be `snake_case`, but if they contain an existing CamelCase declaration name, lowercase only its initial capital and keep the chunk intact.
+- `should` `naming` `49cea12b332359a812` — Use trans and @[trans] for Transitive Derivation Lemmas When a derivation lemma expresses transitivity, name it trans and tag with @[trans].
+- `should` `review_process` `134e072f19d7a54e2c` — Use variable (x) in Blocks for Local Explicit Parameters When a parameter should be explicit in a group of lemmas but implicit elsewhere, use a variable (x) in block to set it explicitly for a local scope.
+- `should` `notation` `7d15ab98d32ee00394` — Use ₑ Subscript to Mark Equivariant In notation types for equivariant maps, use ₑ (subscript e) to denote "equivariant with respect to φ".
+- `should` `naming` `dd496327d227fa8137` — Use ∀ Over (i : I) → in Theorem Statements In theorem statements, prefer ∀ notation over the dependent function arrow (i : I) → for non-dependent cases.
+- `should` `proof` `252c2f48c292f51810` — Val_eq_zero.not Over Adding a val_ne_zero Lemma For ZMod n, when val_eq_zero exists, a.val ≠ 0 ↔ a ≠ 0 follows by .not.
+- `should` `module` `6bc2e8b6ab456d44db` — Variable Names Use distinct variable names for distinct variables: → mem_map not mem_map_of_mem
+- `should` `naming` `44beb06ad6cedf2f0a` — When UpperCamelCase appears in snake_case names, use lowerCamelCase: Prop-valued classes: If the class is a noun: IsProbabilityMeasure, IsNormal If it's an adjective: Normal (no Is prefix needed)
+- `should` `general` `75255f320217a3ffd2` — When extending structures: Foo.bar, Foo.baz
+- `should` `naming` `832b5e40292af0f2b0` — _eq vs _iff Naming: Equality vs Biconditional Lemmas that state an equality should use _eq (or _eq_iff for the bidirectional form).
+- `should` `naming` `2569a5e52682e30045` — _pos Suffix for Positive-Integer Theorem Versions When a theorem has both a full-integer version and a positive-only version, the positive-integer variant should use the _pos suffix.
+- `should` `naming` `a638152b160775962d` — {pred,succ}_add_self / self_add_{pred,succ} Naming for Commutative Nat Ops For binary operations on ℕ with a natural symmetry via add_comm, prefer {pred,succ}_add_self (commutative form first) over self_add_{pred,succ} (commutative form se…
+- `should` `general` `01be08bff739c62ac2` — ∃ a, y = f a Orientation Preference Prefer ∃ a, y = f a over ∃ a, f a = y — result on the left.
+- `should` `module` `945dafd0e406bc59da` — ⊆ vs ≤ Distinction (Set vs Submodule) Use ⊆ for sets, ≤ for submodules — they are not interchangeable.
+- `may` `general` `3a8b40bcf5d7788d92` — American English only
+- `may` `module` `af9d2646d663c04148` — Copyright: Single Author Name File copyright headers list one primary author.
+- `may` `documentation` `1ce96c980e89714c53` — Delaborator/Notation Options Documented in Docstrings When a tactic responds to options like pp.all, document this.
+- `may` `naming` `8539a57780329de521` — Do Not Expand Mathematical Abbreviations in Definitions When defining a concept with a standard abbreviation (e.g., primitiveCharacter for "primitive Dirichlet character"), do not expand the abbreviation in the definition name.
+- `may` `instance` `728f8c4d07a96910e9` — HasFiniteFibers: Use a Structure, Not a Typeclass, Unless Inference Is Reliable When defining a property like HasFiniteFibers, do not automatically make it a typeclass.
+- `may` `review_process` `d9586684f28882542e` — Make Arguments Implicit When Inferable from Other Hypotheses When a hypothesis already mentions an argument (e.g., hA : IsUnit A.det), that argument can be made implicit using {}.
+- `may` `naming` `2836095342888a0481` — Map_smul Reserved for True Preserving Case; Use map_smul' for Semilinear/Equivariant When defining a morphism class that involves scalar multiplication, reserve map_smul for the "true" case where the scalar action is preserved identically.
+- `may` `documentation` `91f60d69bf526275fa` — To_additive on Doc Comment Annotations to_additive can be applied to doc comment annotations.
+- `may` `naming` `2c5c07f7c27d3439a2` — Type-Valued Fields with Acronyms Follow mathlib Conventions When a structure has a type-valued field whose name is an acronym (e.g., NT for "nonterminal"), follow existing mathlib conventions for that acronym's casing.
+- `may` `review_process` `a34de50c0301cabb06` — Use nonZeroDivisorsLeft / nonZeroDivisorsRight as Submonoid Types For one-sided zero-divisor predicates, define nonZeroDivisorsLeft and nonZeroDivisorsRight as Submonoid types (not bare predicates), enabling use of Submonoid.pow_mem and re…
+
+## Angle 02 — Module Structure And Imports
+
+- `must` `module` `1909041784c907d261` — Avoid import-time computation and side effects Importing a module should not perform expensive computation or fragile initialization.
+- `must` `general` `b68c563e82dd817f8d` — Copyright Headers (CRITICAL) Every .lean file must start with a copyright header: Key points: Goes at the very top (first line) No blank line between copyright and imports Authors line has no period at the end Use Authors: even for single…
+- `must` `rewrite` `7f178bd65fd81fc10b` — Forward-Port Imports Must Match Live Source Baseline Forward ports should not keep imports that do not exist in the active mathlib3 or fresh mathport baseline.
+- `must` `formatting` `fe71176cc7eb197494` — Inline and surrounded by backticks (e.g., m!"{foo} must have type {bar}"), or on their own line and indented (via e.g.
+- `must` `module` `5b1a4c9ffdef623f59` — Keep Import-Coverage CI as a Required Merge Check Keep the import-coverage job in required merge statuses so missing aggregator registrations block merge.
+- `must` `module` `31efd68811ea24b6b6` — Keep variable and section scopes minimal Declare only the variables and instances actually needed, and close sections as soon as their assumptions are no longer required.
+- `must` `module` `b70b2ba164daecfaaf` — Minimize imports and keep dependency direction clean Import the smallest set of modules needed for the file, and avoid adding heavy or transitive-only imports to foundational files.
+- `must` `module` `e9b847c5b411f0d5d1` — New Modules Must Register in Mathlib.lean When adding a new module, add its import to Mathlib.lean in the root directory.
+- `must` `module` `8ce6f8871acd890d72` — Prelude Is Reserved for Init-Mirror Ports Keep normal mathlib files on explicit imports.
+- `must` `module` `5973279b9ff7990c49` — Profiling for performance When contributing to mathlib, authors should be aware of the performance impacts of their contributions.
+- `must` `module` `2fb5aafcc1c9581cb1` — Re-Audit Temporary Forward-Port Imports After Dependency Ports Land Temporary imports added to unblock a port should be removed once prerequisite ports are merged.
+- `must` `module` `8e32a42aa58082c8c9` — Regenerate Aggregator Import Files with CI Ordering Aggregator import files must be generated by the same pipeline used in CI.
+- `must` `module` `58746a13e0f609deec` — Use `assert_not_exists` to protect lightweight files In foundational files where heavy dependencies must not appear, add `assert_not_exists` checks using the most specific forbidden name that captures the architectural constraint.
+- `should` `general` `dba8fa0674ed63d1d3` — (a : Option α) over Some a
+- `should` `module` `08ffcb2d4645f966d6` — A change is not complete until obvious downstream call sites, docs, imports, and compatibility surfaces have been revisited.
+- `should` `naming` `3cf144e2f5386d0c0a` — A squeezed simp call refers to many lemmas by name, meaning that it will break when one such lemma gets renamed.
+- `should` `module` `852ba52c4c9939dd82` — Alphabetical within each block
+- `should` `formatting` `b6e00cb61cf073813b` — Comments Use module doc delimiters /-!
+- `should` `module` `f6cdef8b4490b03c78` — Communicate module deprecations explicitly If a module is removed or renamed, leave a deprecation mechanism in the old location telling users what to import instead.
+- `should` `documentation` `bf30451879d31d467a` — Empty lines inside declarations Empty lines inside declarations are discouraged and there is a linter that enforces that they are not present.
+- `should` `naming` `313a1d76040348e3e0` — Expressions in error or trace messages Inside all printed messages (such as, in linters, custom elaborators or other metaprogrammes), names and interpolated data should either be
+- `should` `module` `ec62ae6d150e754d9e` — File Names Rule: Use UpperCamelCase.lean for all files Exception: Very rare cases like lp.lean for ℓ^p spaces (not typical)
+- `should` `module` `867eaaacdccc3a2cda` — Header and imports The file header should contain copyright information, a list of all the authors who have made significant contributions to the file, and a description of the contents.
+- `should` `module` `277b39c9a86d55ca13` — Import the module that provides the needed API, but keep dependencies minimal If a theorem or instance exists but is unavailable, add the appropriate import rather than duplicating the result locally.
+- `should` `module` `7c00abf56c97e3126f` — Keep Mathlib.Util Independent from Mathlib.Tactic In Mathlib/Util/*, depend on Mathlib.Lean.* or Std.Tactic.* when tactic primitives are needed.
+- `should` `module` `237e34bd2acb46ee42` — Keep PRs small, focused, and reviewable Each PR should have one coherent purpose.
+- `should` `general` `ee49e9f81f3c237603` — Keep Port Tooling Root-Aware Keep port bootstrap and port-status scripts aware of Mathlib, Archive, and Counterexamples roots.
+- `should` `module` `94680930219a4fd6b3` — Keep `Defs` files lightweight In `Defs` files, include only core definitions, essential instances, and very basic `rfl`-style lemmas.
+- `should` `module` `3fdecced2d8f82fd2c` — Keep declarations in the appropriate namespace Define declarations in the namespace of the main structure or concept they concern.
+- `should` `module` `bcf5e1970d0bbb98fe` — Keep module structure coherent and well-scoped A file should read as a coherent Lean module, not an ad hoc script with repeated top-level namespace hopping.
+- `should` `module` `873b866a7409d43648` — Keep root and widely imported modules conservative Do not add broad imports to `Mathlib.Init` or other root files without strong justification.
+- `should` `module` `831ae15fb8e8ccc227` — Keep tests lightweight and close to what they validate Use dedicated test files or Lake components with minimal imports and stable runtime.
+- `should` `naming` `7388de0445e804f73a` — Library Style Guidelines In addition to the [naming conventions](naming.html), files in the Lean library generally adhere to the following guidelines and conventions.
+- `should` `module` `bb64b8c9c85c05afcc` — No Redundant Imports Remove imports that are transitively included by other imports already present in the same file.
+- `should` `general` `4faa91bc1529344367` — No space before (, no space after opening (
+- `should` `formatting` `b55f371ba8ae8e5675` — Order declarations from foundational to derived Introduce basic definitions and supporting lemmas before higher-level constructions and main theorems that depend on them.
+- `should` `module` `cb22f6de8995cc0f39` — Order imports consistently Sort imports alphabetically when possible, but preserve any semantically necessary order for syntax, notation, attributes, or instances.
+- `should` `module` `9238500ac6ccb9294e` — Performance Comment !bench on a PR to trigger benchmarking.
+- `should` `module` `c7b1093399dc38cb00` — Place tactic and metaprogramming code in the proper hierarchy Put user-facing tactics under `Mathlib/Tactic` and keep metaprogramming utilities separate from mathematical theory.
+- `should` `module` `761aee32ef47b07d13` — Precise Imports Only Use precise, specific imports.
+- `should` `module` `c322861e291a23c665` — Prefer Canonical Module Family Names Use established module family names such as Basic and Limits for new infrastructure files in an existing hierarchy.
+- `should` `module` `df339783372cbd6c93` — Prefer Source Headers Over Filename Heuristics in Port Tooling Port-tracking automation should use declared module metadata, not guessed path transforms.
+- `should` `module` `68ea3e9baeb92028d2` — Prefer specific imports over umbrella imports Inside Mathlib, import the module that actually provides the declarations you need rather than broad entrypoints like `Mathlib`, `Std`, or `Batteries`, except in intentional umbrella files.
+- `should` `module` `b8428fa882b81a4733` — Prioritize Non-Foundational Import Removal in Refactoring When removing imports from a module (especially as part of a refactoring PR), prioritize removing non-foundational imports (like Algebra.Order) before foundational ones (like Algebr…
+- `should` `module` `a54568a2990f459627` — Quantify Incremental Import Cost in Review Import discussions should state the concrete dependency delta, not only that an import compiles.
+- `should` `module` `7a9a66bcc1557d07ca` — Refactor shared material to avoid bad dependency edges If placement would create an import cycle or require an earlier file to import a later one, split out the common low-level material into a separate earlier file.
+- `should` `module` `d596ee67cad062e0be` — Register new or renamed files with project tooling When adding, removing, renaming, or splitting files, update generated umbrella imports and build registration using the project tooling, for example `lake exe mk_all`, rather than manual e…
+- `should` `module` `04b99591eec8a5de87` — Restrict `meta` to the smallest necessary scope Do not mark an entire file or large section as `meta` if only a few declarations need it.
+- `should` `module` `8158742e380943eed1` — Run #find_home and Import Exploration in Scratch Files Exploratory import discovery often needs broad imports, but production files should stay lean.
+- `should` `module` `33267ec07fc272cddc` — Split large or mixed-purpose files along conceptual boundaries If a file becomes large or mixes foundational material with heavier theory, split it into smaller modules along conceptual and dependency boundaries.
+- `should` `general` `e7be6a19b11aedb65f` — Squeezed calls are longer and drown useful info
+- `should` `formatting` `d67e9f2e8c3172cd0c` — Use Blank Lines Between Logical Import Groups When multiple import groups exist in a file, separate them with blank lines to improve readability and signal logical structure.
+- `should` `module` `c24c9cdf5e6db68dc7` — Use Shared Basic Modules to Fix Counterintuitive Import Direction When review reveals that a specialized file imports a more advanced file, extract shared prerequisites into a Basic layer consumed by both.
+- `should` `module` `5094b7a11bf1b53ccb` — Use `protected` for method-like lemmas when it avoids collisions Mark lemmas `protected` when they are naturally part of a structure’s API and should be accessed as `X.lemma`, especially to avoid clashes with generic names.
+- `should` `module` `8e501137b26697746d` — Use `public import` or `export` only for intentional re-exports Prefer ordinary `import` unless downstream users should automatically receive the imported module through the current file.
+- `should` `module` `2a9a93516f2ba7a420` — Use environment extensions for persistent tooling state For registries, caches, “already processed” markers, or other persistent metaprogramming state, use environment extensions rather than ad hoc global state.
+- `should` `module` `0d61f1bcf75404dee9` — Use existing constructors and builders instead of assembling structures by hand When Mathlib provides a constructor or helper, use it rather than filling fields manually.
+- `should` `module` `13939d8975218ec304` — Use import-minimization tools during development Use tools such as `#min_imports`, `#minimize_imports`, or `lake exe shake` to check that the import list is minimal.
+- `should` `module` `70700d49d58f7a0d3b` — Use section headers and comments to reflect real structure In long files, organize material with meaningful comment headers and section names that match the mathematical grouping.
+- `should` `module` `f6e4a2164c8def1aa4` — Verify All Imports Are Necessary Reviewers check whether all imports in a port are actually used.
+- `may` `review_process` `3ea8b3419394dcadb4` — Deprecation 6 months: deprecated declarations can be deleted after 6 months.
+- `may` `module` `4c1ecb58a962cdb6fb` — Mathport Import Blocks Are a Draft, Not Canon Treat mathport-generated import lists as a starting point only.
+- `may` `general` `46dee19b0bc0993dcc` — The second style produces output like the following Not all of mathlib may comply with this rule yet; that is a bug (and PRs fixing this are welcome).
+
+## Angle 03 — Documentation And Exposition
+
+- `must` `module` `e3c509289295843a0d` — A title of the file, a summary of the contents (the main definitions and theorems, proof techniques, etc…) notation that has been used in the file (if any) references to the literature (if any)
+- `must` `tactic` `72cd521afe75926cb2` — Citing Other Works Add bibliography entries to docs/references.bib: Reference in doc strings: See [[AuthorYear]]
+- `must` `review_process` `811e628fe6895c0d30` — Deprecated-Linter Exceptions Must Be Narrow Compatibility shims may require temporary deprecated-linter exceptions, but they must stay tightly scoped.
+- `must` `module` `9fedfee7d5bb545179` — Do Not Leave namespace or section Blocks Open at End of File Every section or namespace opened in a file must be closed.
+- `must` `documentation` `d104073aa530097960` — Docstring Must Match the Definition It Documents When a definition is refactored, renamed, or changed, its docstring must be updated to match the new definition.
+- `must` `documentation` `38263a148563406a6a` — Docstrings Must Use Complete Sentences Docstrings should read as standalone prose, not label fragments.
+- `must` `documentation` `c6ae424549f73a6010` — Document tactics, commands, attributes, and tools at the user-facing entry point Ensure the thing users invoke has the docstring, not only internal helpers.
+- `must` `documentation` `3f01a47b163162c34e` — Explain Notation When Docstring Differs from Formalization When a docstring describes notation or a mathematical concept that doesn't directly match the Lean formalization, explain the relationship explicitly.
+- `must` `documentation` `8fc6d8204ac20d8357` — Explain every lint suppression or intentional exception Whenever you use `@[nolint]`, suppress a warning, or keep an intentional exception, add a nearby comment explaining why.
+- `must` `documentation` `014ec55c51a007c41c` — Give stable names to instances or generated declarations when docs must refer to them If documentation or links need to mention an instance or generated declaration, give it an explicit stable name rather than relying on autogenerated name…
+- `must` `rewrite` `0544b6db19a58e72b4` — Global Linter Policy Changes Need In-Tree Rationale When changing lint behavior in scripts or shared tooling, keep rationale in source, not only in review chat.
+- `must` `general` `f70cbb0fb9bb96a7a2` — Heartbeat Guards Must Handle Unlimited Mode Heartbeat-based throttling helpers must support the unlimited-heartbeat setting.
+- `must` `formatting` `751dd16f18de84babe` — Keep module docstrings aligned with actual contents The file-level docstring should accurately describe what the file contains and, when relevant, why it is organized that way.
+- `must` `review_process` `72977b3283772bb3d9` — Lean 4 norm_smul Explicit First-Arg Requirement Lean 4 requires explicit first argument for norm_smul when type can't be inferred.
+- `must` `module` `772f941ec770ec6daf` — Module docstrings After the copyright header and the imports, please add a module docstring (delimited with /-!
+- `must` `general` `783d834dc9148d3fe8` — Official Lean Convention Complete sentences end with periods; imperative descriptions (e.g., "Apply...") do not.
+- `must` `documentation` `6a0cfaebef993ad6ac` — References` section or a declaration docstring using Mathlib’s standard citation style.
+- `must` `proof` `4a7c21fd26eec3db8c` — Remove Temporary maxHeartbeats Overrides Before Merge Heartbeat overrides are temporary scaffolding and should not remain once the proof compiles without them.
+- `must` `documentation` `fdbba0eaca253e1b88` — To_additive Docstrings Must Include Full Original Theorem Name When a to_additive docstring comment references the original theorem, include the full theorem name.
+- `must` `documentation` `a32d70a66d063f66b0` — Use backticks for Lean identifiers and valid Lean code Wrap declaration names, notation, and Lean expressions in backticks in docstrings and comments.
+- `must` `documentation` `647476ca03e106c376` — Why the non-default value was chosen
+- `should` `general` `6ba321f84593d3338a` — "Determined" Over "Defined" for Non-Unique Presentations When a definition corresponds to a non-unique construction (e.g., a group from a presentation), prefer "determined" over "defined".
+- `should` `documentation` `f3bef23fa3b72a7ed2` — / for Hover-Visible Comments; -- Comments Are Invisible Comments using -- syntax do not appear in Lean tooltips.
+- `should` `statement` `7ad791643a12e8186f` — 2⁻¹ over 1/2 in Theorem Statements Prefer x⁻¹ over 1/x in theorem statements — mathlib has almost eliminated 1/x.
+- `should` `module` `51fd223d822a84464f` — ATX-style headers (#, ##)
+- `should` `documentation` `ca72543ab1221d5295` — Add Docstring Inline Directly at Declaration Rather than adding a docstring separately, add it inline at the declaration site.
+- `should` `tactic` `dc0c25e5fa341f4a45` — All_goals decreasing_with Idiom decreasing_by all_goals ...
+- `should` `documentation` `bdf3deb4cacccd3c05` — Avoid Development History References Don't reference "earlier drafts", "previous versions", or development history: Rationale: Comments should be timeless documentation of current state.
+- `should` `tactic` `c66cee8369d92acb56` — Avoid Discussing Lean axiom Declarations (After Proved) Once a theorem has been proved (removing the axiom keyword), do not highlight that it no longer uses axioms: Exception: During development, documenting axiom placeholders is appropria…
+- `should` `formatting` `a4c11bcecb9f969459` — Avoid Over-Indented Proof Bodies Proof bodies should not be over-indented; main proof starts at column 0.
+- `should` `general` `b4e8b93d038f89a966` — Calibrate maxHeartbeats with count_heartbeats Measure declarations with count_heartbeats in and derive maxHeartbeats limits from that output.
+- `should` `statement` `cf27934cb1a10b83ca` — Compress Related Lemmas into Tight Groups Group related lemmas without blank lines between them (3 consecutive lines is a common pattern).
+- `should` `formatting` `5ae076b29d822a9053` — Delimiters /-! and -/ on own lines
+- `should` `rewrite` `5f639a9e5df5bc642a` — Do Not Treat etaExperiment as a Lint Fix A declaration that passes with eta-experiment enabled can still fail linting in the default environment.
+- `should` `documentation` `83eae55f65c44934ca` — Do not: Comment every tactic step.
+- `should` `documentation` `fd4f2113999dee8a43` — Doc Comments for Example Purposes in Meta Code When implementing meta-level helpers (tactics, parsers), add doc comments that describe the purpose of example code or illustrate intended usage.
+- `should` `module` `4235e1cc8f9a29ba4a` — Document New Notation in Module Header Docstrings When a file introduces new notation (especially notation for algebraic roots or similar concepts), document what notation is introduced in the module docstring so users know what to expect.
+- `should` `module` `6c41a3843818227aa5` — Document edge cases and default or junk values explicitly If a definition returns a default value outside its intended domain, or has important degenerate cases, say so explicitly in the docstring.
+- `should` `documentation` `50dcc419cb92b207e7` — Follow normal sentence-style punctuation and capitalization Capitalize the first word of a docstring.
+- `should` `formatting` `e41dadeecb238f40b7` — Format docstrings so generated docs render correctly Use renderer-friendly Markdown/CommonMark, with sensible indentation for wrapped paragraphs and lists.
+- `should` `documentation` `a93e360e06a1f1b0e4` — Implementation notes` or comments for non-obvious design choices Explain surprising representations, omitted instances, one-sided APIs, inference workarounds, arbitrary choices, or performance-driven decisions in ` documentation NEW both
+- `should` `module` `ef3125b870f82b6c7e` — Import list (one per line)
+- `should` `documentation` `fec56e42f3fae8cab2` — Keep docstrings concise and readable Use clear natural English, put the key point first, and keep one-line docstrings on one line when possible.
+- `should` `module` `a8de91368c16dd6934` — Keep imports at the top in standard order Put all imports at the top of the file.
+- `should` `tactic` `c66b5f26d4588a5c43` — Keep maxHeartbeats Budgets Stable Heartbeat limits should leave small headroom so unrelated elaboration drift does not cause repeated churn.
+- `should` `module` `18a5de068df8804a89` — Keep module docs, declaration docs, examples, and cross-references synchronized with the actual API after refactors.
+- `should` `module` `9906527be1e1f38661` — Keep theorem docstrings about the result, not the proof Use theorem and lemma docstrings to describe the statement and intended use.
+- `should` `general` `f4f58835323c7d8ea2` — Math terms in correct case: subgroup not SubGroup
+- `should` `module` `2363d96ee445f88d2f` — Module Authors: Field Lists People Who Take Responsibility The Authors: field in a module docstring should list people who take responsibility for the module, not everyone who contributed to it.
+- `should` `naming` `c5d2541fb3129a1d17` — Name Sections with Descriptive Names Give sections descriptive names for easier file splitting and navigation.
+- `should` `notation` `9dcf0c5867386ccafb` — Notation (omit if none)
+- `should` `documentation` `a4dcd800a082d9506d` — Place TODO comments for incomplete documentation
+- `should` `rewrite` `cd82a65c981ea145c7` — Prefer Local Scope: set_option ...
+- `should` `documentation` `118710b00781f4fee4` — Prefer fully qualified names in docstring references When referring to other declarations, prefer fully qualified backticked names when that improves reliability of doc-gen links or avoids ambiguity.
+- `should` `proof` `9d1fb282e517df666c` — Proof Layout: Conclusion on Own Line When Spanning Multiple Lines When a theorem conclusion breaks across multiple lines, the := proof should start on a new line.
+- `should` `module` `c4da1f64900c110e5c` — Record TODOs and temporary workarounds clearly Put important future work in a module docstring or a clearly marked nearby `TODO` comment, with enough context to revisit it later.
+- `should` `naming` `5b86ab301cff3c663f` — Reference named theorems in bold: Use @[mul_left_inv].
+- `should` `documentation` `16988710ef27245123` — Reserve `example` for tests and documentation Use `example` for tests or demonstrations, especially inside docstrings or test files.
+- `should` `documentation` `41006f33435d47dc8f` — Review and clean the full local pattern, not only the one line or file that first triggered the comment.
+- `should` `documentation` `4bf039e8b0bdc8e37b` — Start Docstrings with Lemma Name + Arguments Docstrings for lemmas should begin with the lemma name in backticks followed by the arguments, then the description.
+- `should` `tactic` `94e1ac80125eaab6d5` — Start with full sentence having tactic as subject
+- `should` `module` `f31fc4e56ea5bf7a46` — Structure Field Docstrings: Reference the Structure, Not Individual Fields When documenting structure fields, avoid referencing specific field names (like .1, .2) since subtypes may extend the parent structure and change field indices.
+- `should` `general` `345e8a0581ee189cf3` — Use @- to avoid hyperlinking in generated docs
+- `should` `documentation` `96e0a85b2d8b41924d` — Use Lean/Mathlib notation and Unicode in documentation Prefer Lean-friendly notation and standard Unicode already used in Mathlib, such as `f ⁻¹' s`, `Icc a b`, `ℝ`, `≤`, and `∘`.
+- `should` `documentation` `d865e680b522a93a17` — Use `@[stacks "TAG"]` for Stacks Project references When a result corresponds to the Stacks Project, attach the exact `@[stacks "TAG"]` attribute with the correct tag.
+- `should` `module` `6211ae1d1c6cb3ba19` — Use comments for local rationale, not as a substitute for docs Use ordinary comments for local explanations, workarounds, proof strategy, and maintenance notes.
+- `should` `module` `75b9ebf0fdd1a15b8a` — Use the correct doc comment form and placement Use `/-- ...
+- `should` `proof` `2a2dd25697809ce5a9` — What does each major proof block accomplish?
+- `should` `general` `defc65d933ad850ad3` — What the option controls
+- `should` `general` `0d599e8a99827f19da` — Why is this approach taken?
+- `should` `documentation` `7ca3aee174d2c97699` — Workaround Options Need Upstream Tracking Compiler and elaborator workarounds should be reversible once upstream fixes land.
+- `should` `documentation` `33c80c9ff450ef0394` — Write self-contained docstrings Make each docstring understandable in hover view without relying on surrounding file context.
+- `should` `general` `6de2b3cf6f10c89c6f` — ℝ≥0 over ENNReal for Non-Negative Real Constants Use ℝ≥0 over ENNReal for non-negative real constants in volume computations.
+- `may` `general` `fca8cccb899fe4b080` — Can lie slightly about implementation to convey mathematical meaning
+- `may` `general` `846fafa04f2bce2de5` — Do Not Guess the Previous Option Value Manual turn-it-back-on edits assume you know the old value.
+- `may` `documentation` `f466289b48c35d20eb` — Explain Specialized Terminology in Docstrings When using specialized terminology (e.g., "junk value"), explain what it means in context.
+- `may` `general` `fedb1be989449d400c` — Main statements (optional)
+- `may` `documentation` `f4800e3307c4b64d17` — Match Mathematical Literature Naming Use standard mathematical terminology from canonical references (Wikipedia, Bourbaki).
+- `may` `review_process` `5558d8ff13b1e5c3c3` — Match Unused-Variable Suppression to the Correct Linter Lean core and mathlib lint passes use different suppression mechanisms.
+- `may` `rewrite` `ed9d7d75b924fd56c5` — Set_option simprocs false in simp For bypassing simproc loops that cause infinite simp recursion (lean4#3124 workaround).
+- `may` `tactic` `298dcb059a6e6a5ac8` — Stabilize Golden Message Tests with Explicit Unicode Settings Use set_option pp.unicode.fun true in in #guard_msgs tests that assert lambda pretty-printing.
+- `may` `documentation` `53d565ab6e14ad8db8` — Where Syntax for Bundled Structure Fields with Docstrings When a structure has many fields with docstrings, the where syntax can provide cleaner separation than a single := block with all fields listed.
+
+## Angle 04 — Statement Shape And Generality
+
+- `must` `module` `d7e1952be42a71eb52` — Avoid unnecessary `@` applications and underscore-heavy argument lists Let Lean infer implicit arguments when it can.
+- `must` `review_process` `92b638c794fe707c59` — Binders Use a space after binders.
+- `must` `tactic` `3d764c0f719203167d` — Finishing Tactics Must Not Leak Goals Closing tactic APIs must behave as true finishers.
+- `must` `tactic` `9828fd3560c3b925a9` — For Modules over Rings, Default to AddCommGroup When scalar assumptions already include a ring (for example ZMod n-modules), theorem surfaces should normally use additive-group assumptions.
+- `must` `module` `cb5422076aa46fb48f` — Give top-level `def`s explicit return types Do not rely on inference for the result type of a top-level definition.
+- `must` `rewrite` `2902bea9b16ea7b0f1` — Keep Non-Strict Generalizations as Additional Lemmas If a proposed generalization changes assumptions in a non-comparable way, keep both lemmas.
+- `must` `statement` `b9039851c96a43eaf4` — Package related data and coherence assumptions together If several arguments are always used together and must satisfy compatibility conditions, bundle them into a structure rather than repeating a long list of loosely related assumptions…
+- `must` `rewrite` `fae12e036ee5d1b224` — Prefer one central general lemma over many special cases When several statements are all consequences of a more natural general theorem, prove the central result and derive the special cases from it.
+- `must` `rewrite` `b1d423c4610e039320` — Prefer pure return types for metaprogramming helpers when effects are unnecessary If a helper only computes data, return `Option`, `Except`, or another pure type rather than `MetaM` or `IO` unless effects are genuinely required.
+- `must` `instance` `95ab03e49076dcff5b` — State results under the weakest assumptions actually used Use the minimal typeclasses and hypotheses required by the proof.
+- `must` `formatting` `e323d04633572968eb` — Structuring definitions and theorems All declarations (e.g., def, lemma, theorem, class, structure, inductive, instance, etc.) and commands (e.g., variable, open, section, namespace, notation, etc.) are considered top-level and these words…
+- `must` `rewrite` `bb410dc9f014304a0d` — Use Infimum to Reduce Unnecessary Measurability Hypotheses When a definition requires m ≤ mΩ to hold, consider redefining the definition to use m ⊓ mΩ instead, eliminating the need for the user to establish m ≤ mΩ.
+- `must` `naming` `0d5e798564427bdbcc` — Use `exists_...` for existential statements If the main content of the theorem is an existential claim, especially one beginning with `∃`, prefer an `exists_...` name.
+- `must` `tactic` `8320c9d1d903a8926d` — Use `generalizing` or specialized induction principles when needed If the induction hypothesis must apply to extra variables, use `generalizing` rather than revert/reintroduce boilerplate.
+- `must` `instance` `168c3f7c745f0c56c4` — Verify That SMulCommClass Is Actually Constructible Before Generalizing When generalizing from a commutative scalar action to SMulCommClass, the generalization is only valid if the SMulCommClass instance can actually be constructed.
+- `should` `instance` `7243cafcbc54fb9bc5` — Add Return Type Annotation on simps Projections When using @[simps], add an explicit return type annotation on projections that would otherwise require @ at call sites.
+- `should` `statement` `b2f8d1159a24151c7e` — Add choose_spec Theorems Alongside choose Definitions When adding a definition that uses choose, add the corresponding choose_spec theorem documenting the choice property.
+- `should` `rewrite` `1c212e13be29959bac` — Add reusable bridge lemmas instead of repeating local workarounds If several proofs need the same small conversion or rewrite fact, add it once as reusable API in the appropriate place.
+- `should` `rewrite` `b79647889dedabbe13` — Align changes with the intended existing API If a proposed change comes from misreading the current API, revise the change to fit the intended abstraction rather than patching around the misunderstanding.
+- `should` `review_process` `ae738cd8369bd6252d` — As a client-side fallback passed to a definition with an explicit function parameter
+- `should` `tactic` `834d7748991a1b1b9c` — Avoid Artificial Source-Side Order Assumptions Do not add ad hoc order structure on a source type just to make one proof route go through.
+- `should` `naming` `1721480aaf2bcb13b9` — Avoid Autoimplicit Parameters with Single-Letter Names; Use Explicit Named Parameters Autoimplicit parameters with single-letter names (e.g., {m : ℕ}) should be avoided in favor of explicit named parameters.
+- `should` `documentation` `a4c0b7be6bcd9f96a4` — Avoid Speculative Abstractions Without Concrete Use Cases Generalization should be justified by real downstream use or standard literature terminology.
+- `should` `statement` `12b0111fa5366cbe77` — Avoid awkward `Nat` subtraction in statements Remember that `Nat` subtraction is truncated.
+- `should` `rewrite` `2e684ed21037402ed8` — Avoid overlapping or competing simp lemmas If two simp lemmas cover essentially the same pattern and one subsumes the other, keep only the stronger or more general one as `[simp]`.
+- `should` `proof` `c0925d3b2acdd1782b` — Borelize E to Avoid Explicit [MeasurableSpace E] in Statement When a measure theory lemma's proof needs [MeasurableSpace E] but the statement does not logically require it, use borelize E inside the proof body.
+- `should` `review_process` `aff56fe57c0db029e8` — Break long declarations at logical boundaries Keep short declarations on one line when they remain readable.
+- `should` `instance` `5cb93fe0baaf349178` — Class-Based Entry Points over Explicit Comparator Arguments When both an explicit comparator-argument API and a [Ord α] class-based API are possible, prefer the class-based entry point.
+- `should` `tactic` `7ee932569481e42a5c` — Class-vs-Structure Generalization Requires File-Level Restructuring LinearIsometryEquivClass exists but is "basically useless" without parent file restructuring.
+- `should` `instance` `4047389df832cc3ed8` — Derive Class Assumptions from Structural Witnesses Recover class instances from existing structural hypotheses when possible, for example deriving TopologicalAddGroup from a WithSeminorms witness inside the proof.
+- `should` `naming` `c939b64ac24a3f0756` — Distinguish type-level and subset-level properties consistently When both a property of a type and a property of subsets exist, follow the established pairing and do not blur them.
+- `should` `naming` `ad9c5cfacb33a2e8c1` — Do not encode local binder names into declaration names Do not build theorem names from variable letters like `n`, `p`, `α`, or `q` unless they are part of an established concept.
+- `should` `module` `01991bb223fbe9d78e` — Document linter, checker, and tool behavior precisely For linters and similar tools, state what pattern they detect, why it is discouraged, what they guarantee, and any important limitations or false positives/false negatives.
+- `should` `naming` `8004c0d584a16e1875` — Follow local conventions for specialized families For specialized APIs, follow entrenched local naming rather than inventing a new pattern.
+- `should` `tactic` `e9acf22f7c688bf839` — For metaprogramming APIs, prefer explicit configuration and clear errors Thread user-facing configuration explicitly through tactic, command, and elaborator APIs rather than relying on hidden global state or internal flags.
+- `should` `notation` `0c7b967612726bf2f6` — For metaprogramming, keep syntax lightweight and implementation structured Use hygienic syntax and structured APIs rather than string hacking or disabled hygiene.
+- `should` `proof` `62ce89e9075a82e7b6` — For proof-oriented fixed-size data, prefer `Fin n → α` over `Vector α n` In theorem statements and proofs, `Fin n → α` is often easier to use than `Vector α n`.
+- `should` `proof` `f5db9f8166b8d2e933` — Generalize IsConstant Beyond Germ (𝓝 x) to Arbitrary Filter When a property like IsConstant makes sense more generally, generalize to arbitrary filter even if proof is slightly more complex.
+- `should` `rewrite` `9e5e2d41f69b8627b1` — Generalize Results to Kernels When the Generalization Is Natural When a result about independence, conditional expectation, or measure theory is proved for a specific measure, consider whether it generalizes naturally to independence with…
+- `should` `proof` `6f654a09e95cf299c3` — Generalize Type Class Assumptions When No Counterexample Exists When a hypothesis is not actually needed for the result, remove it.
+- `should` `tactic` `92f22c67d46fc885b1` — Generalize Whole Theorem Families to the Weakest Working Assumptions When reviewers point out weaker assumptions (CommSemiring, IsDomain, IsReduced, etc.), apply that generalization coherently across the family instead of keeping mixed-str…
+- `should` `proof` `dab2cf45fa568f475b` — Generalize to Weakest Assumptions Prefer the weakest sufficient assumptions (e.g., ContinuousAt over ContinuousOn when neighborhood suffices).
+- `should` `proof` `885ab972c04b493e27` — Generalize to the most natural useful form, but not speculatively Generalize over types, parameters, indices, domains, codomains, filters, and measures when the proof supports a broader mathematically natural statement.
+- `should` `rewrite` `4cf7962168c657f6a1` — Handle degenerate and boundary cases explicitly instead of assuming them away Avoid unnecessary assumptions like `n ≠ 0`, `Nonempty α`, or positivity hypotheses when the zero, empty, or boundary case can be handled directly by `by_cases`,…
+- `should` `general` `519512871816876c0d` — Handle edge cases with total, uniform APIs Prefer total definitions with a fixed codomain and sensible edge-case behavior over APIs that become partial or require extra hypotheses just to state them.
+- `should` `general` `d26209ec1307e08dc9` — Hlt : ⊥ < x in conclusions (more powerful)
+- `should` `statement` `a2edd87d3b1ae121a2` — Hne : x ≠ ⊥ in assumptions (easier to check)
+- `should` `instance` `4821cd79efe08705a4` — Hypotheses Left of Colon Generally, having arguments to the left of the colon is preferred over having arguments in universal quantifiers or implications, if the proof starts by introducing these variables.
+- `should` `review_process` `0a0d38539063b73787` — Implementation Note for Deferred Generalization When generalizing a definition is deferred (e.g., for MulDistribMulAction version), add an explicit implementation note.
+- `should` `review_process` `a6dad77f22ff5fa6f9` — Implicit Parameters Use {param : Type} when: Type is inferrable from other parameters Parameter appears in types but not needed at call site
+- `should` `module` `f576c54d903a3905c3` — Import DAG: Specialized Files Should Be Leaves Specialized results should import from generic files, not the reverse.
+- `should` `statement` `44830fce14e778aafc` — In category theory, prefer isomorphism over equality of objects Use `Iso` or equivalence-style statements rather than literal equality of categorical objects unless equality is truly the right notion.
+- `should` `tactic` `950b41cd3e0317359d` — In meta code, manage context and reduction explicitly Use `withMainContext` when interacting with the local context, but do not confuse it with goal focusing.
+- `should` `tactic` `f029b15264b4f8ccbe` — In metaprograms, distinguish local variables from metavariables Do not identify variables by user-facing names alone or conflate free variables with metavariables.
+- `should` `naming` `05f0cb0087dfc9fa23` — Inline one-use helpers; name repeated nontrivial expressions If a short local helper is used only once, inline it.
+- `should` `instance` `f5c98c8870f8c3776f` — Instance Generalizations: Use ∀ i, HasProduct (g i) Over (Π i, g i) Form When adding an instance for iterated products, use the ∀ i, ...
+- `should` `naming` `fd999fb16f3da15be6` — IsMaxOn Lemmas over Direct IsMaxOn/IsMaxFilter Prefer isMaxOn lemmas (e.g., isMaxOn_iff) over directly using IsMaxOn/IsMaxFilter.
+- `should` `review_process` `1d85d8d8bd600e47aa` — Keep Existence Statements Universe-Stable Existence theorems should not accidentally allow witnesses to vary with irrelevant universe choices.
+- `should` `instance` `9f784361ca6b7db09d` — Keep Fintype Local When It Is Only a Proof Device If a theorem statement only needs structural finiteness or emptiness facts, do not force a global Fintype assumption just to run a proof.
+- `should` `naming` `589322a1254c3ccc27` — Keep `:=`, `by`, and infix operators at the end of the previous line Do not start a new line with `:`, `:=`, `by`, or infix operators such as `=`, `+`, `*`, `≫`, or `∘`.
+- `should` `instance` `3b3cdc156c2559970e` — Keep assumptions minimal and do not expose proof-only hypotheses Remove unused variables and avoid stronger typeclass assumptions than the statement needs.
+- `should` `review_process` `99919a46fc98d3ad2b` — Keep definitions minimal; move assumptions to lemmas Do not bake unnecessary finiteness, decidability, nonemptiness, or side conditions into definitions.
+- `should` `general` `f765b0c62ffc7cf55a` — Keep files mathematically cohesive Do not leave declarations in a file merely because they were first needed there.
+- `should` `general` `b81c7533dba7dfeff6` — Keep lines within project limits Break long lines rather than exceeding the repository’s line-length conventions, except for rare unavoidable cases such as URLs.
+- `should` `general` `b2be2438c4bbd5c3b9` — Keep structures minimal and derive redundant fields Store only essential data in structures.
+- `should` `documentation` `21e36fdcdc7717da76` — Keep terminology consistent within the file and API Use one term consistently for the same concept rather than alternating between synonyms.
+- `should` `proof` `eb07f8363c19a56828` — Keep theorem statements semantically precise and free of proof artifacts Do not expose arbitrary choices, chosen witnesses, auxiliary points, implementation details, or intermediate constructions that arose only in the proof.
+- `should` `module` `72b236fb88af4d9ab5` — Land prerequisites and broad refactors separately If a change depends on a missing general lemma, new abstraction, or large reorganization, introduce that in a preliminary or follow-up PR rather than burying it inside a domain-specific cha…
+- `should` `proof` `6554cb76ddd28e4f7f` — Let/have over Anonymous I Binders Prefer let/have over anonymous implicit binders (I) for readability in proof blocks.
+- `should` `documentation` `eed5574470db7cadff` — List the key exported declarations rather than every auxiliary lemma.
+- `should` `naming` `f6a1cb0035a2aebd0c` — Make inferable arguments implicit and non-inferable ones explicit Use implicit binders `{...}` for parameters Lean can reliably infer from explicit arguments or the goal.
+- `should` `naming` `d5bf2e1199aaae6d39` — Make names reflect theorem shape faithfully: equivalence, equality, implication, transport, and specialization should be legible from the name.
+- `should` `naming` `a9a0b5040ce8de2b8b` — Mirror existing APIs when adding analogous constructions If you add a construction parallel to an existing one, copy the established naming pattern, assumptions, companion lemmas, ext lemmas, and simp behavior.
+- `should` `review_process` `2795a777a4a9d832e8` — Model Combinatorial Families as Predicates Before Enumerations When formalizing a new combinatorial notion, default to a predicate carrier (Finset α → Prop or Set α → Prop) unless explicit finite enumeration is a core computational require…
+- `should` `naming` `057b31e12fb8825d41` — NonZeroSMulDivisors Extends nonZeroDivisors Pattern When defining a "non-zero divisors" concept for a monoid action M × α → α, name it nonZeroSMulDivisors and structure the API as an extension of nonZeroDivisors.
+- `should` `tactic` `0985c4dbfe5f3969b8` — NormedDivisionRing over NormedField When generalizing asymptotic theorems, prefer NormedDivisionRing (non-commutative-safe) over NormedField.
+- `should` `statement` `f1bd2ff80237a1349b` — Order declarations by dependency and strength Place foundational lemmas before results that use them, and weaker-assumption sections before stronger-assumption sections.
+- `should` `statement` `91d5915fe0e419e29f` — Parent outParam Already Fixes the Type When a parent class already determines a parameter through outParam, do not repeat that outParam in child classes.
+- `should` `module` `0a8e7b906d6d23f85c` — Prefer Semilinear Maps Over Domain-Specific Module Copies When the same mathematical result can be expressed in terms of a semilinear map or a specialized domain-module copy, prefer the semilinear map formulation.
+- `should` `statement` `44bb21bedf2f2ce095` — Prefer Structured Equality Hypotheses Use structured assumptions such as EqOn f g s and f =ᶠ[𝓝[s] x] g for local congruence results.
+- `should` `instance` `08d660de3b042cfcc2` — Prefer Structured Nonemptiness Predicates Use canonical Nonempty predicates when the API already supports them, rather than inequality-to-empty-set encodings.
+- `should` `instance` `2cf3736f214ffd03dc` — Prefer Structures Over Classes When Class Status Adds No Convenience Classes are useful when typeclass resolution provides automatic inference.
+- `should` `tactic` `5e47756823db231b33` — Prefer Type Classes Over Concrete Types When a lemma about group/ring/monoid homomorphisms can be stated with a type class, generalize to the type class before merging.
+- `should` `proof` `8308659416e3202b44` — Prefer Universe-Polymorphic Declarations When Generalizing When a lemma or definition is generalizable across universes, make it universe-polymorphic rather than fixing a specific universe level.
+- `should` `documentation` `54159dc7f321786c32` — Prefer `:= rfl` for definitional facts If a declaration is definitionally true, write `:= rfl` rather than `:= by rfl`.
+- `should` `review_process` `b6a910dbddf9c7bc93` — Prefer `<|` and `|>` over `$` Use `<|` for right-associative application and `|>` for pipelines.
+- `should` `tactic` `d7c5a644d7b5ecdcba` — Prefer `choose` for uniform existential witnesses When a hypothesis has the form `∀ x, ∃ y, P x y`, use `choose` instead of manually chaining `Exists.choose`.
+- `should` `notation` `94e8769f9690ecc5b2` — Prefer `fun x ↦ ...` for lambdas In Mathlib code, write lambda expressions with `↦`.
+- `should` `tactic` `451e77e21c5831fefc` — Prefer `refine` for partial constructions and controlled subgoals Use `refine` when you want to build part of a term now and leave explicit holes for later.
+- `should` `rewrite` `329ba54f19d9e836ac` — Prefer a new simp-normal-form copy over forcing a bad statement If an existing theorem has a useful noncanonical statement, keep it, and add a separate simp-normal-form version tagged `@[simp]`.
+- `should` `naming` `5a510e24bbfa1a8d69` — Prefer aliases and projections over reproving equivalent lemmas If a new lemma is just a symmetric form, one direction of an `iff`, or a renamed restatement, define it via `.symm`, `.mp`, `.mpr`, or `alias` rather than giving a new proof.
+- `should` `instance` `fe7265c06461387fa2` — Prefer ambient-type membership hypotheses over subtype formulations When a theorem is about elements of a set or substructure, prefer hypotheses like `x ∈ s` over introducing subtype variables `(x : s)` unless the subtype itself is essenti…
+- `should` `notation` `c3ae46d4e5a1f38f2b` — Prefer compact constructor and existential syntax When building conjunctions, existentials, or structures, use `⟨..., ...⟩`, `use`, or `refine ⟨..., ?_⟩` rather than `constructor`/`existsi` boilerplate.
+- `should` `naming` `34a6ba6bacb51d0b32` — Prefer concise, guessable, statement-driven names Use the shortest conventional name that remains clear.
+- `should` `tactic` `dcb5125ee1aad5ef70` — Prefer direct projections when destructuring is unnecessary If you only need fields like `h.1` and `h.2`, use them directly instead of destructuring the whole hypothesis.
+- `should` `statement` `ab06d9fa3ad20da0e4` — Prefer direct, curried hypotheses over bundled existential or conjunctive assumptions If users naturally supply separate facts or witnesses, take them as separate arguments rather than hiding them inside `A ∧ B`, `∃ x, ...`, or implication…
+- `should` `documentation` `a912f1f5a99bed3ccc` — Prefer fixing documentation over suppressing doc lints Do not use `@[nolint]` or `@[inherit_doc]` as a generic escape hatch for missing or poor documentation.
+- `should` `instance` `9fd09f012dbea48463` — Prefer local `classical` and narrowly scoped options When classical reasoning or special options are needed, introduce them locally rather than globally.
+- `should` `statement` `ca46f4c8a475a8a7c2` — Prefer local or filter-based hypotheses when the conclusion is local For within-set, neighborhood, asymptotic, or convergence statements, state assumptions on the same set or filter as the conclusion.
+- `should` `review_process` `336c588dabd73d7d5a` — Prefer set-level formulations over finitary encodings when the mathematics is set-based Do not force a `Finset` or `List` representation when the statement is really about sets or unordered collections.
+- `should` `review_process` `3207b48c0cd6dead0a` — Prefer standard container APIs and match their assumptions Use the dedicated API for `Set`, `Finset`, `List`, `Multiset`, `Finsupp`, `DirectSum`, and similar structures rather than ad hoc recursive definitions or manual conversions.
+- `should` `module` `eb7745b141d2aaf940` — Prefer the earliest appropriate file in the hierarchy If a result is broadly useful and does not depend on later theory, move it upstream to the earliest reasonable module.
+- `should` `proof` `5128f03d3c8694467d` — Prefer the most general reusable lemma when the argument is abstract If a proof only uses general structure, use or state the theorem at that level of generality.
+- `should` `review_process` `5cfe053d45128ef0c2` — R1Space over T2OrLocallyCompactRegularSpace Use R1Space (weaker but sufficient) over T2OrLocallyCompactRegularSpace.
+- `should` `instance` `76b11e453df994966a` — Remove Redundant haveI Scaffolding Local instance scaffolding should disappear once inference works directly.
+- `should` `proof` `7baad63c823843fe68` — Remove Unnecessary Hypotheses If a theorem is provable without a hypothesis, prove it without that hypothesis.
+- `should` `rewrite` `de4a87ef235abfede5` — Remove Unnecessary Lambdas from Theorem Statements When a theorem is intended to be used for rewriting, do not add unnecessary fun lambdas to its statement.
+- `should` `naming` `9ccccd2bd74276c9fa` — Reuse existing definitions and keep one canonical abstraction Before adding a new definition, check whether Mathlib already has the concept.
+- `should` `general` `69849478ceb5efbfa8` — Set/metric → [Continuous]
+- `should` `statement` `f9060c09b1eae24386` — Split conjunctions and independent conclusions into separate lemmas Avoid bundling reusable facts into a single theorem with conclusion `A ∧ B` unless the conjunction itself is the natural API.
+- `should` `module` `412586753d7dbefd35` — Split large or mixed-purpose files along real boundaries If a file becomes too large, mixes distinct topics, or accumulates heavier dependencies, split it into smaller focused modules.
+- `should` `documentation` `1ae6eef8f13b526394` — State assumptions, caveats, and exact behavior accurately Mention non-obvious hypotheses, quantifiers, coercions, and limitations, and ensure the docstring matches the code exactly.
+- `should` `rewrite` `a020962ee16875bc41` — State the strongest natural conclusion the proof gives If the proof naturally yields an equality rather than an inequality, an `iff` rather than an implication, or a stronger structural conclusion such as `Subsingleton`, state that stronge…
+- `should` `rewrite` `4db0e3664eb1f7be5b` — Treat `simpNF` linter failures as real issues If the `simpNF` linter reports a problem, fix the lemma statement or attribute rather than silencing it with `nolint simpNF`, except as a documented last resort.
+- `should` `rewrite` `06743944f9ec8e8835` — Upgrade One-Way Theorems to iff When Naturally Bidirectional Proactively convert directional theorems to iff form.
+- `should` `notation` `83cde7db2a4b6c5348` — Use (i : ...) Over ∀ i for Hypotheses When stating a hypothesis that quantifies over an index, use (i : ...) binder syntax rather than ∀ i, ....
+- `should` `naming` `36d54f69cb11f7111d` — Use Explicit [DecidableEq] Arguments Rather Than Classical.decidableEq Fields When a definition or theorem needs decidable equality, add explicit [DecidableEq α] arguments rather than relying on Classical.decidableEq as a field or implicit…
+- `should` `documentation` `fa227da04b85292104` — Use `#guard_msgs` and related tools for tactic tests When testing tactics, elaborators, warnings, or expected failures, use `#guard_msgs`, `fail_if_success`, and similar tools rather than unchecked comments or informal examples.
+- `should` `naming` `74f2dd8a5b3a5c6dce` — Use `..._of_...` for implication lemmas Reserve `of` for names read as “conclusion from hypothesis,” and put the conclusion before the hypothesis: `conclusion_of_hypothesis`.
+- `should` `review_process` `b75e7fe3da172da289` — Use `@[implemented_by]` only to improve performance without changing semantics When a clean specification is slow to compute, keep the user-facing definition and connect it to a more efficient implementation with `@[implemented_by]`.
+- `should` `naming` `71cb068e923d7d37c0` — Use `Stronger.toWeaker` for explicit inheritance maps When naming explicit inheritance or forgetful instances outside the `inst...` pattern, use `Stronger.toWeaker`.
+- `should` `naming` `90cdc2c64f4981418f` — Use `_left` and `_right` systematically for side-specific variants For binary operations or side-specific statements, use `_left` and `_right` to indicate which side varies, is fixed, or is cancelled.
+- `should` `general` `b7c3ff19b278c63f09` — Use `_root_` or `nonrec` only to avoid real shadowing problems Do not write `_root_.foo` unnecessarily, but do use `_root_` or `nonrec` when needed to refer to an existing declaration rather than a shadowing local one.
+- `should` `tactic` `36139ea49015f9d668` — Use `gcongr` for monotonicity-style relational goals For inequalities and similar goals that follow from monotonicity or generalized congruence, prefer `gcongr` over manual monotonicity lemmas.
+- `should` `tactic` `4ea997e91340847fae` — Use `lia` for linear arithmetic over `Nat` and `Int` For linear arithmetic over naturals and integers, prefer `lia`.
+- `should` `documentation` `a1ef0541187e4eeae8` — Use `library_note` only for reusable library-wide rationale Create a `library_note` only for design guidance that matters across multiple files or the whole library.
+- `should` `tactic` `9a3ea5e593316bf5de` — Use `rcases` and `rintro` when destructuring with generalization When pattern matching while also generalizing dependent variables, prefer `rcases` and `rintro` over plain `cases` and `intro` when they produce a cleaner and more robust pro…
+- `should` `tactic` `f9c8df2233972505e5` — Use bundled morphisms and equivalences when they are the standard interface If a map preserves structure, define it as the appropriate bundled object such as `RingHom`, `LinearMap`, `AlgHom`, `ContinuousLinearMap`, `Equiv`, or `OrderIso` r…
+- `should` `naming` `d9d7a4ec00bbfc1e02` — Use conventional binder names and established argument order in statements Within declarations, use standard variable names (`f g`, `x y`, `s t`, `R`, `M`, `ι`, etc.) and follow the established argument order of the surrounding API.
+- `should` `statement` `533bcea9b6eb913655` — Use one canonical representation; avoid duplicate APIs Choose a canonical spelling or normal form for each concept and state the main lemmas there.
+- `should` `proof` `8b33b3c51442fa1844` — Use proposition-level finiteness and the right cardinality notion Prefer `[Finite α]`, `s.Finite`, `Nat.card`, or `Set.ncard` when only finiteness or cardinality is needed, and obtain a `Fintype` locally only if the proof requires computat…
+- `should` `notation` `e5ad9d9a7b528bf61e` — Use standard mathematical notation and statement forms Prefer canonical forms such as `x ∈ s`, `s ⊆ t`, `{x | P x}`, `∀ x ∈ s, ...`, `∃ x ∈ s, ...`, `S.Nonempty`, `∑ x ∈ s, ...`, and `∃!
+- `should` `notation` `b4f415cccb8e092edb` — Use standard parser, elaborator, command, and extension infrastructure When adding syntax, commands, attributes, or tactic interfaces, use the established Lean and Mathlib parser/elaborator mechanisms and match the style of analogous exist…
+- `should` `general` `0fc51714b0b3e1e61a` — Use the most structured standard representation of the mathematics Prefer the representation with the strongest existing API support, such as `Equiv` for bijections, `PartialEquiv` for partial equivalences, `Finset` for finite unordered co…
+- `should` `review_process` `5139d0a1c189f8a8fd` — Use variable Scope to Eliminate Redundant Type Variables When f and g are already defined on different types via a variable line, no need to reintroduce a new type variable.
+- `should` `proof` `7bc4abc4e0c4eae37a` — Weaken Equivalence Assumptions to Surjective Homomorphisms When Possible When a proof only needs image-surjectivity behavior, do not keep an Equiv assumption.
+- `should` `instance` `19e264105b0f1afc92` — When Local Decidable Inference Is Still Missing Upgrade a proof-local classical block to classical!
+- `should` `statement` `826f80c5e4bfa0fc7d` — When both bundled and unbundled or abstract and concrete consumers matter, provide the general theorem and the minimal companion wrappers both styles need.
+- `should` `statement` `1a1020a117d932af8e` — Write statements in canonical forms targeted by existing API Prefer standard formulations such as `iSup` over `sSup (Set.range f)`, `Function.Surjective` over `∀ y, ∃ x, ...`, and the correct cardinality API for the object involved.
+- `may` `review_process` `542c62c03245576f4f` — Add type ascriptions for ambiguous numerals If Lean may infer the wrong type for a numeral, add an explicit type ascription or cast.
+- `may` `instance` `2bfd71428dd9836dcd` — Choose statement shapes that downstream rewriting, `simp`, and typeclass search can consume without transport or elaboration scaffolding.
+- `may` `tactic` `5b47eeadb8ce6337f5` — Clear Irrelevant Variables Before Statement-Shaping Steps Clear section variables that are not semantically part of the target theorem before rintro, cases, or rfl-driven steps that can pull them into generated statement terms.
+- `may` `tactic` `ffaf7cc4321dede749` — Generalize CommSemiring → Semiring When Possible Don't require commutativity unless the proof actually needs it.
+- `may` `review_process` `4d2e659154302bdf1a` — Localize options and lint suppressions Use `set_option ...
+- `may` `statement` `bb850353eece631b35` — Mixed Type Parameters Can Break Universe Polymorphism When universe parameters are applied to mixed type parameters, polymorphism can break unexpectedly.
+- `may` `naming` `5a07af6a31b60eac70` — Named Accessors Over Numeric Projections When a structure has a field with a meaningful name, use the named accessor (.field) in lemma statements and projections rather than numeric projections (.1, .2).
+- `may` `instance` `0042a1b76d01853211` — Nonempty-Wrapper Typeclass Pattern [Nonempty GCDMonoid α] as explicit parameter is unusual but acceptable given MetrizableSpace precedent.
+- `may` `rewrite` `4ad011d39e8826f09a` — Same-Universe Primed Lemma Convenience When generalizing to multiple universes, also provide a primed simpler version for the same-universe case.
+- `may` `tactic` `45e8f95c3392786f97` — Split Strong-Hypothesis Equalities from Weak-Hypothesis Bounds When an elegant equality theorem needs a strong assumption but the core monotone/bound statement does not, publish both layers instead of forcing all users into the strong assu…
+- `may` `general` `6d85397df7937663a1` — Use Canonical Elements Instead of Classical.arbitrary When a type has a canonical element (e.g., 0 for LinearOrderedAddCommGroup), use it directly.
+
+## Angle 05 — Abstraction And API Ownership
+
+- `must` `rewrite` `262c45660ed02e524a` — A rewrite must state which of the three layers it is targeting.
+- `must` `definition` `950e91e01b11096f68` — Concrete bad example: Definition 12.20.2 should not end in PageOneFiltration, PageOnePresentation, or LimitOneData; it must keep the recursive filtration pieces and resulting E_∞ / degeneration layer as direct public declarations.
+- `must` `general` `ab7e48a29f5c5b886a` — Control-metadata must not enter the public API: if such a quantity is only helping the formalization/recursion/automation run, keep it out of the mathematical declarations entirely rather than packaging it as data.
+- `must` `module` `4e14072d606cd39cd6` — Even below that threshold, simplify to the shortest unambiguous namespace form whenever possible.
+- `must` `notation` `ecf204f7721a488fc6` — Handle Malformed Syntax Without Panicking Parser recovery may inject missing nodes, so elaborators must fail gracefully.
+- `must` `naming` `1adbf047a7feb328ad` — If the item is a numbered Definition that only recalls/specifies a canonical notion, there must not be a bare public compatibility alias such as abbrev Foo := CanonicalFoo as the main declaration.
+- `must` `naming` `368f6ddd3051ec852e` — If the source names recursive objects such as B_r, Z_r, B_∞, Z_∞, E_∞, or analogous stages, those objects or exact canonical equivalents must remain directly visible in the public API; they must not survive only as fields of a wrapper stru…
+- `must` `module` `8664a9560de8db08c8` — Keep Membership Work in Set-Like Structures Until Output Set-membership checks in utility code should stay in set-like containers through the main algorithm.
+- `must` `review_process` `e58ab11a9b7b1d9f4b` — Keep Unpickled Region Lifetimes Explicit Unpickled data is tied to region lifetime and must not outlive its backing region.
+- `must` `naming` `c76762305499616739` — No non-mathematical control fields (hard): do not introduce fields/parameters/declarations whose role is only implementation control, search budget, timeout, heartbeat, iteration count, bookkeeping, or orchestration metadata.
+- `must` `rewrite` `a0276be68aa5f375a9` — Normalize CLI Paths Before Lookup Cross-platform tooling should normalize user path input before key matching.
+- `must` `module` `c30cf1fce6acb01a4a` — Prefer protected Fields over Restoring @[protect_proj] Mark structure fields protected when namespace-qualified access is required.
+- `must` `rewrite` `cf45641675f0290a55` — Reducible definitions are always unfolded
+- `must` `rewrite` `c7231f0826e7561b1b` — Respect Documented Core API Return Shapes Core tactic APIs often return structured tuples with semantic ordering.
+- `must` `naming` `fe934b1cb4fb025acb` — Reuse existing tactic infrastructure in metaprograms Before adding a new tactic, check whether core Lean or Mathlib already provides the needed behavior.
+- `must` `rewrite` `9c0288cca3d176f3e3` — Stage Downloads and Rewrites Through Temporary Paths External fetches and file rewrites must avoid leaving partial outputs after interruption.
+- `must` `bridge` `ee816253ec352e8a87` — Start from the best existing owner abstraction in mathlib or the project; typechecking alone is not evidence that the chosen level is right.
+- `must` `rewrite` `4b5e5a6e3e2768d300` — Use Canonical Try-This APIs Instead of Parallel Stubs Tactic suggestion infrastructure should converge on the active upstream API.
+- `must` `review_process` `acffde313272ee791f` — Use Fail-Fast Network Flags in Automation Automation that downloads metadata or artifacts must treat HTTP failures as hard failures.
+- `should` `general` `faaf382da3eec0ad99` — / followed by recall CategoryTheory.Over is correct; /-- ...
+- `should` `bridge` `5ddbaa7a6e982a04ea` — A bridge/view construction is presented as a second core owner
+- `should` `naming` `abd3cc7ead539d0cd1` — Add extensionality and eliminator support for new types For new structures, bundled maps, and wrapper types, provide `@[ext]` lemmas and `ext_iff` when useful.
+- `should` `naming` `2103ba9ff8e3f07bdb` — Allowed abbrev exception: keep an abbrev only if it is a short, stable, high-reuse core vocabulary name with strong downstream reuse.
+- `should` `notation` `ee0bcdffc8bbd348a4` — Avoid Raw Syntax Indexing Do not use direct syntax accesses like stx.raw[0][2].
+- `should` `module` `654a088461eba1c292` — Avoid `_root_` unless it is genuinely needed Do not use `_root_` to work around poor namespace choices.
+- `should` `statement` `29725f079d8b38c8af` — Avoid arbitrary noncanonical choices in core definitions Do not bake unnecessary choices into public definitions.
+- `should` `rewrite` `a8146c5ee3108e9e32` — Avoid redundant evaluation simp lemmas Do not add extra `_apply_apply`-style simp lemmas if they are already derivable from a simpler `_apply` lemma.
+- `should` `naming` `61e0030230b124beb1` — Avoid shadowing local names Do not reuse an existing name for a different object in a nested scope unless there is a compelling reason.
+- `should` `module` `fe36a7c9736c38b7e3` — Avoid unnecessary or overly deep namespaces Do not introduce wrapper namespaces that add no semantic value or force users through internal paths.
+- `should` `notation` `ba310f9aa4d81f282c` — Build Optional Rewrite Locations from Typed Location Values Syntax-generation code should keep location fragments typed until final quotation.
+- `should` `module` `d21296ecbec8cba16e` — Centralize Shared Attribute Registration Register shared simp-attribute infrastructure in dedicated attr modules and annotate concrete lemmas at declaration sites.
+- `should` `notation` `7c98f5a52f04a38e75` — Clean Annotations Before Head-Symbol Matching Expression-shape checks should ignore metadata and annotation wrappers.
+- `should` `naming` `218a1ce21d3d71b681` — Disambiguate Overloaded Root Names with Qualified Constants Use fully qualified constants such as MeasureTheory.Measure when root-level names are overloaded or cause elaboration slowdowns.
+- `should` `instance` `03023fb8a8350baa1f` — Do not add tautological or purely definitional lemmas without API value Avoid lemmas whose statement is just a syntactic tautology or trivial `rfl` unless the named lemma materially improves rewriting, discoverability, or the public API.
+- `should` `review_process` `f11f9ff7c8b50fef15` — Do not collapse a source-facing item directly into a core/canonical owner when the source item is defining additional mathematical content.
+- `should` `proof` `37c5a70164fb6d55be` — Do not let proof convenience, implementation boundaries, or temporary porting scaffolding determine the public interface.
+- `should` `tactic` `f7ca85f95d28d15e1a` — Elab_rules Over Manual Elaboration Attributes Use elab_rules rather than @[commandElba], @[termElab], or @[tactic].
+- `should` `notation` `5eb95b4aadd18265e2` — Elab_rules Pattern for Extending Existing Syntax When adding behavior to existing tactics, use pattern-based elab_rules and avoid fresh elab declarations that shadow existing implementations.
+- `should` `naming` `9a94e4ee2f52c790cd` — Exact-interface reuse rule: if the current file wraps a canonical theorem/lemma/iso/equiv/def with the same interface via a renamed abbrev/def/theorem, remove that wrapper and refine to direct recall/reuse.
+- `should` `general` `6f39bb7d128e75e2ab` — Expose real mathematical objects directly; do not hide them behind `...Data`, `...Package`, chosen witnesses, or implementation wrappers unless that packaging is mathematically essential.
+- `should` `general` `0db48f4eccf7aa60da` — File compiles under lake env lean {{TARGET_FILE}}.
+- `should` `tooling` `96e0517216f2cdb17d` — Filter Non-Specific Discriminator Keys in Search Indexes Search structures should reject wildcard-only keys that produce low-signal candidates.
+- `should` `general` `fdaf272bc46f2ab6ec` — ForallTelescope — not manual telescope builders
+- `should` `naming` `a8a79f7c525264953e` — Formalization abstractions introduced to remove dependent-type bookkeeping and unify reuse are accepted when mathematically faithful, even if textbooks do not name them explicitly.
+- `should` `general` `bdf2705809ff65742c` — GetAppFn / getAppArgs — not bespoke parsing
+- `should` `general` `910051c8051aa63eab` — GetConstInfo — not raw constant inspection
+- `should` `proof` `31b1827c78b5b568d3` — If the file exposed entrywise/coordinate-level data, the review checked whether those entries are really the coordinates of a known higher-level object such as a HomologicalComplex, Functor, GradedObject, FilteredObject, sheaf, or represen…
+- `should` `review_process` `8d20164d69b2c42f92` — If the source itself gives a recursive / inductive / iterative construction and Lean can express it faithfully, the reviewed file should keep that recursive construction rather than replacing it by chosen data or a public wrapper structure.
+- `should` `notation` `f5b0b52ddce437d293` — In metaprograms, prefer macros for syntax sugar and `MetaM` for real logic If custom syntax is only a wrapper around existing syntax, implement it with `macro_rules`.
+- `should` `tactic` `4e8f4dc94079f9c96b` — Instantiate Metavariables Before Goal-Shape Checks Run instantiateMVars on goal types before checking predicates such as isProp or pattern-matching on target shape.
+- `should` `instance` `37423808f43e1ccb15` — Introduce new public declarations only when they are independently useful Minimize the public API surface: add new public `def`s, lemmas, structures, and instances only if they are genuinely reusable.
+- `should` `general` `b8b01a8a8df994895e` — Keep Lake Configuration Lightweight Keep lakefile.lean focused on package configuration and move heavy traversal or generation logic to dedicated scripts or executables.
+- `should` `module` `0372c35fe69eba7997` — Keep Mathport Syntax Reachable Through Mathlib.Mathport.Syntax When tactic syntax is moved or removed, preserve mathport entrypoint compatibility.
+- `should` `proof` `1df9ff63781e67d2cd` — Keep Quoted Proof Builders Shallow Structure quoted helper proofs so each q step applies one focused lemma and uses direct reflexive subproofs where possible.
+- `should` `tactic` `1683d3c7d62854e50a` — Keep Reusable Tactic Kernels in MetaM Reusable tactic machinery should be expressed at the metavariable layer.
+- `should` `general` `2b6e3a6a4f725eddd6` — Keep Shared Helpers in the Package That Owns the Type Cross-package helper APIs should live in the upstream package that owns the extended type.
+- `should` `review_process` `58f69522700a344429` — Keep Tooling Defaults Portable Automation defaults should rely on tools commonly present in CI and developer environments.
+- `should` `review_process` `a66dac4989e7e61401` — Keep `autoImplicit` off and declare variables explicitly Do not rely on undeclared implicit variables.
+- `should` `bridge` `d46df5761bbe32d39d` — Keep concrete models as specializations or views of an intrinsic interface, not as the public root object.
+- `should` `module` `1b08368f9c3125603c` — Keep internal helpers out of the public API Mark proof-specific or implementation-only helpers as `private` when they are only internal details.
+- `should` `module` `2f81e33793a577969a` — Keep module hierarchy clear, canonical, and non-redundant Organize modules by the main mathematical object or logical strength, using established Mathlib hierarchy and naming.
+- `should` `rewrite` `2c527be3944863a8a8` — Keep the public API surface minimal and stable Expose clean characterization lemmas rather than implementation-heavy details, and avoid forcing users to rely on unfolding internal definitions.
+- `should` `general` `ed877af1744b4b2dbe` — List.splitAt — not custom split logic
+- `should` `proof` `ff6c4842fd7e04692a` — No ASCII lambda arrows fun ...
+- `should` `notation` `f631a9df34abb7e939` — No Duplicate Syntax Declarations Across Port and Main Implementations When promoting a partially ported tactic or command, keep one canonical syntax declaration.
+- `should` `instance` `7bdeab4eb7bac9561c` — No derived layer has been left as primitive public data when it should naturally come from the owner abstraction (for example homology views, short-complex views, canonical maps, page transitions, universal-property API, coercions, instanc…
+- `should` `module` `69383adf0dfb5c6c9f` — No essential carrier/ring/module parameter should remain implicit when later binders do not determine it uniquely.
+- `should` `module` `492a34b5ddad8a3ed8` — Place declarations near related material Put new lemmas and definitions next to the existing declarations they extend or characterize.
+- `should` `general` `0a613c7ada10f52c00` — Prefer Declaration Attributes Over Detached Pretty-Printer Commands Attach pretty-printer behavior to declarations with attributes such as @[pp_dot] or @[pp_with_univ].
+- `should` `tactic` `26f8c3fbe2c828fbf3` — Prefer Idiomatic Core Building Blocks Use core idioms (mkFVar, core traversals) over bespoke structures.
+- `should` `notation` `c12001775cfeee16e6` — Prefer Stable Identifier APIs Over Name-Based Context Scans Metaprograms should read local declarations through stable identifier APIs.
+- `should` `tactic` `fef1bddfdad6580f11` — Prefer Term.elabAppArgs for Dependent Application Elaboration Tactics that apply expressions to generated arguments should use term-elaborator helpers.
+- `should` `notation` `433a220b3930a4cc06` — Prefer `abbrev`, notation, or canonical definitions over parallel wrappers If a new `def` would only create an unnecessary abstraction barrier, prefer `abbrev`, notation, or a single canonical definition with specialized lemmas.
+- `should` `bridge` `47b10b2f9a823a322d` — Prefer invariant, structural, universal, and functorial interfaces over coordinate, presentation, realization, or index-heavy encodings.
+- `should` `naming` `9100a6eebe4c714cb9` — Prefer short term-style proofs over tactic blocks If a proof is naturally a single term, write it directly instead of opening tactic mode.
+- `should` `notation` `3a5e2e72d74c2eb7c4` — Prefer the most specific nested open for repeated calls (for example open SemiRepresentableFamily.Hom then presheafApp, not SemiRepresentableFamily.Hom.presheafApp).
+- `should` `tactic` `8e88e50cb141626152` — Preserve Diagnostic Messages in Tactic Wrappers Save existing message state, capture new messages during wrapped tactic execution, and restore or merge messages correctly on both success and failure.
+- `should` `naming` `d726035587198fbd10` — Preserve backward compatibility when changing public API When renaming, moving, or replacing a public declaration, keep a deprecated alias or wrapper so downstream code still compiles with a warning.
+- `should` `naming` `8f85a0ad607321b1ee` — Preserve downstream compatibility when changing existing API When generalizing or refactoring an existing theorem, avoid unnecessary breaking changes in argument order, explicitness, names, or statement shape.
+- `should` `rewrite` `d8883b14ffeab92917` — Preserve source mathematics; do not accept an abstraction upgrade that changes the object, the notion, or the domain of validity.
+- `should` `instance` `2299258d33c7e58e0f` — Prevent accidental global instances Do not introduce global instances unless they are canonical and intended everywhere.
+- `should` `proof` `97b743657d51bbe3f0` — Provide smart constructors when they remove routine proof obligations When constructor proofs can be filled in canonically or computed internally, offer smart constructors for common use.
+- `should` `tactic` `93d83c0feabcdd82cd` — Put documentation on the canonical user-facing declaration Attach the main docstring to the declaration users should hover or search for, not to a wrapper, helper, or re-export.
+- `should` `module` `dce6e8689ccf62b972` — Put each declaration, instance, and theorem under its natural owner namespace and in the lowest dependency layer where it belongs.
+- `should` `naming` `1d30f2a76d410e13a0` — Quarantine deprecated or transitional API If deprecated names or wrappers would clutter an active file, move them to a dedicated deprecated section or file.
+- `should` `module` `e4033e294b0ff80bf8` — Quote Generated External-Tool Config Values Quote generated file paths and arguments in tool config files.
+- `should` `naming` `3f69c90c5945162f71` — Read Secrets from Environment Variables Credentials should be injected by environment, not embedded in code paths.
+- `should` `instance` `ef3b7db6c3a7e14112` — Register aesop Ext Rules Through Tactic Entry Points aesop ext automation should be registered as tactic rules, not plain apply lemmas.
+- `should` `documentation` `32e99e0e3f3d57dfcb` — Remove dead code and duplicates Delete commented-out code, obsolete declarations, duplicate lemmas, unreachable branches, and unnecessary alternate names unless there is a clear API reason to keep them.
+- `should` `proof` `211d904a6069dbc691` — Remove redundant public parameters when they can be derived internally; do not keep constructor clutter for the implementation's sake.
+- `should` `naming` `6dc22706867be2746d` — Rename public API only for a clear benefit Do not rename declarations gratuitously.
+- `should` `rewrite` `c37bff32b008fa192d` — Repairs increased reuse and reduced overall surface length where semantics were unchanged.
+- `should` `review_process` `59f74ea101e12ca00d` — Repeated index arithmetic/source-target bookkeeping has been replaced by an appropriate shape/relation/translation abstraction when possible.
+- `should` `review_process` `d396856846da74214e` — Return exactly one of: APPROVED REVISE: <one concise paragraph>
+- `should` `tactic` `6652aff5a8a13cc69a` — Reuse Shared Error-Decoration Helpers Layered tactic error reporting should reuse shared helper utilities.
+- `should` `general` `de931eae55c467f6d5` — Reuse canonical declarations directly; wrappers, shadow APIs, and same-shape aliases need real new mathematical content or they should disappear.
+- `should` `notation` `4f85c518556d583061` — Reuse existing Mathlib APIs and notation Do not reimplement standard lemmas, wrappers, encodings, or notation that already exist in Mathlib/Core.
+- `should` `module` `173d17a51527bb96c0` — Review the final public statement/body for idiomatic short form after typechecking: prefer ordinary calls over @...
+- `should` `rewrite` `36177707547ee8c7f4` — Route Version-Conditional Tool Calls Through One Helper Fallback binaries and system binaries should share one invocation path.
+- `should` `module` `557bd497bc98a18d85` — Scope instances carefully and keep them canonical Global instances should be canonical and broadly appropriate.
+- `should` `general` `8f0fae1d01c388733a` — Separate core data from auxiliary properties when that sharpens the object and improves reuse.
+- `should` `naming` `ede74b97a6a07176b5` — Shared assumptions/context were factored out when reusable; no repeated long hypothesis prefixes across nearby declarations.
+- `should` `proof` `7dce432d92630ac8cd` — Sorry only in proof positions.
+- `should` `rewrite` `d3f65625697b576987` — Source/core/bridge triage When an item admits multiple abstraction levels, classify it before proposing any rewrite:
+- `should` `tactic` `4e1f813e96244ec204` — Split Independent Tactic Evaluators into Separate Extensions Rule evaluators with different semantics should remain separately registered.
+- `should` `statement` `7d5b4e21de00b46bc0` — State Localization APIs on Universal-Property Interfaces Write reusable localization theorems against interfaces such as IsLocalization or Submonoid.LocalizationMap.
+- `should` `review_process` `840192d65278895b5e` — State definitions and lemmas at the greatest natural generality Use the weakest reasonable assumptions and the broadest natural domain.
+- `should` `general` `edfc2e95d5eb890a96` — Stream Long-Running Command Output Spawn processes with piped output and process result lines incrementally.
+- `should` `rewrite` `2bfa35547f006ba75b` — Use Broad Internal-Declaration Predicates in Meta Filters Metaprogramming filters should exclude all implementation-detail declarations, not just one subtype.
+- `should` `naming` `7fe555e4bda18952a0` — Use Core Private-Name Helpers Metaprogramming code should not assume the current string encoding of private declaration names.
+- `should` `review_process` `dec27e3c5c94b5e650` — Use High Priority in Task-Wrapping Combinators Task wrappers that race or aggregate tasks should keep completion responsiveness explicit.
+- `should` `naming` `bcd900784c23e8b658` — Use Named Field Projections After Structure Refactors Replace legacy anonymous projections such as .1.field with named field accessors such as .field when a type is promoted to a structure.
+- `should` `tactic` `7c7dfbdf5b835304f8` — Use Structured Process APIs for External Commands When running external tools from Lean, keep command shape explicit and shell-free.
+- `should` `instance` `9709f79b5eaa7a0a4b` — Use public coercion syntax in simp lemmas State coercion and evaluation lemmas using public syntax such as `⇑f` and `(x : α)`, not internal fields like `toFun` or `.1`, unless those are the stable public API.
+- `should` `proof` `8db0557ae8ef1966d3` — Use standard constructor and helper names Use `mk` for canonical constructors, `mk'` for established nearby constructor variants, and `of`/`ofX` for standard wrappers.
+- `should` `rewrite` `e5dfd5c57fa9d19bb9` — When a new owner abstraction lands, migrate the nearby obvious call sites in the same change so the codebase stops speaking two dialects.
+- `should` `bridge` `d07f6f63db24e8f2e8` — When the source notion is more general than the canonical owner, keep the source-facing notion and add a canonical `toXxx` bridge instead of collapsing it.
+- `may` `bridge` `a210d133f6ad8096ae` — A pure, source-faithful recall ...
+- `may` `module` `ebd76a329504e2bb81` — Add Owning-Namespace Wrappers When They Remove Repeated Type Ascriptions Some wrapper declarations are worthwhile when they restore notation ergonomics and reduce repeated explicit coercion or type-ascription noise.
+- `may` `rewrite` `863a98cbb2f2e9a07c` — Add simp-friendly membership and predicate characterization lemmas For new predicates and set-like constructions, provide canonical lemmas of the form `x ∈ S ↔ P x` or `foo x ↔ ...`, and mark them `[simp]` when they are the standard way to…
+- `may` `proof` `94a5a562663846c7e6` — Generalize Positive Subobject APIs Through Existing Nonneg Abstractions Define shared nonneg subobject constructors and lemmas in canonical nonneg or subobject files first, then expose specialized aliases where needed.
+- `may` `general` `68e43f02ffbce7d718` — Mathematical semantics still match the original textbook content, even when refinement uses abstraction upgrades, equivalent reformulations, or mathlib-grown canonical interfaces.
+- `may` `naming` `7e293e62f3e66ad2bb` — No inappropriate Nonempty (...) wrappers for canonical constructions; direct named objects/maps are used unless the source is explicitly existential.
+- `may` `rewrite` `be1ff110f9fef39824` — Promote Invertibility Transport to Reusable Lemmas Add canonical transport lemmas such as IsUnit.op and IsUnit.unop once and reuse them downstream.
+- `may` `naming` `ebf672be7121dd0f2c` — Reuse Canonical Filter-Set Bridge Lemmas Rewrite neighborhood-set and filter-set equivalences through set_eventuallyLE_iff_mem_inf_principal, set_eventuallyLE_iff_inf_principal_le, and set_eventuallyEq_iff_inf_principal.
+- `may` `module` `d2df12fc587f9db75b` — Reuse existing transport and congruence constructions When moving data across equalities, equivalences, or isomorphisms, use standard helpers such as `Submodule.equivOfEq`, `TensorProduct.congr`, `LinearEquiv.arrowCongr`, `Equiv.arrowCongr…
+- `may` `general` `1eefa1feeff464f250` — Strip Metadata Before Expr Head Matching Use metadata-safe decomposition such as e.consumeMData.getAppFnArgs when matching expression heads in metaprograms.
+- `may` `review_process` `db86cbd0e8da632f04` — Term.addTermInfo' + mkConstWithLevelParams for IDE Info For elaborator-generated declarations, use canonical constant paths so editor features (doc hover, go-to-definition) work correctly.
+
+## Angle 06 — Bridges And API Completeness
+
+- `must` `instance` `7d9dc95db73994752d` — Extend the Strongest Correct Base Instance When composing instances, start from the largest already-correct base instance to avoid drift and duplicated obligations.
+- `must` `instance` `5005be7c622c3287ea` — Structure Inheritance Must Preserve All Fields Throwing away zpow/div fields from groupWithZero creates instance diamonds.
+- `must` `instance` `33efa63412919594b6` — Use Canonical Constructors to Avoid Instance Diamonds Build instances from canonical constructors such as Function.Injective.addCommMonoidWithOne and direct subtype constructors like ⟨n, n.cast_nonneg'⟩.
+- `must` `naming` `5c42557c9451c8571b` — Use to_additive existing for Pre-Existing Additive Declarations When the additive counterpart already exists, ports should link to it explicitly.
+- `should` `naming` `d19824d0046b342b52` — 1 vs one Absorbing Element Naming Prefer one in Pi contexts where Pi.single 1 would conflict with 1.
+- `should` `instance` `2a8492569e86eac5d9` — Add coercions, equivalences, `↔` lemmas, or `toXxx` maps where they are the natural route between adjacent abstractions.
+- `should` `bridge` `d9c636b33be0bc6eb7` — Add the expected symmetric, dual, and parallel variants When a lemma belongs to a standard family, provide the corresponding left/right, dual, additive/multiplicative, image/preimage, `WithinAt`/`At`, `norm`/`nnnorm`, or similar variants w…
+- `should` `documentation` `e9f2c925f086aef957` — Bourbaki Ordering Conventions When literature has multiple conventional orderings (e.g., quaternion algebra constants), Bourbaki is an accepted authority.
+- `should` `bridge` `30752310cdc540462b` — Cross-reference closely related declarations Use `See also` or similar wording to point to converses, special cases, generalizations, additive/multiplicative counterparts, and alternative APIs.
+- `should` `proof` `97f64ad1a0e2abe5af` — Derive dual_injective from dual_involutive When a function is involutive (f (f x) = x), derive injectivity from that fact rather than reproving it from scratch.
+- `should` `bridge` `1cd1aea7c5701e554c` — Distinguish bundled and unbundled variants in names When the same underlying notion appears at different bundling levels, encode that in the name.
+- `should` `review_process` `334735d21cd3a070dd` — Do not leave the general and specific notions disconnected when a natural conversion exists.
+- `should` `naming` `a274151c2831ba5cde` — Keep Default Operation Bodies Behind Named Definitions Default class operations should stay opaque at instance transparency boundaries.
+- `should` `instance` `faf319399b22087f8b` — Keep Exactly One Declaration per Instance Head Duplicate instances with the same head create review noise and fragile behavior.
+- `should` `instance` `4a0f583ea0bc7166ce` — Keep Exactly One Most-General Instance Implementation When multiple implementation routes are possible for the same class behavior, keep one canonical most-general implementation.
+- `should` `rewrite` `66b6a40fb7491fb740` — Keep Statement APIs Bundled with Their Well-Posedness Witnesses When an existing theorem family intentionally bundles a value formula with the assumptions that make it meaningful (for example HasDerivAt-style patterns), avoid splitting int…
+- `should` `rewrite` `b171b40b4a389ce5d6` — Keep mathlib3-pair Changes Explicitly Paired When a PR is expected to track a mathlib3 counterpart, keep the pairing explicit.
+- `should` `naming` `c7b6e8e8cca67e9ea4` — Keep one concept one name, and keep naming families parallel Use one canonical public name per concept, and mirror naming across analogous APIs and variants (`Set`, `Finset`, `List`, `LinearMap`, `RingHom`, left/right, additive/multiplicat…
+- `should` `formatting` `325b142fa35486b14f` — Make names `to_additive`-friendly Choose multiplicative names so the additive translation is sensible, and provide an explicit additive name when the automatic result would be poor.
+- `should` `instance` `fd27a939270d6f7f3b` — Match Core Instance Head Shapes for Shared Classes Match core parameter and out-parameter layout when adding shared class instances such as GetElem.
+- `should` `instance` `1f1cc1a55d75558e12` — Pair Lenient and Strict Synthesis APIs Synthesis helpers should expose explicit behavior for unresolved goals.
+- `should` `instance` `2ef6b5c5c067c11ef2` — Prefer TypeMax Universe Forms When They Reduce Manual Instance Scaffolding Use TypeMax universe forms when they allow canonical instances to synthesize directly.
+- `should` `bridge` `e3c4b29b64e4d37b17` — Prefer a small complete family over a large pile of disconnected special lemmas.
+- `should` `naming` `9de0720137800190f8` — Prefer explicit bridge names such as toSpectralSequence, toComplex, toFunctor, toPresheaf, and similar canonical toXxx APIs.
+- `should` `notation` `0da8ddf658341e5348` — Preserve Syntax Shape While Gradually Implementing Behavior Partial tactic ports should preserve parser compatibility first, then fill behavior incrementally.
+- `should` `instance` `2ced8901b4fc424b81` — Reject Non-Commuting Instance Cycles Do not create non-commuting instance cycles.
+- `should` `instance` `775dffc41d52a33769` — Remove Stale dangerousInstance Suppressions Lint suppressions should exist only when a live issue remains.
+- `should` `rewrite` `ad909630b9ba4b9510` — Ship Constructor Characterization Lemmas with New Lift APIs Add simp lemmas such as finLiftOn_mk and finRecOn_mk when adding quotient-family lift or recursion APIs.
+- `should` `formatting` `30317a02f8900200ab` — Use automation-generating attributes instead of duplicating parallel APIs Use attributes such as `@[to_additive]`, `@[to_dual]`, and `@[mk_iff]` when they fit the design.
+- `should` `naming` `afb80b8f9751c52978` — Use only established abbreviations Use established Mathlib abbreviations such as `fg`, `finrank`, `zpow`, `nsmul`, `rpow`, `logDeriv`, and `supp`.
+- `should` `bridge` `c05727e9d8f7ebf154` — When a theorem has an obvious dual, converse, symmetry, or transport form that users will immediately need, assess the whole family before merging one fragment.
+- `should` `rewrite` `afc854120eb6fb7f26` — When the core shape of a theorem or definition changes, re-audit neighboring declarations and existing call sites that should now follow the new pattern.
+- `may` `review_process` `fa9fc94e7980a976c1` — Do not erase the more general source object by collapsing it to the specific canonical object.
+- `may` `bridge` `64214bea662fab0c5a` — Generalization Before Specialization: Nat.iterateM before TM-specific step_chain Consider general monadic iteration patterns before specialized variants.
+- `may` `bridge` `222c43cd6b70bbd41d` — If a repeated downstream workaround can be eliminated by a bridge once, add the bridge and delete the workaround pattern.
+- `may` `instance` `2e4ac42f87e126db73` — Performance-Driven Instance Rewrites Need Evidence Plus a Maintainability Plan When replacing canonical helper-based instance derivations with explicit/direct inheritance for performance, reviewers expect both reproducible evidence and an…
+- `may` `module` `e7a5d756e5bc04433d` — Promote Repeated Elementwise Rewrites to Shared Attributes When many proofs need the same elementwise rewrite bridge, promote it once in a shared owning module.
+- `may` `bridge` `736b0b659564e10224` — Treat missing bridge lemmas as API holes, not as optional follow-up cleanup.
+
+## Angle 07 — Definitions And Constructive Design
+
+- `must` `instance` `a0f8e928918daccad4` — Do Not Force Defeq Between Non-Comparable Instance Paths When two instance paths are not comparable in the hierarchy, do not force them to commute globally.
+- `must` `definition` `10c382d4ad77d94e94` — Do not weaken recursively defined objects to arbitrary chosen subobjects or packaged witnesses unless the source itself is explicitly existential or axiomatic.
+- `must` `review_process` `d79f6e2ac6fc78123c` — Keep definitions computable when possible Do not mark declarations `noncomputable` unless they genuinely require noncomputable machinery.
+- `must` `tactic` `86b09a4ffb045c3c36` — Prefer definitional equality and coherent instance inheritance When designing derived instances, make them definitionally equal to existing constructions whenever possible.
+- `must` `definition` `a785aebfaa281cbfb9` — Recursive definitions override packaging If the source gives a recursive, inductive, iterative, or filtration-style construction, and Lean can express that construction faithfully, then you must define it recursively.
+- `must` `instance` `efa1266009db52f158` — Scope Required noncomputable Locally and Document Why When current Lean limitations force noncomputable definitions, keep the blast radius small and leave explicit context.
+- `must` `module` `3165d4e18030009424` — Transparency and API Design | Level | Unfolds | Use | |-------|---------|-----| | reducible | Always | Fast transparent definitions | | semireducible (default) | On demand | Default for def | | irreducible | Never (without unfold) | Sealed…
+- `should` `module` `0c5ebc0db5d86344df` — Add noncomputable to Computationally Complex Definitions Definitions that are mathematically important but computationally complex (e.g., involving complex algorithmic constructions) should be marked noncomputable to prevent code generatio…
+- `should` `naming` `cc35f5d6ec475b35ec` — Avoid Both Injective and Involutive Lemmas — Use the Class Directly When a function is involutive, avoid separately named dual_injective and dual_involutive lemmas.
+- `should` `rewrite` `52dcb227934b8073d2` — Avoid Defeq via Arrow Type in Structure Parameters Defining a structure as def Equiv.setOrderIso (e : α ≃ β) where the type of e is given as an arrow type is defeq abuse — it relies on the fact that Equiv unfolds to a function arrow type i…
+- `should` `instance` `87a47c7fae9f91341d` — Avoid Defeq-Based Theorem Definitions That Could Cause TC Confusion When a theorem is defined as := rfl and relies on implicit coercion defeq, consider whether the explicit expansion form is clearer and avoids potential TC loops.
+- `should` `rewrite` `1aa034fad6b2ff9224` — Avoid Piecemeal Computability Flips in Shared API Families When changing computability status in a shared family (Finsupp, DFinsupp, etc.), keep the design coherent across sibling operations.
+- `should` `instance` `809d851bedaf8ce06a` — Benchmark Before Changing Instance Reducibility Before changing an instance to reducible or modifying instance structure, benchmark first.
+- `should` `rewrite` `fd0796fc532b27f4c7` — Do not abuse definitional equality or implementation details Do not rely on fragile defeq coincidences between wrappers, coercions, or structures, and do not use low-level projections or fields when the intended API provides named lemmas o…
+- `should` `instance` `a98e5114a237b4d114` — Do not add new axioms to fill API gaps Develop missing theory as definitions, instances, and lemmas rather than postulating new axioms.
+- `should` `instance` `906674c6d9f6fcd8cd` — Don't Propagate noncomputable Unnecessarily When a structure instance becomes noncomputable due to a transitive dependency, restructure to keep it computable.
+- `should` `instance` `fd9b12bdde8b2b4ea5` — Hide implementation details behind user-facing lemmas Public statements should use the intended mathematical interface, not quotient representatives, `Classical.choose`, internal wrappers, coercion internals, or awkward encodings.
+- `should` `module` `0f65ff36a260ff1063` — Keep Instance Dependencies Direct Avoid indirect instance chains that introduce noncomputability.
+- `should` `tactic` `a09fa71ca617957abc` — Mark Entire Files noncomputable Over Individual Definitions When Possible When a file contains many noncomputable definitions (especially due to a transitive dependency), prefer marking the entire file noncomputable rather than marking ind…
+- `should` `definition` `75b85f7e7ed980f1bf` — No gratuitous packaging of source-defined objects Do not introduce a new public structure, class, ...Data, ...Package, ...Presentation, or ...Filtration merely to reorganize objects that the source defines separately.
+- `should` `naming` `65fee2577e8be46f5c` — No numeric projection chains left (for example Classical.choose_spec h).2.1 / .2.2); replaced by named accessors or atomic named declarations.
+- `should` `instance` `f5a06aa5bd59f74859` — Prefer Computable Enumeration over Noncomputable Injective Encodings Finiteness instances should stay computable when explicit enumeration is available.
+- `should` `instance` `905c5e4a73a2ef493c` — Prefer Native Arrow-Type Instances Over Defeq Re-Encodings When category infrastructure already provides an instance on arrow types, use it directly.
+- `should` `bridge` `39c03e7410d5b84145` — Prefer Structured Computable Recursion Over Unsafe Fallbacks If recursion can be expressed with supported well-founded tools, keep the definition computable.
+- `should` `rewrite` `5faa765524fa4f8f47` — Prefer `rfl` for trivial definitional goals When the goal is exactly a definitional equality, use `rfl` rather than a gratuitous `simp`, unless you are intentionally proving a simp lemma.
+- `should` `module` `c67669ceaf915bd8e5` — Prefer object-specific and category-theory infrastructure Use the dedicated API for structures like `Matrix`, `TensorProduct`, `Polynomial`, `Submodule`, `Ideal`, `Subgroup`, `LinearMap`, and `ContinuousLinearMap`, and use standard categor…
+- `should` `bridge` `30643135ee18587e81` — Prefer one canonical representation and bridge alternatives explicitly When multiple equivalent representations exist, choose one as the source of truth and build the API around it.
+- `should` `review_process` `33a131ca56e98f8126` — Prefer standard logical projection and witness-extraction APIs Use `Iff.mp`, `Iff.mpr`, and standard elimination/projection lemmas rather than custom helpers.
+- `should` `proof` `818c11d5f30362a601` — Preserve useful definitional equalities when they are cheap and intentional If a construction is meant to reduce by `rfl` in common cases and preserving that behavior is easy, prefer the design that keeps the useful definitional equality.
+- `should` `naming` `b4af557eb06d37f562` — Remove APIs with Misleading Performance Characteristics If an API shape suggests memoization or efficiency the implementation does not provide, remove or redesign it before merge.
+- `should` `rewrite` `4336f519f3f4f240b6` — Replace choose with Destructuring Let-Bindings When using choose to extract a witness from a existential, prefer let ⟨k, hk⟩ := h destructuring over let ⟨k, hk⟩ := Classical.choose h.
+- `should` `definition` `02676b6de19081eb5e` — Restrict Codegen-Driven noncomputable to the Smallest Region Equation compiler and recursor codegen limits should not broaden noncomputable scope.
+- `should` `notation` `23463d2267a9c620a6` — Scope `noncomputable` and classical reasoning locally If code is noncomputable, mark only the relevant declaration or use `noncomputable section` only when many nearby declarations need it.
+- `should` `module` `1759719178658e4ae0` — Upstream Shared Recursion Support When many downstream declarations need the same recursion support, move the solution upward.
+- `should` `statement` `2e961694fa4ae63f9d` — Use `def` for data and `theorem` for propositions If a declaration constructs data, maps, or structures, make it a `def`; reserve `theorem` for propositions.
+- `should` `module` `71f138e704e9225c58` — Use `noncomputable section` for noncomputable developments When a file or substantial block is noncomputable, wrap it in a `noncomputable section` rather than tagging each declaration individually.
+- `may` `review_process` `a143b570a3d5d4d8a4` — Do Not Define Non-Canonical Structure Embeddings with Classical.choose When a structure (e.g., a quotient type like PSL) lacks a canonical embedding into another structure (like SL), do not define one using Classical.choose.
+- `may` `rewrite` `6f286a53e44c19919b` — Initialize Repository-Dependent State at Runtime Load repository-dependent values such as root hashes inside explicit IO entry points and store them in runtime state records.
+- `may` `proof` `1a7eb013be5e65f3d7` — Inline Short Proofs in calc; Use by exact Only When Needed In calc blocks, short proof steps can be inlined without exact wrapper when they are definitional or one-liners.
+- `may` `definition` `2beb40e0aff64f171d` — No public def/abbrev is introduced via Classical.choose / Classical.choice from a bare existence theorem unless canonical uniqueness is already established; chosen witnesses stay private when needed.
+- `may` `proof` `1fbc365bf3c6a2b9e0` — Set_option maxHeartbeats 250000 in — Local Performance Safety Net When a complex noncomputable proof (especially in tensor products, algebra categories, or complex haveI chains) risks heartbeat timeouts, add set_option maxHeartbeats 250000…
+
+## Angle 08 — Instances And Typeclass Design
+
+- `must` `instance` `2566c394b48efd2af6` — Avoid Ad Hoc Instance Priority Tweaks Instance priorities must be justified by reproducible resolution behavior.
+- `must` `instance` `ae54e5b148f6addd99` — Avoid Redundant Concrete Cast Instances Concrete cast instances should follow one canonical path per type.
+- `must` `instance` `48f5a31dde6cc2872f` — Coercion Instances Must Avoid Inference Loops Coercions are high-risk for global inference behavior and macro elaboration.
+- `must` `instance` `faf0cc1a348f1ada55` — Declare something as an `instance` only if typeclass search should use it Use `instance` only for results intended to be found automatically by inference.
+- `must` `instance` `216de3fd0be255ede9` — Expose Coupled Meta Features Through One Entrypoint Module When helper typeclasses and deriving machinery must be imported together for correctness, provide a single user-facing module.
+- `must` `instance` `d5a5fdb989006f31cf` — Incremental Algebra Structure Instances Over Monolithic Ones When adding multiple algebra structure instances to a new type, prefer registering intermediate structures like NonUnitalNonAssocSemiring, NonUnitalSemiring, etc.
+- `must` `instance` `1152e7791b63e18dc4` — Parenthesize only when helpful Remove unnecessary parentheses around simple expressions, but add them whenever precedence or parsing could be unclear, especially with custom notation, coercions, arrows, or unary operators.
+- `must` `module` `dde71cecaddd2ae31a` — Place instances in the earliest natural module Define typeclass instances in the earliest reasonable file where all required definitions are available and where the instance conceptually belongs.
+- `must` `instance` `a7c3df263ef109ebdf` — Prefer concrete bundled morphism types in APIs In theorem statements and definitions, use concrete morphism types such as `MonoidHom`, `RingHom`, `LinearMap`, or `ContinuousLinearMap` rather than `...HomClass` unless the extra abstraction…
+- `must` `instance` `61fd5070e652d2ed8b` — Use `@[norm_cast]` only for genuine cast-normalization lemmas Add `@[norm_cast]` only to lemmas that normalize casts, with an explicit coercion on the left-hand side.
+- `must` `naming` `73de3384d8b32545aa` — Usually leave instances unnamed, but name them if they must be referenced In general, let Lean use instances structurally rather than by generated names.
+- `should` `instance` `c563807a04cd554f25` — Add CoeFun Instances Only When FunLike Is Insufficient Coercion behavior should remain on the canonical FunLike path unless a concrete failure requires more.
+- `should` `instance` `705e5b9d901a022cd2` — Add regression examples for delicate instance behavior When changing or adding instances to fix inference, coherence, or definitional-equality issues, include a small `example`, `#synth`, or similar test showing that the intended instance…
+- `should` `instance` `7efd0f3869afc96b26` — AddMonoid (Additive α) instances: remove zero := 0, add := (· + ·) when parent supplies them
+- `should` `instance` `c972c518497a33fc0b` — Attribute [instance] for Explicit Instance Declarations When declaring instances, use the explicit attribute [instance] annotation rather than relying on implicit inference.
+- `should` `instance` `f7e8355970bcade3d5` — Avoid Blanket Typeclass Matrices Do not add broad instance coverage for all type combinations (e.g., HDiv * * * for all numeric types).
+- `should` `instance` `d62040894fba2c892d` — Avoid Convenience Instances with No Search Value Prefer explicit definitions plus inferInstance when typeclass search already finds the needed structure.
+- `should` `instance` `7aa836339e1dbdde2b` — Avoid `let` bindings inside `instance` definitions Inside an `instance`, avoid local `let` bindings that complicate unfolding and search.
+- `should` `instance` `500f8c670a49523aab` — Avoid expensive coercions, wrapper projections, and non-definitional structure reuse When a stronger structure is not definitionally an extension of the weaker one, do not rely on automatic coercions, unpack/repack projections, or rebuildi…
+- `should` `instance` `c05b0bd2512ea78609` — Avoid overlapping coercions to functions Do not define multiple competing coercions from the same structure to function types.
+- `should` `instance` `9e6874e1a917ace1e2` — Avoid pattern matching on typeclass instances Do not destructure instances directly in proofs or definitions.
+- `should` `instance` `db05580a7473f0b554` — Avoid repeated expensive elaboration or inference in tactic code Do not repeatedly elaborate the same syntax or synthesize the same instances inside loops.
+- `should` `instance` `9d081e7a36f6cd2a4c` — Avoid unnecessary decidability assumptions Do not add `[DecidableEq α]`, `[DecidablePred p]`, or `[Decidable p]` unless the statement or definition genuinely depends on computable decidability.
+- `should` `naming` `37fbff8d03dc2ff3c2` — Base-Class Instances Use to* Naming, Not inst* For typeclass instances that are base classes of a bundled type (like StarOrderedRing K for a field K), prefer to* naming over inst* naming, because inst* is auto-generated convention and to*…
+- `should` `instance` `18b3d1ee930edb5449` — Be careful with `@[simp]` lemmas and rewrites that force extra instance search Do not add or rely on simp rewrites that require synthesizing substantial typeclass evidence on each rewrite attempt.
+- `should` `instance` `fbd23b1a5a0cf0cdf4` — Cache expensive intermediate results instead of recomputing them If a nontrivial expression, proof, or computed object is used more than once, bind it with `let`, `have`, or a `match h : ...
+- `should` `instance` `a6983e51312c4d9696` — Choose `abbrev`, `def`, and one-field `structure` intentionally Use `abbrev` for transparent aliases that should inherit reducibility and existing instances.
+- `should` `instance` `36a1f4363b53d88f6e` — Choose the Correct Coercion Class Pick coercion classes by side-condition fit, not by convenience.
+- `should` `instance` `9b4f7cecaac8c8f32b` — Classical + DecidableEq Explicitly Rather Than Classical Alone When classical pulls in unwanted instances, pass explicit typeclass arguments or use classical!.
+- `should` `naming` `896303bd617c9a9631` — Configure simps projections after coercion setup For custom structures, register the intended projections with `initialize_simps_projections` after the relevant `FunLike`/`CoeFun` instance is in place, so generated lemmas use the right nam…
+- `should` `rewrite` `e8f872f7487ae14fa1` — Current Standard: Class Style Class style (MonoidHomClass) is the current default.
+- `should` `module` `9263c9cfaf2dd3dc32` — Define foundational operations before higher-level structure Introduce basic operations such as `Zero`, `Add`, `Mul`, or `SMul` before defining structures like `Ring`, `Module`, or similar classes that depend on them.
+- `should` `instance` `744fd76c425c700fd9` — Do Not Make Structure Projections into CoeSort Structure projections are not automatically CoeSort instances.
+- `should` `instance` `a200448e6c0adbf036` — Do not use `Fact` to make typeclass search prove arbitrary logic Use `Fact` only for simple isolated assumptions that naturally behave like data carried by typeclass search.
+- `should` `documentation` `0134c60bebe6fb0c69` — Document omitted instances and non-obvious typeclass behavior If a natural instance is intentionally omitted to avoid loops, diamonds, or poor inference, explain why.
+- `should` `instance` `bc18f4a9a5f8316628` — Ensure instance parameters are genuinely inferable Do not introduce instance arguments whose applicability depends on unresolved metavariables or ambiguous inputs.
+- `should` `module` `775e88ee9c861b22f5` — Explicit Instance Names for Key Typeclass Instances When an instance is structurally important (e.g., a CoeSort instance for a canonical type), give it an explicit name like instCoeSortTopCatType rather than leaving it anonymous.
+- `should` `instance` `d841d20fa86126ec50` — Extend only minimal compatible superclasses When defining a class with `extends`, include only the weakest superclasses whose operations and axioms genuinely match your structure.
+- `should` `naming` `ed000b88145d6897bb` — Give every new public definition a usable API immediately Do not add a bare public definition.
+- `should` `instance` `957c63f034758f136a` — Handle measurable-space assumptions carefully In measure-theoretic APIs, do not force a global `[MeasureSpace α]` when an explicit measure `μ` and a measurable-space structure suffice.
+- `should` `instance` `a705d209bb54a60168` — In instance declarations, prefer `letI` over `haveI` for short-cut auxiliary instances (e.g. proposition-style instances such as `SMulCommClass`) to speed up instance synthesis and avoid heartbeat timeouts.
+- `should` `instance` `4b0189bbfa336ade3a` — Instances When providing terms of structures or instances of classes, the where syntax should be used to avoid the need for enclosing braces, as in: If there is already an instance instBot, then one can write
+- `should` `instance` `b24863fde851bd7a6b` — Introduce new typeclasses only when inference is genuinely useful Do not turn every reusable property into a class.
+- `should` `formatting` `1653eccb71e5940232` — Keep Long Instance Names Aligned with Assumption Wording For generated long names, reviewers expect assumption tokens to match binder wording exactly.
+- `should` `instance` `21652a821886567660` — Keep `Classical` and `noncomputable` as local as possible Use `classical` or `open Classical` only in the smallest scope that needs it, and mark only the smallest appropriate definition or instance as `noncomputable`.
+- `should` `instance` `33bf71486586319dc3` — Keep a Single Canonical Hom Coercion Path Hom-like APIs should coerce through one canonical symbol.
+- `should` `instance` `389280ea4d12ce63b3` — Keep core classes minimal and avoid redundant fields Do not add ad hoc, duplicate, or derivable fields to foundational classes.
+- `should` `instance` `548780173149b25980` — Keep numeral support canonical and total Use `OfNat` only when numerals have a total, canonical interpretation on the type.
+- `should` `instance` `3693be4068e8732fa4` — Keep parent fields disjoint in `extends` When a structure extends multiple parents, ensure the parents do not share fields.
+- `should` `instance` `63e7c66d72ad9224ad` — Keep theorem APIs and instance APIs separate Do not make ordinary theorems into instances or use instances as disguised lemmas.
+- `should` `instance` `cf152807e89442cad6` — LinearOrderedSemiring Over Weaker Assumptions When Generalizing When generalizing a lemma about ENNReal or non-negative reals, LinearOrderedSemiring may be more general than LinearOrderedField or other assumptions — use the weakest suffici…
+- `should` `instance` `d828df86b997c5ffea` — Make Decidable Relation Instances Maximally General Relation decider instances should assume only what the relation needs.
+- `should` `instance` `27edb7c49361a5874d` — Make Parameters Explicit When Needed for Type Class Resolution In statements involving typeclass-dependent parameters (especially n : ℕ used in Dirichlet character contexts), make those parameters explicit in the theorem statement when the…
+- `should` `instance` `3623aa75c0e62aed90` — Make inferable parameters implicit, but keep ambiguous structure parameters explicit Make parameters implicit when Lean can reliably recover them from later arguments or instance search.
+- `should` `naming` `2805b9b1e534cc852e` — Mirror Derive-Handler Shape for Manual ConcreteCategory Instances When deriving fails for ConcreteCategory, use the same shape as derive-handler output.
+- `should` `module` `c73f58ad69c1b99b88` — Module.compHom: remove smul := SMul.comp.smul f when SMul is inherited
+- `should` `naming` `2424523a56695dfcbd` — Non-Obvious Abstractions Need Concrete Motivation in the PR Body PRs introducing new abstractions (typeclasses, hierarchy nodes, framework layers) should state the concrete downstream problem they solve.
+- `should` `naming` `e31bf0ccbd41149894` — Omit names for typeclass binders unless needed Write `[Ring R]`, not `[hR : Ring R]`, unless the instance name is used in the proof.
+- `should` `instance` `4d00546a0754e8a18c` — Order arguments for ergonomics and compatibility Match the argument order of the canonical existing API.
+- `should` `instance` `0116c8be0b3f49bc7e` — Place Foundational Instances Near the Owning Type Keep core instances close to the defining type to reduce API drift and discovery friction.
+- `should` `instance` `7ab0a161181cd79e4d` — Place Typeclass Variables Before variable Declarations in Sections When a section mixes typeclass variables and regular variables, put the typeclass declarations first.
+- `should` `instance` `aaf705d11b8f893fae` — PosMulMono / PosMulStrictMono over OrderedCommSemiring Prefer PosMulMono (weaker typeclass) over OrderedCommSemiring for positivity-based monotonicity.
+- `should` `instance` `cdcf6065891f0af216` — Prefer Canonical Coercions Over toFun Workarounds When coercion elaboration becomes fragile, fix the coercion path instead of adding projection-heavy workarounds.
+- `should` `instance` `4a339d44913735803c` — Prefer Existing Closure-Class APIs Over New Ad Hoc Subtype Instances When an API already has a closure class expressing membership stability (for example scalar actions preserving a subtype), reuse that class instead of adding bespoke subt…
+- `should` `instance` `e1585f4326ac473871` — Prefer Hom-Class Instances Over Ad Hoc Coercion Patches Use the canonical morphism class surface for bundled order and algebraic homs.
+- `should` `instance` `65e5f2d1292ee80d53` — Prefer Local Deinstancing Before Heartbeat Increases Typeclass timeouts should be solved by reducing conflicting search space before raising resource limits.
+- `should` `module` `e222c7d9ca45229236` — Prefer Small Constraints over UnivLE When Shrinking Types For "shrink this type and transfer structure" APIs, prefer Small.{v} α assumptions when they are sufficient.
+- `should` `instance` `423644e3b2101f40ba` — Prefer `AEMeasurable` when full measurability is unnecessary If a theorem only needs almost-everywhere measurability, state it with `AEMeasurable` rather than `Measurable`.
+- `should` `instance` `8fe32128d99b856506` — Prefer `FunLike`/`DFunLike` and `SetLike` interfaces For function-like structures, provide the standard `FunLike` or `DFunLike` interface; for set-like subobjects, provide `SetLike`.
+- `should` `instance` `0d7035efcc322e475c` — Prefer `Nonempty` over `Inhabited` for mere existence Use `Nonempty α` when only existence matters.
+- `should` `instance` `154cf63a59e053efbc` — Prefer `Type*`/`Sort*` by default; follow local universe conventions in sensitive areas Use implicit universe polymorphism with `Type*` or `Sort*` in ordinary declarations.
+- `should` `instance` `b156f2cbb55799ab78` — Prefer `let` for data and `have` for propositions Use `let` for non-`Prop` local definitions and `have` for local facts.
+- `should` `instance` `6b99961985f74513f7` — Prefer existing standard wrappers Use standard wrappers such as `Subtype`, `Opposite`, `Lex`, `WithOne`, and similar constructions when they fit the intended meaning.
+- `should` `instance` `9b4f6d17b63518813a` — Prefer specialized lemmas and implementations over generic abstractions when performance matters Use specialized APIs and lemmas for the concrete type or property at hand instead of routing through more general machinery that introduces ex…
+- `should` `instance` `abf09d31b5c0354f49` — Prefer standard transitivity registration via `Trans` Use the `Trans` typeclass rather than the legacy `@[trans]` attribute for transitivity behavior, especially for heterogeneous or nonuniform relations.
+- `should` `instance` `dbd4a7304f9da7023b` — Private Instances Can Block External Use Private instances in theorem type signatures prevent downstream files from using those theorems.
+- `should` `general` `e0f1081348527b8330` — Prop-valued hom → prefer [Mono/Epi]
+- `should` `instance` `063b96ccfad31c37e6` — Protect Unbundled Instances Unbundled instances should use protected visibility.
+- `should` `instance` `46f7862d87146c56e9` — PullbackIsoPullback Explicit Isomorphism Pattern When a structure has both explicit construction and abstract limit, add explicit isomorphism lemmas between them.
+- `should` `module` `13a6677598f50350b5` — Put Related Instances Near Each Other in the Library When adding a new instance, place it near the most closely related existing instance, not in a random location.
+- `should` `instance` `05f9191ce7e5e98cf5` — Register companion instances expected by the hierarchy When defining a new structure or action that should interact with standard automation, also provide the expected companion instances or lemmas.
+- `should` `instance` `9dae95d6e998bc6439` — Remove Ad Hoc Cast Instances that Compete with Canonical Paths Cast-instance cleanup should eliminate parallel coercion routes.
+- `should` `instance` `f3f3989f5868512c47` — Remove Redundant TC Fields When Lean Can Infer When a structure wraps another and exposes fields like toInv, toMonoid (or similar) solely for TC inference, consider removing them — Lean can synthesize the TC via inferInstance during struct…
+- `should` `instance` `ef1cdf947685aff749` — Reuse surrounding binders, but keep declaration signatures explicit Do not redeclare parameters or typeclass assumptions already in scope, and factor shared binders into a local `variable` block or `section` when several nearby declaration…
+- `should` `instance` `7f8b8ad46928185aa8` — Set explicit priorities for overlapping instances When an instance may overlap with others, assign an explicit priority so more specific instances are tried before generic fallback ones.
+- `should` `instance` `1740bb55eb524a62e2` — Show Term from for Explicit Type Casting in Term Mode When elaborating a term that needs an explicit cast, use show ...
+- `should` `instance` `e0d7e042b8d07bafe5` — TC Loops from @[instance]: Use letI When Needed When adding @[instance] creates a typeclass resolution loop, it may still be necessary to add the instance explicitly — test whether the loop is actually harmful or resolves correctly.
+- `should` `instance` `4c251234f2c4fe09eb` — Upstream Shared Compatibility Instances and Remove Local Duplicates Compatibility instances that belong to Std or core should be upstreamed and then cleaned locally.
+- `should` `instance` `58bc68464587394351` — Use CanLift Instance for Clean Bundled-from-Unbundled Construction When defining a coercion or lifting from an unbundled predicate (e.g., Summable from a countably-supported function) to a bundled structure, prefer a CanLift instance over…
+- `should` `instance` `6f73c68ac3b3a5e803` — Use Explicit Core Operators When Notation Picks the Wrong Instance When overloaded notation resolves to an unintended instance path, call the intended core operator explicitly.
+- `should` `instance` `31cce5e962c4377c5a` — Use IsLeftCancelMul Structure + [Mul] Over LeftCancelSemigroup in Lean 4 When writing Lean 4 instances involving left-cancellative multiplication, prefer the IsLeftCancelMul structure with a [Mul G] hypothesis over the older LeftCancelSemi…
+- `should` `instance` `34f767843dbf14e469` — Use `@[simp]`, `@[simps]`, and simp-normal forms deliberately Add simp lemmas for obvious computational behavior, projections, coercions, constructor identities, and `_apply` lemmas.
+- `should` `instance` `009d171de540840451` — Use `Fact` sparingly and usually locally Avoid global `Fact` instances unless they are extremely safe and canonical.
+- `should` `naming` `ab88c5f1a21ef417bf` — Use `coe_...` for coercion lemmas, and name casts with the local cast vocabulary Name coercion lemmas with `coe_...` only when the coercion itself is the point; use `val` instead when the API is really about `Subtype.val`.
+- `should` `instance` `5cd45623c1d4fe803c` — Use `deriving` for straightforward standard instances When a new type can derive standard classes such as `Repr`, `DecidableEq`, `Zero`, or `One`, prefer `deriving` over manual boilerplate, provided the derived instances are the intended o…
+- `should` `instance` `7fb4449abf55bb0b5c` — Use `extends` only when parameters align cleanly Use bundled inheritance when the subclass naturally extends a superclass on the same parameters.
+- `should` `instance` `e9791880eddfb823d3` — Use `inferInstanceAs` for definitionally inherited instances When an instance for a derived object is definitionally the same as an existing one, define it via `inferInstanceAs` rather than naming a deep implementation detail.
+- `should` `instance` `5c2edb50285e89ef39` — Use `letI`/`haveI` only for actual local instances Introduce local instances with `letI` or `haveI` only when typeclass inference should use them.
+- `should` `naming` `ff64caf3897c062ab8` — Use `to_additive` carefully and define multiplicative versions first When using `@[to_additive]`, define the multiplicative declaration first and ensure helper declarations, parent classes, and coercion-related names translate correctly.
+- `should` `instance` `a7a6fb326db3874314` — Use `where` blocks and named fields for structures and instances Prefer `where` syntax and named fields over anonymous constructors or positional structure syntax, especially for multi-field structures.
+- `should` `instance` `5c5dbd60034d4b4d6c` — Use automation and transport mechanisms for parallel APIs Prefer `@[to_additive]`, `OrderDual`, standard coercion lemmas, and other transport infrastructure over manually duplicating proofs.
+- `should` `instance` `52dde17c8a0e06040e` — Use constructor-shaped instance definitions when defeq matters Prefer `instance ...
+- `should` `instance` `d4c6d832ab9ad60d6b` — Use standard coercion classes and keep coercions canonical Define coercions through the appropriate coercion classes such as `Coe`, `CoeSort`, and `CoeFun`, and ensure the coercion really has the advertised type.
+- `should` `instance` `d24e596afbd158417b` — Use standard typeclass formulations for common properties Prefer canonical Mathlib classes and predicates over ad hoc hypotheses.
+- `should` `instance` `3649dc6cd75b1bc674` — Use the weakest sufficient assumptions: state lemmas, definitions, and instances with the minimal hypotheses and weakest typeclass requirements actually needed.
+- `should` `rewrite` `15173eaaeac0eadeaa` — When to Change Style A style change requires formal adoption, not just a reviewer's preference.
+- `should` `instance` `d349895819ee4992a7` — Zero_pow (Fact.out...).ne_zero over pos For zero_pow on ℕ-to-ℤ coercions, prefer ne_zero over pos — cleaner and more direct.
+- `may` `instance` `6ec63e19e2cabec2d4` — AssertInstancesCommute for Non-Canonical Norms When defining non-canonical norm instances, use assertInstancesCommute to verify instance coherence.
+- `may` `instance` `4b6c57b1f0f4ef31e6` — CanLift Takes a Prop as Third Argument The canLift typeclass takes a Prop as its third argument (the pred), not a Sort.
+- `may` `instance` `3b5069eaa36085e095` — DecidableEq Cannot Be Assumed Constructively; Explicit When Needed DecidableEq cannot be assumed constructively in many settings.
+- `may` `instance` `ea47b4826c083fc83f` — Generalize Map Lemmas to Interface Typeclasses Generalize reusable map lemmas to interface classes such as SemilinearMapClass when many call sites otherwise require representational coercion rewrites.
+- `may` `instance` `f09ac822f8e63c68aa` — Register canonical derived instances once, upstream If a structure or property is routinely derivable from another, add the general canonical instance in the appropriate foundational file rather than duplicating ad hoc local instances down…
+- `may` `instance` `368e4eed8c9b6fa789` — Reuse canonical instances with `inferInstance` and projections When an instance already exists, use `inferInstance`, `inferInstanceAs`, or parent projections instead of manually rebuilding it from fields.
+- `may` `instance` `1ecde2d875df19d058` — Scope noncanonical or context-dependent instances narrowly If an instance is noncanonical, expensive, or only useful in one context, make it `local`, `scoped`, or attach it to a wrapper type rather than declaring it globally.
+- `may` `instance` `c89b05404de9d45533` — Split Infrastructure Instances (e.g., ᵐᵃᵗʳⁱˣ) from Semantic Changes When a PR adds both semantic changes and new infrastructure instances (e.g., matrix homomorphism instances), consider splitting the infrastructure into its own PR for focu…
+- `may` `documentation` `12e0518f7aae9077e9` — Use noncomputable to Stop Excess Compilation When a definition would cause compilation time issues due to its interaction with the typeclass elaborator, mark it noncomputable with a comment linking to the upstream issue.
+- `may` `review_process` `ca8f3548515d15434e` — When Explicit Style Is Acceptable Explicit style can be proposed when it significantly improves readability or error message clarity for a specific case — but requires justification.
+
+## Angle 09 — Notation And Namespace Surface
+
+- `must` `module` `560a11758983194fd5` — Avoid nonrec The nonrec keyword tells Lean to assume that apparently recursive calls in the declaration body are not actually recursive, and instead look for declarations in other namespaces with the same name.
+- `must` `notation` `f147df174ebccd080c` — Document Reproducible Regressions Before Global Notation Disambiguation Global notation disambiguation changes must be tied to concrete failures.
+- `must` `documentation` `1d8fef7049b75ce91a` — Documentation and Parser Must Agree If documentation shows notation with delimiters, enforce them in the parser — or explicitly document the looser behavior.
+- `must` `module` `6dff71bc2b391641fd` — File Path Must Reflect Mathematical Content Module path should reflect mathematical content, not generic names like "Order/Lattice" — prefer MeasureTheory/Group/Lattice over MeasureTheory/Order/Lattice.
+- `must` `module` `ee7bf26f684b41d4ce` — Hide Representation Details Across Namespace Boundaries If users work with abstract objects, the API surface must not expose indexing or storage internals.
+- `must` `module` `436390f1b114efdd63` — Keep imports minimal but sufficient Add all required imports, remove redundant ones when practical, and avoid broad imports just to obtain a few names or notations.
+- `must` `tactic` `80622319092941c5fa` — Mathlib has a linter which checks all characters against an [allow-list](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Tactic/Linter/TextBased/UnicodeLinter.lean), to which new characters may be added as required.
+- `must` `naming` `176fbed9a76202d536` — Never use λ — use fun
+- `must` `module` `e0daef08ee1635ffc9` — Non-Tactic Helpers Belong Outside Tactic/ Implementation details that are not tactic-specific must not live in Tactic/ namespaces.
+- `must` `module` `067a939d04ebc9b1d4` — Open namespaces and scopes sparingly Keep `open`, `open scoped`, and local notation as narrow as practical.
+- `must` `formatting` `75924d572e7645dcb6` — Pair Parser-Boundary Changes with Regression Tests Add parser tests that cover trailing-tactic and indentation edge cases whenever notation or tactic syntax boundaries change.
+- `must` `rewrite` `d078b59adc2f4d6e3c` — Preserve Implicit-Argument Contracts During Signature Refactors Refactoring proof arguments must not accidentally change how non-proof arguments are inferred.
+- `must` `notation` `46080699f71718b379` — Use := Not where for Structure Fields in Lean 4 Lean 4 structure definitions prefer := syntax with explicit field declarations over where syntax.
+- `must` `module` `24bdf5b28dcc6c6365` — Use canonical names, namespaces, notation, and modern Lean 4 API Use the actual Mathlib identifier, spelling, casing, namespace, and notation rather than inventing aliases or preserving obsolete Lean 3 names.
+- `should` `rewrite` `23da16632eace2c0d1` — $ Deprecated; Use <| Instead In new code, use <| (function application operator) rather than $ (legacy forward application).
+- `should` `review_process` `7a10d11d532f514808` — @[pp_dot] Can Create Pretty-Printing Ambiguities The @[pp_dot] attribute can cause pretty-printing ambiguities, especially with Homeomorph.toEquiv.symm.
+- `should` `naming` `75bbd06d24611502b1` — A * b⁻¹ vs a / b in Names: Match the Algebraic Context Use a * b⁻¹ in lemma names and notation for groups; use a / b for fields.
+- `should` `notation` `f9a1a5134a944ad48f` — Abbrev for Category Theory Notation Abbreviations Use abbrev (not def) for notation abbreviation helpers in category theory.
+- `should` `documentation` `bebc5853106d1dcac2` — Abbrev for Thin Type Aliases with Explicit Parameters When a type alias takes an explicit parameter to make the context clear (like Set.incl s from Subtype.val), use abbrev rather than def.
+- `should` `notation` `9e64d056b53992714f` — Abbrev over notation for RW-Compatible Aliases When creating aliases for rw compatibility, prefer abbrev over notation.
+- `should` `module` `db5a0a4338dbc94267` — Add examples to tactic, command, syntax, and notation docs For tactics, commands, macros, syntax extensions, and unusual notation, include at least one concrete example of typical usage.
+- `should` `rewrite` `0bf648b102448f214b` — Anonymous functions Lean has several nice syntax options for declaring anonymous functions.
+- `should` `module` `3efc28213824f26550` — Avoid One-Off Pseudo-Namespaces Do not create namespace-like name prefixes for a single declaration when there is no stable corresponding API namespace.
+- `should` `tactic` `951568d18e69f07ad3` — Avoid Over-Engineering in Refactors When refactoring, do not add complexity that wasn't there.
+- `should` `module` `b3be223dd876a27cf7` — Avoid Redundant Locale Openings in Lean 4 Namespace openings should not duplicate locale state that Lean 4 already provides.
+- `should` `notation` `3368283215f52164cf` — Avoid Unnecessary @[inline] Attributes Most @[inline] annotations are unnecessary.
+- `should` `tactic` `19fefbeff574b5fee4` — Avoid Variant Proliferation Without Proven Need Small theorem variants multiply API cost quickly.
+- `should` `module` `a3a59c48f5a05d487d` — Basic.lean Not Main.lean Main module files are named Basic.lean, not Main.lean.
+- `should` `rewrite` `0ab48688d6c423c629` — Characters which change text direction invisible characters (except spaces and newlines) characters which modify other characters
+- `should` `instance` `ab22c36189cbacb672` — Common Patterns Dual/involutive patterns — use @[simps] on Dual definitions.
+- `should` `module` `5f74e6d16f558cbe43` — Coordinate Placement for Related APIs When multiple PRs add related functions, coordinate to place them in the same file or adjacent files.
+- `should` `module` `e02c5192ea946658fd` — Define Reusable Notation as Scoped Notation in the Owning Module Reusable notation should be defined once at its API owner and imported by scope.
+- `should` `review_process` `e2ba54bce06c7b0e0d` — Delete Dead Shim Files Dead shim files should be deleted after distributing @[fun_prop], not deprecated.
+- `should` `notation` `457b0c6e1362e55916` — Do Not Overload Core Constructor Notation on Unrelated Types Core constructor notation should keep its native pattern-matching behavior.
+- `should` `module` `2cd678e9031c1ce1d1` — Do not rely on transitive imports Import modules directly for declarations, notation, attributes, tactics, or instances your file uses.
+- `should` `documentation` `2694551e35c1649439` — Document notation and syntax by meaning, not just parsing User-facing notation and syntax should explain what they mean mathematically, not only how they parse.
+- `should` `naming` `b00be970df27ace9df` — Don't Stack Porting PRs on Outdated Mathport When porting files that depend on mathlib4 changes, rebase on the latest mathport output.
+- `should` `module` `a3fab4c9ada54913fe` — Drop redundant namespace qualifiers If a namespace is already open or you are already inside it, omit unnecessary qualification.
+- `should` `general` `ecd35fcec8c495fa25` — ENNReal ⊤ → ∞ Unicode Normalization Mathlib4 systematically uses ∞ (U+221E) instead of ⊤ (U+22A5) for the ENNReal top element.
+- `should` `notation` `ec1528b8a7334e0891` — Explicit Universes for Structures to Avoid Bad Universe Levels When structures involve quotients or nested types, explicit universe annotations may be needed.
+- `should` `module` `10f798435dc7809f0a` — Export Main Results Outside Implementation Namespaces Keep proof-engineering helpers inside local implementation namespaces and place externally reused theorems and instances in the canonical public namespace.
+- `should` `module` `114c006b4f95a097bc` — File-with-Single-Import = Wrong Module Boundary A file with only one import signals wrong module boundaries — consider merging rather than further splitting.
+- `should` `notation` `426d2026f33d2870cc` — Finset ι Is More General Than Fintype ι When Finiteness Is Already Known When a result assumes a set/index type is finite, prefer Finset ι (which gives direct API access) over Set.Finite ι (which requires going through Set.Finite interface…
+- `should` `notation` `b606d380c85562bbf5` — Fix Shared Notation Infrastructure Before Per-Notation Workarounds Fix shared notation command behavior when many notations depend on it.
+- `should` `general` `2e373bdc717a54e301` — Flat Over Nested Folder Structure Prefer Topology.MetricSpace.Thickening over Topology.MetricSpace.HausdorffDistance.Thickening.
+- `should` `naming` `c3eb112defe88c19c2` — Follow the surrounding mathlib or project naming family before inventing a new local scheme.
+- `should` `statement` `2e3973149936dedb98` — Fun_prop Collector File Placement fun_prop lemmas should be placed in collector files, not in the definition files.
+- `should` `naming` `e56619c5852a224300` — Give ENat Quantities Named Finite/Infinite Predicates For ENat-valued invariants, raw checks like x ≠ ⊤ and x < ⊤ are easy to mix up and reduce readability.
+- `should` `notation` `b6edc4855fd128a52a` — Icc 0 1 Without Explicit Type Annotation Icc 0 1 (Lean infers ℝ) preferred over Icc (0 : ℝ) 1.
+- `should` `statement` `ec7a827c0141173980` — If #find_home Is Inconclusive, Defer Specialized New Modules Sometimes placement exploration does not identify a clear canonical owner for a highly specialized helper family.
+- `should` `rewrite` `0325f5bc4cd4762284` — Iff.rfl over Alpha-Rewriting For membership lemmas in order structures, x ∈ S.op ↔ x.unop ∈ S := Iff.rfl is preferred over explicit rewrite.
+- `should` `notation` `cb7ee25359c67d8a92` — Interpret type-directed rewrite notation from the expected type For notation such as `↧`, determine its meaning from the expected type.
+- `should` `rewrite` `cf67894c4caf0a0069` — IterateFrobenius Complete API Complete iterateFrobenius API requires add/mul/1/0 each as a separate simp lemma.
+- `should` `notation` `926ad52f80c4c1dee0` — Keep Backend Notation Out of User-Facing Surface Expose the standard surface form, not the internal macro backend.
+- `should` `module` `9e380feeef6f42f256` — Keep Computational Defs and Proof Lemmas Split Keep computational definitions in Defs modules and move theorem-heavy API to adjacent Lemmas modules.
+- `should` `naming` `80e4c2d2e5008c41bc` — Keep Notation Tokens Layout-Neutral Notation tokens should describe syntax, not visual padding.
+- `should` `notation` `59614554e2d9522573` — Keep Optional Pretty-Printer Notation Behind Explicit Scope Alternative notation styles should be opt-in.
+- `should` `naming` `da33e56a06a24ee7c6` — Keep Porting Shorthand Notation Local and Hygiene-Safe Use local notation3 inside the exact section that needs temporary shorthand notation, and write parenthesized forms such as (F).map when dot parsing is ambiguous.
+- `should` `notation` `bfd6eba15a782abc0d` — Keep naming, notation, and namespace behavior conservative and predictable Follow existing Mathlib naming conventions and avoid introducing competing naming styles.
+- `should` `notation` `27679b6112833c9fd9` — Keep notation lightweight, standard, and scoped Define notation as thin syntax over existing semantics, not as a new semantic layer.
+- `should` `notation` `3f102255570a94a0bf` — Keep proofs maintainable and robust Prefer direct, modular proofs over brittle cleverness or dependence on accidental elaboration behavior.
+- `should` `naming` `6475d246d6b7f82dbf` — Map_rel_iff' Inside OrderIso Definition OrderIso-valued definitions should carry the map_rel lemma as a struct field rather than a separate theorem.
+- `should` `rewrite` `8196e709364dc1bb59` — Match Lemma Wording Between Mathlib3 and Mathlib4 When the same lemma is ported, keep the wording consistent.
+- `should` `tactic` `4f046348892eae1b01` — Mathlib.Lean — core-like internals
+- `should` `statement` `f7680d9f3b6ee9faf6` — Mathlib.Util — general metaprogramming helpers
+- `should` `statement` `c1284514c568673180` — More General Versions Preferred When Available
+- `should` `module` `906ee436fa43876d39` — Namespace-Accurate Placement Definitions about a concept belong in its namespace, not in a related utility namespace.
+- `should` `documentation` `ccb24e59ef329db8c3` — No Thin Wrapper Definitions A definition that is just a simple composition of existing APIs is not automatically worth adding.
+- `should` `notation` `de520f05bfa0f50bf5` — Obtain with · Dot Notation for Multi-Case Robustness When destructing a hypothesis into multiple cases, use obtain with · bullets rather than chaining cases' or rintro without dot notation.
+- `should` `naming` `8cc630e88ec5c8df80` — Operator-Like Syntax Uses Operator Declarations When syntax is a true unary or binary operator, declare it with prefix or infix forms.
+- `should` `instance` `54f099c7aa87781dde` — Over Classical to Avoid Unwanted DecidableEq Use classical!
+- `should` `module` `9bca3919fb5085dccb` — Place declarations to support natural dot notation Put lemmas in the namespace of their primary receiver and order arguments so expressions like `h.foo` or `f.map_bar` work naturally.
+- `should` `notation` `6dce9c84ebc1d57bcd` — Placeholder in Instance Proofs When writing a structure instance proof, use dot notation (.) for fields when the expected type is clear from context, avoiding the need to name variables explicitly.
+- `should` `review_process` `ff8a76051bab2d1a7d` — Pp_with_univ for Universe Lift Operations When defining a universe lift operation (like Cardinal.lift, Ordinal.lift), add the pp_with_univ attribute so that universe parameters are displayed explicitly in error messages and docs.
+- `should` `notation` `d61df3679b5f698653` — Prefer Dot-Notation Functor Mapping APIs Functor mapping calls should use the canonical object-oriented call shape once available.
+- `should` `statement` `d21fcf7870b84ba706` — Prefer Set-Structured Domain Parameters When a theorem domain is naturally a subset with closure properties, represent it as a Set plus membership hypotheses.
+- `should` `instance` `51ecb0bac4b3365467` — Prefer Typeclass-Dispatched Overloads Over Forked Symbol Families When one notation should work across multiple container families, dispatch through typeclasses.
+- `should` `notation` `acda1b0c1c78dcf051` — Prefer direct syntax over verbose encodings Use direct lambdas instead of `Function.const` when clearer, and use ordinary notation rather than low-level constants like `Nat.sub` or `Zero.zero` unless you specifically need them.
+- `should` `formatting` `2e37a666ed8e0d4c54` — Preserve Symmetry Across Parallel API Families When one side of a paired API family is refactored, keep the sibling family aligned.
+- `should` `notation` `fd6ab8fec24e392c76` — Scope Unavoidable Overloaded Constructor Notation If historical compatibility requires overloaded constructor-like notation, keep it scoped.
+- `should` `statement` `515278255ae06e8201` — Section Grouping for Related New API Group related new API results in a named section block.
+- `should` `naming` `0a7c9ff854058a1de9` — SpecificGroups Is for Concrete Constructions, Not General Theory SpecificGroups and similar "specific" directories are for concrete named group constructions (e.g., DihedralGroup, QuaternionGroup), not for general algebraic constructions.
+- `should` `notation` `bbae15f9928168990a` — Structure Update Notation When Possible When constructing or updating structures, use ..
+- `should` `module` `99a50565bfd08b207f` — Structured Objects Get Their Own Namespace Mathematical structures (e.g., CNF, Polynomial) get a namespace.
+- `should` `naming` `d7cbcdd77483d77006` — Treat surface syntax choices as review-worthy only when they affect semantics, maintainability, or house style.
+- `should` `notation` `89d2151d6eb168c67c` — Unicode usage Use special Unicode characters, especially [mathematical symbols](https://en.wikipedia.org/wiki/Mathematical_operators_and_symbols_in_Unicode) where they help develop good notation and improve readability.
+- `should` `documentation` `8a0a0819aaba5857f2` — Uniform Asymptotics Docstring Template Uniform-on-set lemmas should follow the standard mathlib docstring template for uniform asymptotics.
+- `should` `notation` `6bf29caa4b5b28ad1c` — Universe Variable Ordering for Ergonomic Explicit Instantiation Order universe variables to allow clean .{variable} syntax when explicitly instantiating.
+- `should` `notation` `50b782a4ea31a9b95a` — Use LinearIndependent Notation ![x, y] in Proofs When stating linear independence of a pair of vectors, the ![x, y] notation is preferred for readability.
+- `should` `notation` `d8995f2c5ce5af88df` — Use Macro-Based Notation When Pretty Printing Fails Some notation declarations cannot round-trip through the pretty printer when dot notation or binder variables are involved.
+- `should` `notation` `003183fe989b3eb979` — Use Mathlib interval notation, not informal bracket notation Write intervals as `Ioo a b`, `Ioc a b`, `Ici a`, and so on, not `(a, b)` or `[a, ∞)`.
+- `should` `general` `74a554ecc261cd5fb5` — Use Set.range Matrix.scalar for Scalar Matrix Membership When expressing that a matrix is a scalar matrix (a multiple of the identity), use Set.range Matrix.scalar to express the set of all scalar matrices.
+- `should` `naming` `7cd90668af1285fd5b` — Use \sup Notation for Semilattice Union; Protect Named Aliases When a type has a natural semilattice structure, consider making it a Sup (or Inf) instance with \sup notation.
+- `should` `notation` `87f54534c0f3875a26` — Use `Type*` by default and keep universe polymorphism clean Prefer `Type*` or omitted universe annotations in ordinary developments.
+- `should` `module` `b31f2555711fff823a` — Use `namespace` blocks instead of manual name prefixes When several declarations share a prefix, open a `namespace X ...
+- `should` `module` `333fcddff8a7c6573d` — Use `namespace` for naming scope and `section` for variable scope Use `namespace` when you want qualified names and dot-notation; use `section` when you want local parameters or assumptions.
+- `should` `notation` `615794b1a4c3abe733` — Use dot notation when it improves readability Prefer forms like `h.symm`, `x.foo`, or `f.comp g` when they make code shorter and clearer.
+- `should` `notation` `3c0b8cf986e00a525a` — Use notation only for common, well-established mathematical meanings. Do not reuse established symbols for non-equivalent objects; if the semantics differ, prefer an explicit definition or a clearly disambiguated notation.
+- `should` `notation` `e0d5301321f0c7dbf8` — Use notation3 with Multiple scoped Declarations The notation3 command now supports multiple scoped declarations.
+- `should` `module` `8a4e30988b022ac3c5` — Use protected on Namespace Method Theorems When a theorem inside a namespace is primarily accessed via dot notation and shares its name with a potential projection, mark it protected so it doesn't appear as a bare projection in #print.
+- `should` `general` `6734b714f2989ee291` — Use ↦ (inserted as \mapsto) over λ in source code
+- `should` `notation` `af9f4df3de6d41e82b` — Variable {x} in Anonymous Implicit Block Use variable {x} in anonymous implicit blocks rather than top-level variable (x : M).
+- `should` `general` `f54f9c4e6f1e8d5f10` — When Bundling/Unbundling, Explain Data Independence When choosing between bundled and unbundled structures, explain why the bundled version was chosen.
+- `should` `naming` `bd37bf0ec04e5fd93c` — Whitespace and delimiters Lean is whitespace-sensitive, and in general we opt for a style which avoids delimiting code.
+- `should` `naming` `08a5d9c797f88f345b` — Write code in the local dialect mathlib expects, not a custom dialect that forces readers to decode each file anew.
+- `should` `naming` `d8e2de588a748941ba` — _At Suffix for Pointwise Versions Use _At suffix for pointwise versions of properties.
+- `should` `general` `e24f3c623bf3e2eadf` — ↑ = Cast, Not coe The up-arrow means cast, not coe.
+- `should` `review_process` `ee041877f36739eee6` — ∀ Reserved for Propositions; Π for Dependent Types In type signatures, ∀ should be reserved for propositions and Π for dependent function types.
+- `may` `review_process` `b976f317d48bfdaf77` — Abbrev = @[reducible] def + @[inline]; Cannot Be Recursive Technical distinction: abbrev silently adds @[inline] and cannot be recursive; @[reducible] def has neither property.
+- `may` `module` `39e0bafcfb3b06e964` — Bridging Lemmas: Module Placement Design Smell When a lemma bridges two modules and neither can import the other, it's a design smell for module organization.
+- `may` `naming` `401f25ffabc711e7d3` — Compound Instance Names: Exact Assumption Wording Matters Compound instance names are acceptable but exact assumption wording matters for predictability.
+- `may` `formatting` `495f4ddef5fc2ddd5c` — Delimit Nested Tactic Syntax Explicitly Use explicit parser delimiters such as colGt tacticSeq or bracketed tactic blocks for tactic combinators that accept a trailing tactic sequence.
+- `may` `module` `0583e5408c29f512e0` — Document new public declarations when the docstring adds real value Add `/-- ...
+- `may` `module` `eb87a58c6b281cf2c1` — Isolate Niche Extensions from Core Definition Modules Put optional or rarely used extension instances in dedicated adjacent modules and import them through aggregators.
+- `may` `tactic` `afe38b1b3b318fc809` — New Behavior Branches Need Usage Justification If a tactic path adds complexity but may not be used in practice, provide evidence of actual usage before merging it as surface behavior.
+- `may` `instance` `94858a748dc72cf158` — Normal forms Some statements are equivalent.
+- `may` `notation` `2966a3d8785826ce90` — Set_option quotPrecheck false in Notation Workaround When Lean 4's notation parser (quotPrecheck) rejects valid notation due to parser limitations, use set_option quotPrecheck false in as a local workaround.
+- `may` `notation` `3ad9cd8d735188c9e7` — Thread Precedence Through Parser and Macro Expansions When notation supports optional precedence, carry that annotation through every syntax and macro branch.
+
+## Angle 10 — Proof Structure And Helper Lemmas
+
+- `must` `module` `f6b552b79e91911f09` — Balance All namespace and section Blocks with Matching end Every opened namespace or section block must be closed with a matching end.
+- `must` `naming` `f48358b1792c8bc4e5` — By_cases h : — Accessible Names Must Be Explicit Accessible names in by_cases must now be declared explicitly using the h : syntax.
+- `must` `proof` `eec599e4e77a53212b` — Comparator Normalization Must Cover ≠ and Track Order Requirements Comparison-normalization helpers should handle all supported relations explicitly.
+- `must` `review_process` `aee8c4bf2fec732d41` — Empty-State UX Messaging When no edits are required, explicit "No edits required." messages.
+- `must` `proof` `9ca4c8f26c4495de2f` — Keep classical reasoning local Do not add `Classical` or decidability assumptions to theorem statements unless required by the statement itself.
+- `must` `naming` `df96e574eda556e9b2` — Keep contexts minimal Remove unused parameters, hypotheses, universes, local `have`/`let` bindings, and obsolete helpers.
+- `must` `proof` `13a59b3ffeb002be6c` — Keep ports incremental and avoid unrelated cleanup When porting Lean 3 or older mathlib code, first get the file compiling with minimal semantic changes.
+- `must` `notation` `8b1308ca057fd88449` — Open Classical in Only for defs; Use classical Tactic for theorems open Classical in at the statement level is deprecated; use explicit [DecidableEq] arguments or classical in the proof body.
+- `must` `tactic` `38f79868089c248df1` — OptParams for Optional Arguments; Trailing Position Optional arguments in tactic helper APIs must use optParams and appear at the end of the parameter list.
+- `must` `tactic` `5267dd70f32a66b055` — Prefer Dynamic let Setters in Tactic Metaprograms When Available When implementing tactic commands that modify state, prefer dynamic let mut setter variants when available.
+- `must` `tactic` `6cfa34e9e686c31a21` — Prefer `by_cases!`, `by_contra!`, and `contrapose!` when pushing negations helps Use the `!` variants when you want negations pushed automatically through hypotheses or goals.
+- `must` `proof` `b11d734373366169c6` — Prefer `exact` when you already have the term, and `refine` when you want visible subgoals Use `exact` when the required term is already known.
+- `must` `proof` `43be52ac042a883df5` — Prefer direct expression construction over `mkAppM` in hot metaprogramming code Avoid `mkAppM`/`mkAppOptM` in performance-critical loops when the function, universes, and argument types are already known.
+- `must` `proof` `debe3bb43f7bea338e` — Prefer structural recursion and honest termination arguments Define recursive functions by structural recursion whenever possible.
+- `must` `module` `2979f8c915a117ae9e` — Preserve rw-Useful Equalities in Mechanical Cleanup Sweeps Bulk "remove unnecessary rw" edits should preserve rewrites that remain important for future rw robustness.
+- `must` `proof` `7a2f0c2cae8dff93e5` — Skip Internal-Detail Lemmas Unless They Carry Public Value Pure ports should prioritize user-facing and dependency-relevant declarations.
+- `must` `documentation` `0bc2ec046e6566cc20` — Standard nolint simpNF Comments for lean4#2644 simpNF Reports When simpNF reports issues caused by the lean4#2644 change, use standard comment forms: For simps-generated lemmas: For non-simps lemmas: Reference (PR 7606, eric-wieser): "For…
+- `must` `proof` `e9f3f7bcafc9bdd98c` — Tactic Mode Formatting Key rules: Prefer term mode for simple proofs:
+- `must` `proof` `badc1e369ab670228a` — Tactic implementations should make real progress and preserve goals correctly Do not let a tactic report success while leaving the proof state unchanged.
+- `must` `tactic` `d6606ba1656b5f4112` — Tactic-Granting Tactics Must Reject Invalid Input Goal-indexed tactics must error on invalid indices, not silently accept out-of-bounds values.
+- `must` `proof` `5be54e006212597985` — Use `Subsingleton.elim` in subsingleton contexts When proving equality in a subsingleton type, use `Subsingleton.elim` rather than forcing progress with congruence or extensionality.
+- `must` `rewrite` `98a92e10197c4ba187` — Use descriptive names for local hypotheses and facts Name hypotheses and intermediate facts clearly, such as `hx`, `hmem`, or `hmono`.
+- `should` `instance` `619afd4a24068f7ff5` — #find_home!-Guided Instance Placement Use #find_home!
+- `should` `proof` `8ffc2824effc3fd92c` — 1-Liner Proofs After Reviewer Flags Longer Proof After reviewer flags a longer-than-necessary proof, golf to 1-liner.
+- `should` `rewrite` `2a468aaa48c5dd0e7d` — @[reassoc, simp] Over @[reassoc (attr := simp)] When a composition lemma should be both reassoc-able and a simp lemma, the standard form is @[reassoc, simp] (two separate attributes), not @[reassoc (attr := simp)].
+- `should` `proof` `b3172945ffcd31a529` — @[simp] Only When simp Can Prove It Alone Only add @[simp] to lemmas where simp alone (without additional proof steps) can close the goal.
+- `should` `naming` `2bf09359b67efbc49f` — Abbrev for Derived Defs When a definition = charpoly mvPolynomialX with rename, use abbrev.
+- `should` `proof` `2a35b789549ec61dd4` — Add @[refl] and @[trans] on Reflexive/Transitive Relation Theorems When a relation is reflexive or transitive, add the corresponding attribute so proof search can use it automatically.
+- `should` `proof` `ab6c08a0cbe3289b37` — Add `@[ext]` lemmas for new structures when appropriate If a structure has a natural extensionality principle, provide an `@[ext]` lemma in the normal form users naturally need.
+- `should` `documentation` `27a1360d27aa83c03a` — Add comments sparingly but usefully Do not clutter short proofs with comments, but add brief comments for long proofs or non-obvious strategy shifts so the overall argument is clear.
+- `should` `proof` `5f82f052c1cdb64e91` — Add focused regression tests for subtle tactic or elaboration behavior When fixing or extending tactics, macros, simprocs, or elaboration behavior, add small explicit tests that capture the bug and nearby edge cases.
+- `should` `proof` `7ee5249db9b7f29ff5` — Aesop over tauto for Graph Adjacency Proofs aesop handles graph-theoretic logical goals that tauto misses.
+- `should` `rewrite` `523a6ac6bf9f924065` — Aesop safe 20 apply (rule_sets [SetLike]) for SetLike Morphisms When using aesop on SetLike-based morphisms, explicit priority and rule set gives deterministic behavior.
+- `should` `naming` `c4ff722cad4b390cea` — Alias name := existingTheorem for Forwarding Names Use alias to forward names to existing theorems, avoiding duplication.
+- `should` `naming` `6bc572be372e02e170` — Avoid Pipeline Chains in Proof Terms Proof terms should stay readable in left to right elaboration order.
+- `should` `proof` `e9aee38eea3fd2ca89` — Avoid Proof-Only Simplification Churn Proof irrelevance means many proof-object simplifications add noise without changing theorem behavior.
+- `should` `statement` `97bc3e74cd6b214900` — Avoid Set.piecewise'; Use Inline if/then/else with Existing dite Lemmas Set.piecewise' adds a wrapper definition when existing dite lemmas already cover the needed cases.
+- `should` `instance` `c1b4f7e96e4b68bdbf` — Avoid blank lines inside proofs Do not use empty lines inside proof blocks.
+- `should` `proof` `7a9cb945fee9bae0f3` — Avoid unnecessary case splits and duplicated branch work Do not introduce `by_cases`, pattern matches, or large case analyses unless they contribute to the argument.
+- `should` `naming` `520ecccb4870320a22` — Avoid ⟨⟨⟨{ Multi-Level Nesting in Structure Constructors Deeply nested anonymous structure constructors like ⟨⟨⟨{ ...
+- `should` `naming` `c521f48f9eace3494d` — Backward Reasoning — End with Simplest Expression When using calc to prove an inequality, end the chain with the simplest expression.
+- `should` `general` `9c40bcd1b77e4b9bc5` — Bif for Bool-Returning Conditionals When a conditional expression returns Bool, use bif instead of if.
+- `should` `statement` `8720a582472c57ba8c` — Case Over cases' for Structured Case Analysis Lean 4 prefers case for structured case analysis over cases' or rcases in new code.
+- `should` `review_process` `b6d93f289c5353f3a9` — Cast_pos.2 / cast_nonneg _ Over exact_mod_cast When casting facts between numeric types, prefer the shorter cast_pos.2 or cast_nonneg _ forms over verbose exact_mod_cast.
+- `should` `proof` `039d78edca86bbf3aa` — Check Composite Morphism Extensibility Proofs for Simplification When writing composite morphism extensibility proofs (e.g., TensorProduct.ext <| ext <| fun m n => LinearMap.ext <| fun p => rfl), check whether the full form is necessary.
+- `should` `proof` `bd2b5d86db2f67c8d1` — Classical.epsilon_eq for Rewriting with Classical Choice Classical.epsilon_eq is a useful lemma for rewriting with Classical.epsilon when a unique witness exists.
+- `should` `proof` `65d4a89f4e3711e6b2` — Closure_induction Dual via MulOpposite closure_induction_right proved via closure_induction_left (s := MulOpposite.unop ⁻¹' s) — proof reuse by opposing the generating set.
+- `should` `general` `d5c92a22e0409709d0` — Comp₂ API for Curried Composition The comp₂ API handles curried two-argument composition cleanly, avoiding the @ version.
+- `should` `general` `9a7e3c35508c0c8523` — Copyright Attribution for Copy-Pasted Files When creating a new file by adapting another, update copyright and author fields to reflect original authorship.
+- `should` `rewrite` `cd788a4a61fe4e0097` — Custom projections] for Custom Field Projections Use @[simps!
+- `should` `statement` `e9ad9c628b9d555e59` — DFunLike.congr_fun for Extracting lemmas from Structure Fields Use DFunLike.congr_fun to extract readable leq lemmas from compr₂ fields.
+- `should` `documentation` `370349c3077b8b233b` — Describe mathematical meaning, behavior, and purpose Explain what the declaration means mathematically, how it behaves, and why a user would use it.
+- `should` `proof` `a67053fa1144b22158` — Design definitions to compute well Choose definitions so key projections or evaluations are `rfl` or reduce by simple computation when possible.
+- `should` `instance` `925240b119261ea53b` — Design simp lemmas carefully and keep simp local when needed Add explicit `@[simp]` lemmas for intended rewriting behavior, but avoid simp loops and unstable rewrite directions.
+- `should` `instance` `2431ccf81bd1128098` — Do not modify hypotheses in place unless necessary Prefer deriving new facts from existing hypotheses rather than rewriting or mutating the originals.
+- `should` `proof` `e804e01a18ab3fa197` — Do not use broad option hacks to force proofs through Do not use escapes like `set_option maxHeartbeats 0` to bypass performance problems.
+- `should` `tactic` `364a812c3af0f314f4` — Don't Remove rw ...; When It Is the Actual Fix If a line is rw ...; ...
+- `should` `naming` `e49d660f2a1305563f` — Double-Deprecation Avoidance When deprecating a renamed lemma, ensure the alias goes old→new, not creating a chain of deprecations.
+- `should` `instance` `b08e59cd638bb456bc` — Dsimp Before simp to Avoid Subsingleton Timeout In algebra proofs involving structures with many Subsingleton instances (tensor products, quotient algebras), use dsimp before simp to eliminate definitional equalities upfront.
+- `should` `rewrite` `bf04885feb2293a391` — Equality where the predicate holds everywhere, ae_of_all is the clean idiomatic form.
+- `should` `rewrite` `2bf5358874ee91d700` — Erw Avoidance Prefer explicit have : ...
+- `should` `proof` `157b9f98fc0bd9293d` — Expert Direct Constructor + mk' Convenience Constructor Provide both direct constructor (for experts) and mk' (for convenience).
+- `should` `tactic` `5f003e0f3e4987ffb6` — Expr.betaRev over Expr.app for Beta-Reduction in Meta Code In meta/tactic code, when applying a function to arguments where the function may be a lambda, use Expr.betaRev for proper beta-reduction.
+- `should` `proof` `5b5644dbf5da02f196` — Factor repeated proof patterns into reusable lemmas If the same argument or intermediate result appears repeatedly, extract it into a reusable lemma in the appropriate shared module instead of reproving it ad hoc.
+- `should` `general` `c6d180c4993290a508` — Fin.succAbove/Fin.predAbove as Standard Pattern Fin.succAbove and Fin.predAbove are the standard pattern for face map indexing.
+- `should` `proof` `e5982f705a43cd1d04` — Fix the root cause of automation failures If `simp`, `to_additive`, `reassoc`, `norm_cast`, or similar tools fail downstream, fix the underlying attribute, lemma, or generated theorem when possible rather than patching many individual proo…
+- `should` `review_process` `ab927d0d02cfcca176` — Fun_prop (disch:=trace_state;sorry) Debugging Strategy When fun_prop fails, use disch:=trace_state;sorry to see which subgoals need explicit arguments.
+- `should` `rewrite` `94cafd2a1ef7abab3a` — Give simp lemmas a stable constant head The left-hand side of a simp lemma should have a stable constant head so the simplifier can index it effectively.
+- `should` `general` `1424174cefe0f7880b` — Have := expr over have : term := expr When RHS is direct, prefer have := expr over have : term := expr.
+- `should` `general` `fc97867ed7caa7a5fd` — Heyting.Regular for Bundled Algebraic Substructures Use RegularOpens X := Heyting.Regular (Opens X) to inherit boolean algebra structure automatically.
+- `should` `proof` `32a650e798d02c23ce` — Induct on the actual structure, not a proxy Induct on the list, finset, quotient witness, or natural number itself rather than on length or another derived measure unless that measure is essential.
+- `should` `proof` `92c6f1163911a464fa` — InfHom/SupHom as Canonical Distributivity Proof Vehicle For distributivity lemmas, construct an explicit InfHom/SupHom and use map_finset_inf' rather than manual case analysis.
+- `should` `instance` `075f79f7e106e6b078` — InferInstanceAs over by infer_instance Use inferInstanceAs over by infer_instance for explicitness.
+- `should` `proof` `b3078dfdeebe62b450` — Inline tiny one-use helpers If a helper lemma or `have` is just a short instantiation of existing lemmas and used once, inline it instead of creating extra declarations.
+- `should` `proof` `d73cb16ffe7d279b7f` — Introduce binders directly in local facts when natural When a local fact is naturally quantified, write the binders in the `have` itself.
+- `should` `proof` `2cc7ac77d1f6cc4adc` — Investigate simp Regressions Before Rewriting Proofs When a ported proof stops closing with simp, treat this as a potential API regression first.
+- `should` `proof` `c94c17762eb9e25fce` — Iso.refl _ Over Iso.refl ?_ When constructing a reflexion isomorphism, prefer Iso.refl _ with implicit underscore over an explicit metavariable placeholder.
+- `should` `tactic` `40b4b28a476fc51a77` — Iterate N tactic for Repeated Identical Tactic Calls Use iterate N tactic for repeated identical tactic calls (e.g., iterate 4 continuity).
+- `should` `general` `6fb52493aa3b364a1c` — Keep Aesop Case Rules Local Unless Benchmarked Global Case-rule scope should match demonstrated need.
+- `should` `notation` `53156e91a8a3407f09` — Keep Monadic Syntax Minimal Monadic code should use control-flow keywords only when control flow is present.
+- `should` `proof` `da005b75015d90a0e0` — Keep Transformer Run Equalities Out of Broad Simp Eta Reduction Add constructor-style wrappers such as StateT.mk or ReaderT.mk and place simplification lemmas on those wrappers.
+- `should` `module` `2c61627f95587f6774` — Keep `Defs` files minimal and foundational Use `*.Defs` files for core definitions and only the minimal supporting theory needed for later definitions.
+- `should` `proof` `e8eb0bc1abadcd2710` — Keep induction cases short and clear In inductive proofs, handle base and step cases with focused `simp` and the induction hypothesis when possible.
+- `should` `proof` `cad23da8d634f5b003` — Keep one active goal at a time when possible, and discharge subgoals explicitly, promptly, and locally instead of letting many unrelated goals accumulate.
+- `should` `proof` `fc28fdd8bcb2b2c4b1` — Keep proof style consistent within a proof Do not mix tactic mode and term mode in a small expression unless it clearly improves readability.
+- `should` `proof` `de4629b57fa7f799c9` — Keep rewrite chains readable If many rewrites are needed, use a `calc` block or intermediate `have`s rather than a long opaque `rw [...]` chain.
+- `should` `tactic` `c75102f7a4ada65954` — Keep tactic layout readable Prefer one tactic per line unless the whole proof is a short one-liner.
+- `should` `formatting` `9ee6d9cb5de400bd6b` — Keep top-level layout and indentation standard Start top-level commands at column 0.
+- `should` `module` `202e52c975eb4aaf84` — Keep umbrella files as import-only entrypoints A file like `Foo.lean` that serves as a directory entrypoint should mainly aggregate or re-export underlying modules such as `Foo/Basic.lean`.
+- `should` `notation` `c113d6a3562e999626` — Keep use Syntax Ergonomic use should accept witness lists without extra brackets.
+- `should` `statement` `b2f32442f4c32e11e1` — Keep use and exists for Existential Goals Use use and exists only when the goal shape is existential.
+- `should` `general` `4085ff9ead29910931` — Large Refactors Should Be Two Phases Large refactors should be split: (1) add preferred parents, (2) use spread style.
+- `should` `instance` `1e73f66275640b1163` — LetI as a Short-Cut Instance Declaration Speedup Adding letI : SMul (R ⧸ I) (R ⧸ I) := Mul.toSMul _ as a prop instance before an instance declaration makes TC search nearly instantaneous instead of timing out.
+- `should` `proof` `1ae8552f48685a78ed` — Mark file-local implementation helpers `private` Use `private` for helper lemmas and definitions that are not intended as part of the public API.
+- `should` `proof` `9974e683363b92e926` — Merge Consecutive simp Calls into simp only Multiple consecutive simp calls should be merged into a single simp only [...] when they are both non-terminal.
+- `should` `proof` `17755b4e465131f597` — Move Proofs into calc Blocks to Reduce Lemma Duplication When a proof lemma exists below a calc block and the block can express the same reasoning, consider moving the reasoning into the calc and deleting the separate lemma.
+- `should` `naming` `5710cdea3d411235c0` — Name Hypotheses at Introduction Time Prefer introducing explicit names when binders or induction hypotheses are created.
+- `should` `naming` `dc099cc8dbe9242386` — New Automation Tactics Need Scope-Accurate Names and Dedicated Tests Automation tactics built from aesop/simp search should have names that match their real scope and ship with focused behavioral tests.
+- `should` `review_process` `687cfd9ed7d2671c7c` — No Single-Char Typo PRs Single-character typo PRs are disliked by maintainers.
+- `should` `statement` `5d0dbf79d56e9076b8` — No Sorry Lemmas in Merged PRs No sorry lemmas should remain in merged PRs.
+- `should` `proof` `45efa750c3b0592e40` — Nofun for ¬...Nil Lemmas Use not_nil_cons ...
+- `should` `statement` `bd51672895f599418f` — Obtain ⟨a, b⟩ with Anonymous Angle Brackets Use obtain ⟨a, b⟩ with anonymous angle brackets ⟨...⟩ for destructuring exists witnesses or product types.
+- `should` `documentation` `6d692a7d0abf70f5f9` — OfHorn and mk Constructor Pattern in Category Theory Category theory structures using generators-and-relations style (e.g., limits) should use ofHorn for the horn specification and mk for the constructor.
+- `should` `rewrite` `f32b68456052204083` — OfNat Dual-Lemma + no_index For any natCast_X lemma, also add ofNat_X [n.AtLeastTwo] with no_index so simp fires on literal numerals.
+- `should` `module` `f7afc276500f4d85e8` — Open with attribute [-reduction] over Inline Repetition For file-wide attribute settings like disabling FunProp reduction, prefer attribute [-reduction] FunProp in the file header via open rather than repeating the attribute inline.
+- `should` `proof` `ca79cad873c08b83b6` — Order binders and hypotheses for readability Put explicit data before dependent hypotheses, and structural assumptions before side conditions.
+- `should` `bridge` `7ae7f65500ec3f47ee` — OrderDual Dual Trick Use OrderDual to write dual propositions efficiently.
+- `should` `rewrite` `b3d91eedd6dcae3080` — Over Manual Contrapositive Use contrapose!
+- `should` `naming` `2edb1402f6280f09bb` — Over find?.getD for Known-Present Keys When using a NameMap or similar keyed structure and the key is known to be present, use find!
+- `should` `documentation` `3a09b09e21aa6b73b2` — Performance Justifies Non-Standard Style: Document It When performance considerations force non-standard style choices (e.g., let over letI for speed), add a comment documenting the performance rationale.
+- `should` `instance` `4c483f2ead072b4b10` — PiUnique Over piSubsingleton When Unique Applies When a Pi type has a unique element, prefer piUnique (based on Unique) over piSubsingleton.
+- `should` `naming` `814aae302657d5cea4` — Prefer Named-Argument Calls Over Placeholder Argument Chains When explicit argument control is needed, use named arguments to keep terms readable and robust.
+- `should` `proof` `a94b2727ea44b3225f` — Prefer Terminal exact Over Decorative Closing Scaffolding Use direct terminal steps such as exact ...
+- `should` `proof` `6175af1510b554317e` — Prefer `Array` over `List` for indexed or performance-sensitive code Use `Array` when you need efficient indexed access or predictable performance.
+- `should` `proof` `d92f0cd9429762d285` — Prefer `decide` or `by decide` over `native_decide` In Mathlib, use `decide` or `by decide` for decidable goals.
+- `should` `proof` `67b1177341672fe8c1` — Prefer `filter_upwards` for `∀ᶠ` and filter reasoning For `Eventually` goals and hypotheses, use `filter_upwards` rather than unpacking filter definitions manually.
+- `should` `tactic` `a1dc8dba61f7390ddf` — Prefer `let` over `set` unless you need the defining equation Use `let` for a local abbreviation when you do not need an equation in the context.
+- `should` `proof` `59a823103ff3076075` — Prefer `obtain`/`rcases` for witnesses and `let` for data Use `let` to name computed terms, and use `obtain`/`rcases`/`cases` to extract witnesses or components from hypotheses.
+- `should` `proof` `cac31054d07b56b803` — Prefer `↔` when the result is genuinely bidirectional If both directions are natural and useful, state an `iff`.
+- `should` `notation` `79dcd453ec3c9631ae` — Prefer canonical numeral and arithmetic formulations Avoid brittle formulations such as `Nat.sub` and non-canonical numeral syntax like `bit0`/`bit1` in statements when a cleaner equivalent form exists.
+- `should` `proof` `cbb656ff77cfb94179` — Prefer clear proof structure over golfing Write proofs so the main argument is easy to follow.
+- `should` `proof` `57b22e0425b515470d` — Prefer direct application of hypotheses and iff projections If you need `H x hx`, write that directly rather than `specialize H x hx`.
+- `should` `proof` `fc83b5cbac523ae0f9` — Prefer direct construction for definitions and objects Do not define objects by tactic scripts that merely prove existence.
+- `should` `proof` `16b2b8e27830e22882` — Prefer equivalences for cardinality equalities When proving two finite types or sets have the same cardinality, construct an equivalence and use `Fintype.card_congr` or `Nat.card_congr`.
+- `should` `proof` `5baa4067ab33d66c8a` — Prefer explicit proof terms for proof arguments When a function expects a proof, pass an actual proof term.
+- `should` `naming` `3af487486b371988a4` — Prefer explicit witness definitions only when the witness will be reused If an existence proof yields data that will be referenced repeatedly, define the chosen witness as a named `def` and prove its properties separately.
+- `should` `proof` `e4bb797870bc5f8b47` — Prefer high-level domain-specific APIs over element-chasing For algebraic, categorical, topological, set-theoretic, filter, and subobject arguments, use the standard library combinators, homomorphism lemmas, universal properties, basis lem…
+- `should` `proof` `dde3d3b80f5b73b904` — Prefer map/comap/image/preimage and substructure API over set-level reproving For images, preimages, ranges, kernels, spans, closures, and transport of substructures, use dedicated lemmas such as `map`, `comap`, `image`, `preimage`, `ker`,…
+- `should` `proof` `6fa4ef8fce1cfbc9e0` — Prefer monotonicity, order, lattice, congruence, and positivity API For order-theoretic arguments, use existing lemmas for `Monotone`, `StrictMono`, `GaloisConnection`, `OrderIso`, `sup`, `inf`, `sSup`, `sInf`, and standard tools like `gco…
+- `should` `instance` `53b9a2bd23246fb656` — Prefer proof shapes that remain stable under small changes to simp sets, elaboration, or instance search.
+- `should` `naming` `a62076213983e48d17` — Prefer separate assumptions over conjunction-packed hypotheses Use separate named assumptions instead of a single `h : A ∧ B ∧ C` unless the bundled form is mathematically canonical.
+- `should` `proof` `f44debd46d860cb1b8` — Prefer simp When It Can Solve — Remove Manual Proofs
+- `should` `naming` `a7771f721747e02daa` — Prefer split_ifs with h Over Post-Hoc Renaming When splitting conditionals, bind branch hypotheses at the split point.
+- `should` `proof` `2dd100d23ae35fd854` — Prefer standard induction principles, with explicit generalization when needed Use the type’s intended induction principle, and be explicit about `generalizing`, `revert`, or `generalize` so the induction hypothesis has the right strength.
+- `should` `rewrite` `9f79f54531c5cf565e` — Preserve Core Error Messages When delegating to apply/simp/etc., preserve their error messages rather than replacing with generic ones.
+- `should` `instance` `eadb4678b910ad4686` — Priority Tuning for Zero/One Instance Resolution Tune priority for Zero/One instance resolution directions.
+- `should` `module` `a54b72073a4e5a9e59` — Protected on Definitions Coinciding with Structure Projections When a def inside a namespace shares a name with a structure projection, make it protected to prevent shadowing in #print output.
+- `should` `proof` `d0e914aaa44055907e` — Prove General Form First, Then Specialize — Don't Duplicate Proofs When multiple specialized lemmas can be proved from a general lemma, prove the general form first and derive the specialized versions.
+- `should` `proof` `4fd8de8085e7fdc76c` — Remove dead helper facts, no-op rewrites, vestigial branches, and temporary scaffolding once the proof is stable.
+- `should` `proof` `475d628922c19c2a07` — Revert dependent hypotheses together If one hypothesis depends on another, revert the main hypothesis so dependent hypotheses are reverted with it, then re-introduce them after rewriting.
+- `should` `proof` `1404bfe34d668ef826` — Rwa Combines Rewrite + Assumption rwa is preferred when a rewrite closes the goal by matching an assumption, combining rw and exact/assumption.
+- `should` `module` `5734936b77612e3229` — Scoped Instance Deactivation with attribute [-instance] Using namespace Finite + attribute [-instance] Fin.instMulFin scoped to avoid global instance interference.
+- `should` `proof` `e05d846670b5523c65` — Shorter is better only when it remains more transparent, not merely denser.
+- `should` `rewrite` `d670f1153d902c0984` — Split Combined simp Bridge Lemmas into Directional Aux Lemmas If a combined conjunction/disjunction theorem is not a good @[simp] target, keep it non-simp and expose directional simp lemmas.
+- `should` `tooling` `3833a613ced5f5260a` — Stress-Test New [gcongr] Lemmas with Nested Composition Global [gcongr] tags can have non-local search-cost effects.
+- `should` `general` `276fd5145ab330dec2` — Structure Inheritance: More Complete Parent First When inheriting from structure parents, put the more complete parent first for better eta reduction.
+- `should` `proof` `bc2ee185eb54eaf14f` — Structure `↔` proofs explicitly For iff goals, keep the two directions visibly separate using `constructor`, `refine ⟨..., ...⟩`, or `where mp := ...; mpr := ...`.
+- `should` `proof` `eb2d9a487e9e4ab95b` — Suffices + · simpa for Structured Multi-Case Proofs Confirmed by PR 6225 (RemyDegenne, ADedecker).
+- `should` `tactic` `80e8377d4e91b7ee69` — Test No-Progress Error Paths Add success_if_fail_with_msg tests for no-progress and no-applicable-lemma paths.
+- `should` `tactic` `5dca0428aa98e514e4` — Test Tactic Output Shapes with Guard Assertions For tactics that transform goals or create hypotheses, test the generated expressions directly.
+- `should` `proof` `d29ef620a0367c28f9` — Then assumption for Negation-Heavy Proofs When a proof involves negations, contrapose!
+- `should` `proof` `910afdfe9fddc9cfc4` — ToDual Over ofDual.smul in Dual-Path Proofs When proving properties via the dual order, prefer hs.toDual.* over hs.ofDual.* for a more direct dual-path proof.
+- `should` `naming` `9092f442f27a575027` — To_additive existing When the Additive Declaration Already Exists When porting with to_additive fails because the additive declaration already exists, use to_additive existing ExistingName instead of removing the alignment.
+- `should` `proof` `6d58faa1fd69c3aeb5` — Use #guard_msgs for Simple Test Assertions When testing that a command produces expected output, #guard_msgs gives cleaner, more direct output than wrapping assertions in MetaM.
+- `should` `proof` `846529e5745881c9af` — Use ?_ to Defer Local calc Obligations When a calc chain needs deferred side goals, mark those goals directly in the chain.
+- `should` `statement` `e6407a8ad66f91c687` — Use Nat.le_of_eq for ≤ Transitions from Equality Hypotheses When a hypothesis states (p j).natDegree = i and you need the ≤ direction, use Nat.le_of_eq.
+- `should` `proof` `0d1e397d3e3244eeec` — Use `calc` for chained equalities and inequalities When a proof is naturally a sequence of algebraic or order-theoretic steps, use a `calc` block rather than repeated `rw`, `trans`, or transitivity lemmas.
+- `should` `rewrite` `596adbcb3f8b971210` — Use `def` for data and `theorem`/`lemma` for proofs Use `def` when constructing mathematical data such as an equivalence, morphism, or object.
+- `should` `proof` `b10e34272aea246ea2` — Use `gcongr` for monotonicity and congruence inequality goals When an inequality is obtained by applying monotone operations to known inequalities, prefer `gcongr` over manually chaining low-level monotonicity lemmas.
+- `should` `formatting` `8f99917ac3a7cb0a07` — Use `protected` when a short standard name should live in a namespace If a declaration should have a conventional short name but needs namespacing to avoid clashes, use `protected` where appropriate.
+- `should` `module` `52464fce3a512f530d` — Use `public section` and `@[expose]` only when genuinely needed Use `public section` when a whole block is intentionally exported, and use `@[expose]` only when downstream code truly needs definitional unfolding of the implementation body.
+- `should` `proof` `43be6f2a6358148399` — Use `rfl` only for genuine definitional equalities If the goal is truly definitional, close it with `rfl` or `Iff.rfl`, preferably directly.
+- `should` `proof` `2ea77ac4126b25aba1` — Use `ring` and `abel` near the end of normalization proofs Use `ring`/`ring_nf` for polynomial identities and `abel`/`abel_nf` for additive commutative-group normalization, after the expression is in the right form.
+- `should` `proof` `7eff63f9270a6d81fa` — Use `rintro` for structured introductions When introducing hypotheses with patterns, prefer `rintro` over repeated `intro` followed by manual destructuring.
+- `should` `rewrite` `1baa6b7a178100b623` — Use `simp [h]` after `by_cases` After `by_cases h : P`, simplify branch goals with `simp [h]`.
+- `should` `proof` `a19d795cabac015ddb` — Use `subst` early for equalities of variables If a hypothesis identifies a local variable, eliminate it early with `subst`, `rintro rfl`, or `obtain rfl`.
+- `should` `proof` `588c4bf9c39516b64f` — Use `suffices` to expose the key intermediate goal When the proof naturally proceeds through a simpler or more canonical intermediate claim, state it with `suffices`.
+- `should` `tactic` `4d663a6702cbaf09f9` — Use `wlog` only for genuine without-loss-of-generality arguments Use `wlog` or `wlog!` only when one case truly reduces to another by symmetry or normalization.
+- `should` `instance` `fe48e195022df48acd` — Use aesop as Structure Instance Field Values When structure fields can be proven automatically by aesop, provide aesop as the field value rather than writing out explicit proofs.
+- `should` `module` `505c4c14a4a05c6c69` — Use antisymmetry lemmas for equality of ordered objects For set, submodule, subgroup, or lattice equalities, prove both inclusions or inequalities and conclude with `subset_antisymm`, `le_antisymm`, or similar lemmas.
+- `should` `proof` `5698c4bf5ed4455f2b` — Use categorical reassociation, naturality, and cancellation lemmas In category-theoretic proofs, prefer `[reassoc]` lemmas, naturality lemmas, `cancel_mono`, and `cancel_epi` over long manual associativity rewrites.
+- `should` `statement` `96f3cec2be38187679` — Use choose for Indexed Witness Extraction Use choose to extract families of witnesses from statements of shape ∀ a, ∃ b, ....
+- `should` `instance` `235ea8821d28ee9f65` — Use coercion and cast lemmas deliberately For cast-heavy goals, first align the syntax with `change` if needed, then use `norm_cast`, `push_cast`, or explicit coercion lemmas.
+- `should` `rewrite` `e4f6c288523d14af99` — Use congr_arg₂ + sum_congr rfl over Fragile rw Chains
+- `should` `tactic` `ff88a60a690d25a72f` — Use dedicated domain tactics where they are standard For specialized domains, prefer the tactics that encode the standard workflow, such as `cat_disch`, `aesop_cat`, `tfae_have`, `tfae_finish`, `coherence`, `monoidal`, `fin_cases`, or `int…
+- `should` `proof` `3266cdf448b3a910fe` — Use desc, fac, uniq API for IsColimit Instead of Manual Construction When constructing a colimit (or regular epi) structure via IsColimit, prefer the desc, fac, uniq API from Cofork/IsColimit over manually constructing the structure fields.
+- `should` `notation` `4405cf73a064a88602` — Use fun ↦ (Arrow Syntax) in Lean 4 Term Mode Over fun => Lean 4 uses fun ↦ (arrow syntax) in term mode, not fun =>.
+- `should` `naming` `bc0a896b3874586a7e` — Use goal combinators and subgoal blocks only when they clarify structure Use `case` blocks for named goals and `<;>` only for genuinely uniform follow-up across all branches.
+- `should` `proof` `2fe1185fc32ed772cc` — Use local abbreviations sparingly and purposefully Introduce `let` or `set` only when it clarifies a recurring expression, controls normalization, or improves proof structure.
+- `should` `proof` `da7a61dbdc03673acc` — Use local simp attributes for narrowly useful rules If a simp rule is useful only in one proof, section, or file, use `attribute [local simp] ...` or `@[scoped simp]` rather than making it global.
+- `should` `instance` `7f208e07ca1ecfaad8` — Use match with Decidable Instead of cases for Lean 4 Performance When working with Decidable instances (especially in recursive decidability predicates), use match on the Decidable result instead of cases / by_cases.
+- `should` `rewrite` `da088f60588e74aa66` — Use obtain hle | hlt := le_or_lt to Avoid push_neg When proving 0 ≤ p ∨ p < 0, prefer obtain hle | hlt := le_or_lt 0 p which directly produces the two cases without needing push_neg.
+- `should` `general` `4a382a43f0e50b534e` — Use restrict Not restrictₗ for Measure Restriction When restricting a measure to a set, use restrict (the measure restriction operator), not restrictₗ (the linear map restriction operator).
+- `should` `proof` `e94d9bf6670266198b` — Use standard case-split idioms For simple decidable splits, use idioms like `by_cases h : x = 0` or `obtain rfl | h := eq_or_ne x 0`.
+- `should` `proof` `fc96873ae1b4642f50` — Use standard proof patterns for set and subobject equality For set and subobject equalities, prefer canonical patterns such as `ext x; simp` or `SetLike.ext`.
+- `should` `tactic` `624d9b7b6b6f9f9ca5` — Use try Only for Intentional Best-Effort Steps try is allowed only when no-match is an expected branch in a larger progress check.
+- `should` `proof` `a9b9940944532f22a2` — Use variable at Top of Section to Simplify Later Proofs Placing variable declarations at the top of a section can simplify subsequent proof statements by avoiding repetition of common variables.
+- `should` `naming` `e3e5c46a4e78131bd1` — Use with in convert to Name Introduced Variables When convert introduces variables, use the with keyword to name them rather than leaving anonymous placeholders.
+- `should` `rewrite` `d0456449d1b1a7518b` — Use withReducible for computeRfl and evalTactic Calls When implementing rewrite or tactic evaluation, use withReducible before computeRfl and evalTactic calls.
+- `should` `proof` `37b705028bbefda241` — Use · Bullet Notation for Multi-Goal Proofs When one proof step creates multiple goals, use · (dot bullet) notation to delimit each branch.
+- `should` `notation` `f71e8236bfec37680d` — Use ← Arrows Inside rw Not symm When rewriting with an equality that needs to be applied in reverse direction, use the ← arrow syntax inside rw rather than symm.
+- `should` `tactic` `9f227868806613cb62` — When obtain Placeholder Bodies Fail, Use have + obtain If obtain ⟨s, ⟨..., ?_⟩⟩ := by refine ...
+- `should` `naming` `95e697f205307dd79e` — Where Over have for Auxiliary Definitions When introducing an auxiliary definition within a proof, prefer where syntax over have for the auxiliary definition.
+- `should` `module` `6bd81b2ee76436f932` — With Syntax Is Acceptable for Structure Instance Combination When combining structure instances (e.g., CompleteLattice + PartialOrder), the with syntax is acceptable when needed to avoid duplicating field definitions.
+- `should` `documentation` `cd8bb010cf7365429f` — WithMCtx in MetaM: ListM Does Not Checkpoint Metacontext In MetaM blocks involving ListM, use withMCtx since ListM does not checkpoint the metacontext.
+- `should` `naming` `f71c6a8ccd1d7c26dc` — _prime Lemma for Generalization, Drop Original When generalizing a lemma, use _prime suffix for the more general version and drop the original.
+- `should` `proof` `7af1a37cf8a48dbd00` — · Dot for Single-Variable Intro in Lambda Chains When using intro in a focused lambda chain, use the · bullet (Unicode middle dot, U+00B7) for single-variable introductions.
+- `may` `instance` `bbeb702aafa196d278` — Affects Instance Inference classical!
+- `may` `instance` `689c708d09cd225f79` — DecidableEq Instance Mismatch Causes Slowness Instance mismatches in DecidableEq cause slowness in refine calls and similar elaboration steps.
+- `may` `proof` `db90aef09125f67ebf` — Prove-in-Terms-of Not Copy-Paste for Deprecated Structures When replacing a deprecated structure with a new definition, reprove old-API results in terms of the new API rather than duplicating proofs.
+- `may` `bridge` `04eadd75e4a98fb467` — Provide Iff Variants for Key Lemmas Upfront When a key lemma exists in directional form (a → b), consider also proving and naming the iff form when the converse is also true and useful.
+- `may` `proof` `c96e7b90d645495093` — Set_option lint.unused_variable false for Test Files When a test file triggers the unused variable linter in ways unrelated to the tactic under test (e.g., internal helper variables that do not appear in final proof terms), disable the lin…
+- `may` `proof` `05cffa83cb53a9662e` — Show_term Is Overused; Use rw When Possible show_term is frequently used where plain rw would be clearer and more idiomatic.
+- `may` `formatting` `2e4329037eae190e0d` — Tactic Mode by placement: on line prior to tactic, not on its own line.
+- `may` `review_process` `ca0e76dfb67ee55ada` — Use Function.FactorsThrough to Make Injectivity Assumptions Explicit When a lemma assumes a function is injective, use Function.FactorsThrough to make this assumption explicit rather than using implicit Injective hypotheses that are hard t…
+- `may` `instance` `8b56ba3813e49c06d0` — Validate Instance-Sensitive Rewrite Steps Before Applying Them Check that the inferred theorem type is definitionally equal to the target expression before applying a rewrite generated with inferred instances.
+
+## Angle 11 — Rewriting And Normal Forms
+
+- `must` `instance` `e9d323102597c096b9` — Def by default creates semireducible definitions and abbrev creates reducible (and @[inline]) definitions.
+- `must` `rewrite` `529bd5ac056fc12173` — Don't Rely on rw [a, b, c] Equaling rw [a]; rw [b]; rw [c] While rw [a, b, c] is syntactically equivalent to sequential rw calls, the equivalence is not always semantically transparent — especially in complex goal states where later rewrit…
+- `must` `documentation` `4fc0a9860df741d0a5` — Dsimp before ext for Performance Placing dsimp before ext reduces unification work significantly — can yield 58-95% instruction reduction.
+- `must` `rewrite` `30d883e81f91ded898` — Each diff should carry one coherent mathematical or engineering idea whenever possible.
+- `must` `documentation` `e92c36c448098cb848` — Explain unusual proof/code tricks that remain necessary If final code contains non-obvious constructs such as `_`, `change`, terminal `simp only`, unusual parser forms, or delicate elaboration tricks, add a short comment explaining why the…
+- `must` `rewrite` `ef98d261a34dde9831` — Irreducible definitions are never unfolded unless the user explicitly requests it (e.g using the unfold tactic, or by using the unseal command).
+- `must` `rewrite` `71c21681bbf6bd5c23` — Lint-Style Bot = Legitimate Style Authority The lint-style bot (reviewdog) filings are treated as authoritative style corrections that must be addressed before merging, not just automated noise.
+- `must` `rewrite` `ff275201c1850533f1` — Prefer terminal `simp` Use plain `simp` or `simp [...]` when it closes the goal.
+- `must` `rewrite` `8e763da37b0610fd8b` — Rewrite hypotheses and goals precisely When the same rewrite should apply to a hypothesis and the goal, write `simp only [...] at h ⊢` or `rw [...] at h ⊢`.
+- `must` `rewrite` `29a3ab75fdb266509b` — Use Explicit HMul.hMul and LE.le for Performance in Rewrites When rewriting with multiplication or order operators, using fully-explicit @[hsimp] lemmas (HMul.hMul, LE.le) can be faster than relying on default elaboration.
+- `must` `instance` `d13c64898e37f80749` — Use cast-normalization tactics for coercion cleanup When casts between numeric types are the main obstacle, use `norm_cast`, `mod_cast`, or `push_cast` rather than manual rewriting.
+- `must` `notation` `a488e8377193bcba19` — Use simp only [...] When simp Cannot Close and Non-Terminal When simp cannot close the goal and the simplification is intentionally bounded, use simp only [...] explicitly rather than leaving a non-terminal simp.
+- `must` `rewrite` `31610dabc7a04d5b59` — Use simp says Over Non-Terminal simp at When a simp at h proof no longer terminates and needs replacement, use simp?
+- `should` `documentation` `df5b11700489bc6110` — Add characteristic lemmas for new definitions and operations When introducing a new `def`, also provide the key lemmas that characterize or compute it, such as `_iff`, `_def`, `_apply`, or `@[simp]` lemmas.
+- `should` `naming` `fb305528b6741f4e68` — Add explicit types or arguments when elaboration is fragile If coercions, dependent types, or inference make a proof hard to read or unstable, add type annotations, named arguments, or explicit application grouping.
+- `should` `rewrite` `b2e489f518f5b694d1` — Add small reusable simp lemmas instead of repeating local rewrites If many proofs need the same tiny rewrite, add the corresponding simp lemma near the definition rather than repeatedly introducing local helper facts.
+- `should` `rewrite` `9f7cf2c71b9f3b10ee` — Automation should discharge routine work, not supply the semantic content of the argument.
+- `should` `rewrite` `987a0dbc09866f56d6` — Automation-facing declarations should minimize incidental parameters, casts, transports, and hidden elaboration burdens.
+- `should` `rewrite` `2a50845bab07dd2e13` — Avoid Locking Proofs to Raw ring_nf Output When ring_nf generates large normalized expressions, avoid committing that raw shape as the long-term proof script if a smaller explicit rewrite captures intent.
+- `should` `rewrite` `2529c46cc5539170fa` — Avoid Spawning Goals from Rewrite Prefer rewrites that do not create new unsolved goals.
+- `should` `rewrite` `808b77b767729ca4e8` — Avoid `erw` Do not use `erw`.
+- `should` `instance` `27bdc5182b464d6eae` — Avoid rfl on Complex Coercion Goals; Use dsimp Instead When a rfl proof times out on coercion-heavy goals (e.g., structure projections, CoeSort), switch to dsimp.
+- `should` `rewrite` `11b265b5e443f8c37b` — Avoid rw Inside Type Context Using rw in Type contexts is unreliable because it tries to rewrite equalities at all universe levels simultaneously.
+- `should` `instance` `756c1eb8bfa6c91ed0` — Avoid syntactic tautology lemmas Do not add lemmas whose two sides are definitionally the same or that merely restate syntax after unfolding or coercion simplification.
+- `should` `rewrite` `61b7447ab54a85ada8` — Before review, remove accidental whitespace churn, editor noise, stale experiments, and other unintentional edits.
+- `should` `notation` `675444ba5bb9fc1d11` — Classical simp only [...] When Classical Reasoning Is Needed in simp When a simp call requires classical decidability, use classical simp only [...] at the start of the proof rather than open Classical in at the statement level.
+- `should` `rewrite` `6f75072d9081607ea5` — Decide Executes at Runtime in Lean 4; Prefer Definitional Equality for Speed In Lean 4, decide executes at runtime.
+- `should` `rewrite` `f76c4d57a662c98471` — Design APIs to compose with existing automation Prefer theorem shapes and attributes that work with `simp`, `norm_cast`, `gcongr`, `positivity`, `ext`, and related tools.
+- `should` `rewrite` `77f1836176d0351c02` — Design checkers, linters, and environment extensions to be incremental Process only newly introduced or changed declarations when possible rather than rescanning the entire environment on every run.
+- `should` `instance` `907ea064f0cb4c9491` — Do Not Unfold Instance Declarations in Tactic Proofs Let typeclass synthesis handle instance resolution.
+- `should` `rewrite` `9352cc92a0820a4079` — Do not make algebraic rearrangement lemmas global simp rules Do not mark commutativity, associativity, distributivity, or similar rearrangement lemmas as global `[simp]`.
+- `should` `notation` `25d7dbc47ecbc26b32` — Do not merge specialized changes without qualified review Avoid merging code in specialized mathematical or architectural areas unless someone knowledgeable can validate both correctness and API design.
+- `should` `rewrite` `384dc2d689e95739cc` — Do not overinterpret internal `simp` or discrimination-tree debug output When debugging `simp`, do not treat implementation-specific discrimination-tree keys or `no_index` artifacts as semantically meaningful.
+- `should` `rewrite` `ec1fecde9fafaf6f84` — Do not unfold definitions when interface lemmas already exist Treat definitions as opaque when there are named lemmas describing their behavior.
+- `should` `notation` `96ee4a5ff15183b467` — Dot Notation Breaks with Structure Changes; Use dsimp only Workaround When dot notation on projections (e.g., Function.update) stops working after structure changes, dsimp only before the problematic tactic can restore it.
+- `should` `rewrite` `069376bb45006b941d` — Dsimp only for Definitional Cleanup Signals Intent Using dsimp only makes intent clear when merely tidying definitional equality.
+- `should` `naming` `648def689256c8c7ff` — For `iff` lemmas, keep arguments mostly implicit In `↔` lemmas, variables appearing on both sides should usually be implicit so users can write `rw [foo_iff]` or use `h.mp` and `h.mpr` without supplying extra arguments.
+- `should` `rewrite` `286d2cf540cbfac8a5` — Handle dependent rewriting explicitly When later arguments depend on earlier equalities, prefer `subst`, `rintro rfl`, `obtain rfl`, `dsimp`, or explicit cast lemmas.
+- `should` `rewrite` `02c7809fd1a1f6ecd4` — Inspect and control generated `@[simps]` lemmas Check generated lemmas with `simps?` or `simps!?`, restrict to useful projections, and avoid generating noisy or unhelpful lemmas.
+- `should` `rewrite` `f0a14abeb5a75c2034` — Keep PRs small, focused, and conceptually split Do not combine unrelated cleanups, refactors, and new lemmas in one PR.
+- `should` `rewrite` `79d46162368524a1a4` — Keep `dsimp` targeted Prefer `dsimp only [...]` or `dsimp at h` over broad `dsimp at *`.
+- `should` `rewrite` `e2c801a189d281a99a` — Keep automation targeted and readable Use automation only after the goal has been put into a clean, stable shape.
+- `should` `rewrite` `53adff9e5243b3969f` — Keep changed code lint-clean New or modified code should pass the relevant linters.
+- `should` `rewrite` `58fb8088663e43a0bf` — Keep organizational PRs incremental and focused Treat file organization as part of API design and change it deliberately in small, reviewable steps.
+- `should` `rewrite` `dfe83ce112dbdf2479` — Keep simp attributes consistent across related lemmas If one lemma in a natural family is `[simp]`, analogous variants usually should be too—or none should be.
+- `should` `rewrite` `4744bdbd6675531543` — Keep simp lemma left-hand sides in simp-normal form Do not mark a lemma `[simp]` if its left-hand side itself simplifies further by existing simp lemmas.
+- `should` `rewrite` `8c4e51e539cd0727db` — Keep theorem statements usable after simplification When a theorem is intended to be used after `simp` or `dsimp`, shape its arguments and conclusion so it matches the form that actually appears in goals.
+- `should` `documentation` `b742bcc2105ab4cf79` — Leave explicit TODOs only for concrete deferred work Add `TODO` comments when there is a specific follow-up action that is genuinely being deferred and might otherwise be forgotten.
+- `should` `rewrite` `ef72dd968ceadba08d` — Minimize conversions between optimized internal representations and `Expr` In tactics, simprocs, and metaprograms, keep data in the optimized internal representation for as long as possible and convert only at the boundary where an `Expr`…
+- `should` `rewrite` `460283b4356cc84aa7` — Orient rewrite lemmas and simp lemmas toward simplification State equalities with the more complicated expression on the left and the simpler normal form on the right.
+- `should` `rewrite` `f3fa5e15453f001d1b` — Output for Mid-Proof Simplification When simplification is needed mid-proof, keep the rewrite set explicit.
+- `should` `instance` `066baa6f25ef9b08ee` — Override fields locally instead of changing reducibility of shared definitions If a standard definition is intentionally non-reducible and making it reducible would hurt performance elsewhere, do not change the global definition just to sp…
+- `should` `rewrite` `f0b1b51e234eb35dfd` — Pass Explicit Arguments to rw When Pattern Matching Is Ambiguous When rewrite matching fails on metavariable-heavy goals, remove ambiguity in the rewrite call.
+- `should` `rewrite` `b3045b70c51eaa5ccd` — Pass local hypotheses explicitly to `simp` If simplification depends on local facts, include them explicitly with `simp [h]`, `simp only [h]`, or `simp [h] at hx ⊢`.
+- `should` `rewrite` `19a5c084ee20149c83` — Prefer `@[simps]` to generate projection simp lemmas When defining a structure-valued object, equivalence, or homomorphism, use `@[simps]` so Mathlib generates the standard projection and evaluation lemmas automatically instead of writing…
+- `should` `rewrite` `a0db71a837cbc7fb7b` — Prefer `calc` for readable chains When a proof is naturally a chain of equalities or inequalities, use `calc` rather than repeated transitivity lemmas or a long tactic script.
+- `should` `rewrite` `ef8f5ba8a42af6cbea` — Prefer `congr!` for congruence-style subexpression changes Use `congr!` to rewrite inside larger expressions or strip matching outer structure.
+- `should` `rewrite` `2f047303e60ceae417` — Prefer `dsimp` for pure definitional reduction Use `dsimp`/`dsimp only` when you only need definitional unfolding such as beta, zeta, iota, or projection reduction.
+- `should` `tactic` `6f12962c46ed9918dd` — Prefer `fun_prop` for routine function-property goals When the goal is continuity, measurability, differentiability, or a similar tagged function property, use `fun_prop`.
+- `should` `rewrite` `b9fb006519b07c346b` — Prefer `obtain rfl | h := eq_or_ne ...` for equality splits When splitting on whether a term equals a distinguished value, use `obtain rfl | h := eq_or_ne ...` so the `rfl` branch rewrites automatically.
+- `should` `rewrite` `863ef57e991b1070d2` — Prefer `simpa`/`simpa using` for short adaptations If a proof is just an existing lemma plus harmless rewriting, use `simpa` rather than a longer `rw`/`apply`/`exact` sequence.
+- `should` `rewrite` `9da3378453657ec19e` — Prefer `↔` characterizations for genuine equivalences When both directions are natural, state the result as an `iff` and use an `_iff` name.
+- `should` `rewrite` `2fd1f8dc9516c18e1e` — Prefer automation-friendly API lemmas over repeated unfolding If a proof pattern recurs, add a dedicated simp lemma, ext lemma, congruence lemma, or other API lemma instead of repeatedly unfolding definitions by hand.
+- `should` `naming` `79b012cd43380ebef7` — Prefer characterization lemmas and canonical rewrites Use existing `..._iff`, `..._eq_...`, `mem_...`, `range_...`, `span_...`, `closure_...`, and similar lemmas to rewrite goals into standard forms.
+- `should` `statement` `15705ed6cd3b385144` — Prefer direct application over unnecessary rewriting If an existing lemma already matches the goal, apply it directly with `exact`, `refine`, `.mp`, `.mpr`, or other standard projections instead of rewriting through equivalent formulations…
+- `should` `rewrite` `d75ec9599444837d11` — Prefer established topology, analysis, filter, and measure-theory API For continuity, convergence, neighborhoods, metric and uniform structures, asymptotics, integrability, interval integrals, and measure-theoretic constructions, use the s…
+- `should` `rewrite` `98b085bd43d48e34f1` — Prefer existing files; create new ones only when justified Add small or moderate extensions to an existing file when possible.
+- `should` `rewrite` `5e2c5dd3b59d25a8e9` — Prefer explicit rewrites, `rw`, and `simpa` when they expose intent more clearly or more stably than ambient automation.
+- `should` `rewrite` `7d9160eae93981f362` — Prefer homomorphism lemmas like `map_*` Use `map_sum`, `map_mul`, `map_pow`, `map_smul`, `map_zero`, and similar lemmas from the appropriate hom class instead of expanding definitions and simplifying by hand.
+- `should` `rewrite` `50d2e071ba4f3ff76b` — Prefer rewriting lemmas over `unfold` Avoid broad `unfold` in proofs.
+- `should` `rewrite` `41606498b39aff1db1` — Preserve usability when generalizing or refactoring API When replacing specialized API with a more general theorem or definition, make sure the old form remains easy to recover by `simpa`, an alias, or a thin wrapper if users are likely to…
+- `should` `documentation` `8ec81b493e3db3f621` — Preserve useful existing documentation and avoid unnecessary churn Do not remove, weaken, or rewrite good existing documentation just for stylistic preference.
+- `should` `rewrite` `50cb16b61adeeeb8c6` — Prove independence lemmas for choice-based definitions If a definition depends on an auxiliary choice such as a basis, representative, or witness, prove that the resulting object or property is independent of that choice.
+- `should` `rewrite` `65082e02f8d36a640c` — Prove the general theorem first; derive special cases afterward When a specialized lemma is needed, first prove the underlying general result and obtain the special case by instantiation, rewriting, or a short corollary.
+- `should` `instance` `0f2eb49645111a8531` — Refactor for structure before micro-optimizing performance If a proof or file is slow, first reduce duplication, simplify elaboration, and improve structure.
+- `should` `rewrite` `b653987c6a6da67f69` — Remove redundant simplification Delete `simp`, `simp only`, `rw`, or `dsimp` calls that do not materially change the proof state, including rewrites that merely repeat what a previous `simp` already did.
+- `should` `rewrite` `5339adc5e391d2ee03` — Require evidence before adding metadata-heavy simproc or checker plumbing Do not introduce metadata threading, simproc plumbing, or similar infrastructure on a hot path without evidence that the overhead is acceptable.
+- `should` `naming` `3216d1b95bb7dbab6b` — Reserve `refl`, `symm`, `trans`, `assoc`, and `comm` for their standard roles Use these suffixes only when the theorem really expresses reflexivity, symmetry, transitivity, reassociation, or commutativity.
+- `should` `rewrite` `2c6a399598c85d6135` — Respect `simps` and projection infrastructure If `simps` generates poor lemmas, write the desired lemma manually and support it with `initialize_simps_projection` when appropriate.
+- `should` `rewrite` `31c1752762f5a5778d` — Review shell code according to how it is actually executed Only raise shell-injection concerns when code actually constructs shell-parsed commands, such as through `eval` or `sh -c`.
+- `should` `naming` `3f54a2c1cfde6a3310` — Separate moves, renames, and deprecations from substantive edits When reorganizing files, prefer a pure move or rename first and content changes afterward.
+- `should` `rewrite` `6ba6405c388a62d326` — Simpa rw [← lemma] Combining Rewrite and Simplify When a rewrite in a specific direction is needed as part of a simpa chain, use the rw variant inside simpa.
+- `should` `rewrite` `3dcb567c2e29bdb378` — The best refinement reduces surface area, clarifies intent, and increases reuse at the same time.
+- `should` `notation` `076d736d27e30555c4` — Transparency and API design Central to Lean being a practically performant proof assistant is avoiding checking of definitional equality for very large terms.
+- `should` `rewrite` `7197a3cc3469576832` — Unfold Function Composition Explicitly in Rewrite Steps When a rewrite depends on function-composition unfolding, make that unfolding explicit.
+- `should` `rewrite` `cbcef5a1c2aee6f9b6` — Unfold only enough to expose the right rewrite If `simp` does not fire because the target is hidden behind a reducible definition or partial application, first `dsimp` or unfold just enough to expose the pattern, then simplify.
+- `should` `rewrite` `f6e8fa781fb0180180` — Use `@[reassoc]` without `simp` when only reassociation is wanted If a categorical lemma should support reassociation rewriting but should not be a global simp rule, use `@[reassoc]` alone.
+- `should` `rewrite` `214bdd80f4945f35d6` — Use `@[simps!]` when stronger unfolding is needed If ordinary `@[simps]` does not see through the definition enough to generate useful lemmas, use `@[simps!]`, especially for non-constructor bodies or type synonyms.
+- `should` `naming` `28d9e18780e8410142` — Use `TFAE` for many equivalent characterizations When proving several equivalent formulations of the same property, prefer a `TFAE` block over a large family of pairwise `iff` lemmas.
+- `should` `naming` `dba221168d3fcdfa74` — Use `_apply` for evaluation lemmas If a lemma states the value of a function-like object at an argument, use the `_apply` suffix; use `_apply_apply` for doubly applied function-like objects.
+- `should` `rewrite` `196f66673aaa052125` — Use `_def` for definitional unfolding lemmas When a theorem simply unfolds a definition to its defining expression, `_def` is an appropriate suffix.
+- `should` `rewrite` `b5cf9b8825931c7fa1` — Use `conv` only for genuinely targeted rewriting If ordinary rewriting is insufficient, use `conv` to target a specific occurrence or position.
+- `should` `rewrite` `79fc91086310f17588` — Use `rw` for a single targeted rewrite If you want one specific rewrite in one place, use `rw`/`rw [...] at h` rather than `simp only [...]`.
+- `should` `rewrite` `b906bfc3fdf52dc6b2` — Use `simp only [...]` when exact control matters When proof stability, performance, or intent depends on exactly which rewrites fire, use `simp only [...]` with a minimal lemma list.
+- `should` `rewrite` `bb35b0a761d4ceb3a9` — Use `simp_rw` for repeated or under-binder rewriting Use `simp_rw [...]` when you need repeated directed rewriting, especially under binders or throughout a term.
+- `should` `formatting` `071f1b460448a03ad7` — Use `where`, `termination_by`, and `decreasing_by` in standard layout Indent `where` blocks consistently as part of the surrounding declaration, and keep `termination_by` and `decreasing_by` in the usual declaration layout.
+- `should` `rewrite` `1201c41a5387f9187a` — Use conv Plus rw When simp_rw Is Unstable When simp_rw times out or rewrites too broadly, switch to targeted rewrites.
+- `should` `notation` `cab41998857e6ff4fd` — Use explicit field names and standard record update syntax Construct structures with named fields and update records with `{ r with field := ...
+- `should` `naming` `0a2e08ed0f1ae6524b` — Use explicit or named arguments when inference is brittle When applying lemmas with many arguments or ambiguous implicits, provide explicit or named arguments to stabilize elaboration and avoid dependence on argument order.
+- `should` `rewrite` `997e50c27215a9cdb9` — Use extensionality lemmas for equality of functions and structures For equality of functions, morphisms, sets, or structures, use `ext`, `funext`, `SetLike.ext`, `LinearMap.ext`, and similar lemmas rather than unfolding definitions or doin…
+- `should` `review_process` `348bf328b8b3613902` — Use reducibility terminology precisely Do not call something “opaque” unless you mean Lean’s actual notion of opacity.
+- `should` `rewrite` `d34ec365768f9e51e5` — Use simp only [...] When simp Can't Find Expected Lemmas When simp fails to apply lemmas that should be present (e.g., WithBot.coe_lt_coe), specify the lemmas explicitly with simp only [...].
+- `should` `statement` `f52131b3da2f32e6f1` — Use standard `if`/`dite` rewriting lemmas For conditional expressions, use lemmas such as `if_pos`, `if_neg`, `dif_pos`, `dif_neg`, `apply_ite`, and `apply_dite` that match the position of the conditional.
+- `should` `bridge` `1a2837db7237cc1272` — Use standard cast and numeral APIs Prefer `Nat.cast`, `Int.cast`, `algebraMap`, and the associated lemmas over ad hoc cast formulations.
+- `should` `rewrite` `ddb5e5b04c18cca2d3` — Use standard simplification and aliasing mechanisms Mark genuinely useful rewrite lemmas with `@[simp]` instead of duplicating simplification logic elsewhere.
+- `should` `formatting` `d651790b19c74d8fe0` — Use standard spacing and avoid manual alignment Write `x : α`, `a + b`, `rw [h₁, h₂]`, and similar standard spacing.
+- `should` `rewrite` `0a06bf4663ceeb89a6` — Verify whether a configuration change affects source files or only editor display Before enforcing an editor or configuration setting, check whether it changes actual file contents or only local presentation.
+- `should` `rewrite` `fee00908ad332508cf` — ← Rewrite Direction in calc Blocks In calc blocks, the ← arrow reverses the rewrite direction.
+- `may` `rewrite` `5e35cd1b29bb2494a2` — Custom Simp Sets for Extensibility If a tactic is rewrite-based, implement it as a custom simp set (registerSimpAttr) so it can be extended to other quantifiers.
+- `may` `rewrite` `5f13e53d4dedd79859` — Require a Concrete Use Case Before Copying Defeq-Adjacent Convenience Lemmas When a new lemma is only a short rewrite chain away from existing API through defeq-adjacent constructs, add it only if it removes real downstream friction.
+- `may` `rewrite` `31640fc66db3ea0a07` — Simpa vs simp Efficiency: Use simpa When Closing When a simp lemma can close the goal efficiently, use simpa for clarity.
+- `may` `rewrite` `28428743b6b66902ad` — SinglePass := true in simp_rw for Lean 4.3124 Compatibility Post-lean4#3124, simp_rw can infinite-loop.
+- `may` `rewrite` `33999c0846bd7f64a4` — Use @[mkiff] for Inductive Predicate Lemma Generation When an inductive predicate has associated lemmas needed in iff form, the @[mkiff] attribute can generate them automatically.
+- `may` `rewrite` `e9eb29242cd9f0e9a4` — Use tracing and inspection tools for debugging, not final code When debugging tactics or inference, use tracing options, simp traces, definitional-equality traces, profiler output, or `show_term` rather than guessing.
+
+## Angle 12 — Automation And Tactic Choice
+
+- `must` `tactic` `34762201e0fda32e79` — Auto-Param Tactic Wrappers Must Be Terminal Tactic wrappers used by auto-params must fail fast when they do not close goals.
+- `must` `documentation` `08a0d4dd42539551b9` — Do Not Drop Simp.Result in Abstraction Layers When implementing abstraction layers that consume and propagate simp results (e.g., AtomM.addAtom), never silently discard the Simp.Result.
+- `must` `notation` `1305612ef1324d3b21` — Parser .missing Nodes Require Defensive Coding When parsing or traversing syntax, .missing nodes indicate parse failures.
+- `must` `documentation` `146352f5b053b29309` — Unsafe Functions Need Docstrings Explaining Why They're Unsafe Functions that assert data validity without proving it are marked unsafe.
+- `must` `naming` `afe29bcea18441abc4` — Use lt_succ_self Not lt.base for n < n + 1 When referring to n < n + 1, use lt_succ_self rather than lt.base.
+- `should` `documentation` `421905b599df75b22f` — @[grw] Attribute for Rewrite-Specialized Lemmas The @[grw] attribute tags lemmas for the grw (generalized rewrite) tactic, which handles relation-specific rewrite steps (e.g., <, ≤).
+- `should` `rewrite` `37bdfcc3f03c1d57e5` — @[simps (cfg := { simpAP osy })] — Controlling Simp Attribute Priority When simps-generated lemmas compete with each other or with existing simp lemmas, control firing order with simpAP in the simps config.
+- `should` `tactic` `176bf37616fb0467d7` — Add Axiom-Freedom Regression Tests for Choice Removal Add executable checks such as #guard_msgs in #print axioms ...
+- `should` `module` `d07052e9be651acea6` — Add focused tests for new tactic or extension behavior For changes such as tactic registrations, positivity extensions, syntax extensions, or custom attributes, add a small dedicated test so the new behavior is exercised explicitly.
+- `should` `rewrite` `b97c65ceb3301bd4fa` — Avoid Sledgehammer Arithmetic Tactics for Simple Goals Performance-sensitive reviews regularly ask to replace heavy arithmetic tactics when the goal is elementary.
+- `should` `notation` `169ca6bfd999406b2a` — Change with Placeholder ?_ Doesn't Work as Expected change followed by ?_ does not produce the intended placeholder goal.
+- `should` `tactic` `647ee897545ba7b21f` — Configure Category Automation with Local aesop Rule Attributes Use local attribute [aesop ...
+- `should` `instance` `34817e90df51c39173` — DeriveBool Replaces Manual haveI' in Norm Num Extensions In norm_num extensions, using deriveBool rather than manually constructing haveI' instances.
+- `should` `rewrite` `b50e4d2c976833e875` — Do not use `simp` as a substitute for arithmetic automation Use `norm_num`, `omega`, `linarith`, `positivity`, `ring`, `ring_nf`, `field_simp`, and similar tactics for numeric or algebraic side conditions.
+- `should` `tactic` `d24881a4c9cdbdfad0` — Drop elab_as_elim When It Blocks Recursor Inference Remove elab_as_elim and pass explicit recursor fields when apply no longer infers induction data.
+- `should` `general` `979f6e196761c77c72` — For Quoted Natural Literals with Known Type When elaborating a quoted natural number literal with a known type, prefer natLit!
+- `should` `naming` `7c4a0780c3a9788295` — Keep Nonterminal Wrappers as Explicit Exploration Tools Nonterminal variants are useful for local debugging and tactic exploration only.
+- `should` `module` `da21919a1845015e21` — Lambda Abstraction in norm_num Proofs Hinders Subterm Sharing When implementing norm_num rewrite rules, lambda-abstracting subterms prevents pointer sharing for identical subterms, which is important for efficiency.
+- `should` `rewrite` `c47212a44b5ecb99e1` — Linarith Preference for Equality Proofs For equality proofs, linarith avoids definitional equality issues.
+- `should` `tactic` `cdc9498f695ee1dd48` — Match Lean 3 Edge Behavior in Ports When porting a tactic, read the implementation to understand edge cases.
+- `should` `rewrite` `ac6eea05729fac9ab7` — Meta-Level Changes Require Corresponding Test Cases When changing meta-level code (linters, tactics, formatters), add test cases to verify the change works correctly.
+- `should` `statement` `a8d56f990987940ac1` — Mk_eq Attribute New attribute generating equality lemmas foo_eq : @foo = fun ...
+- `should` `tactic` `7d12e651f42c8fb7b5` — Note Returns (term, newGoal) in Tactic Code When using note inside tactic code, it returns a pair where the second element is the new goal.
+- `should` `tactic` `3bd07b1a583d068c45` — Omega over linarith for Performance + Style Prefer omega over linarith for arithmetic goals — faster and cleaner.
+- `should` `rewrite` `89c79101a0bfa4ee31` — Performance Improvements Require Benchmarking Before Merge Performance-related changes (especially compilation speedups or heartbeat reductions) need benchmarking to verify they actually help and do not cause regressions elsewhere.
+- `should` `statement` `91d5bbe49559e62815` — Place Utility Functions in Mathlib/Lean/Meta/Basic.lean When defining meta-level helper functions or utilities that are used across multiple files, place them in the appropriate location in Mathlib/Lean/Meta/ (e.g., Basic.lean for foundati…
+- `should` `tactic` `9559cc63740ea84479` — Prefer `rfl` for definitional equalities If the goal is definitionally true, close it with `rfl` rather than heavier automation.
+- `should` `tactic` `7e578a9a4bf73dd807` — Prefer existing automation when it is the intended tool When a goal is a standard algebraic, arithmetic, bitvector, positivity, or regularity consequence already supported by Mathlib, use tools like `ring`, `omega`, `norm_num`, `positivity…
+- `should` `tactic` `ce7776f293d2103e5f` — Prefer specialized automation over broad automation When a specialized tactic matches the domain, use it instead of broad search tactics like `aesop`, `grind`, `library_search`, `exact?`, or `apply?`.
+- `should` `tactic` `53cb2bbb22d5167318` — Prefer structured destructuring tactics Use `rcases`, `obtain`, and `rintro` to unpack `∃`, `∧`, `∨`, sigma types, and constructor arguments.
+- `should` `documentation` `927b67eea76399f6d6` — Preprocessor Bail-Out Guard Use if e.hasLooseBVars then return s else with "should be rewritten" comment as a preprocessor bail-out guard.
+- `should` `rewrite` `67c576d978cd119731` — Preserve Established Tactic Semantics During Ports When porting Lean 3 tactics, match established behavior unless an intentional change is documented and justified.
+- `should` `notation` `8c970f97327de1f895` — Preserve source positions and good error messages in macros Macro expansions should keep errors pointing at the relevant user syntax.
+- `should` `tactic` `a1c4d61db7a8f3a75b` — Put tests and non-library material outside core library files Do not leave regression tests, tactic tests, exploratory `example`s, scripts, or counterexamples in production `Mathlib` files.
+- `should` `module` `c56623dafbb0fb6c63` — Qq-ify Should Be Comprehensive Across a Module When Qq-ifying a module, extend it to follow-up functions as well.
+- `should` `tactic` `89e129c56081cb8f69` — Rcases Over cases' in Lean 4 For recursive destructuring, rcases is preferred over cases' in new Lean 4 code.
+- `should` `rewrite` `8a2fd59727c1d09cf7` — Scope attribute [-simp] Edits and Verify Restoration Simp-attribute edits for local proof repair should stay local and should not leak globally.
+- `should` `rewrite` `c73b9d0597fcc6e8a2` — Should Use Minimal Imports for Actionable Suggestions When implementing rewrite suggestion tactics, keep the import set as small as possible.
+- `should` `documentation` `bc5182d501851433ee` — Simp (config := { singlePass := true }) With Comment When Restoring When a simp configuration option like singlePass := true is needed for correctness and was previously removed, restore it with a comment explaining the PR reference.
+- `should` `rewrite` `9ffe4218c9484f6d58` — Simp.Result Pipelines over Manual Plumbing When implementing simp-driven tactics, prefer Simp.Result combinators over manual Expr × Expr pairing.
+- `should` `rewrite` `770234ccab109902f6` — Simplify before arithmetic normalization Run targeted `simp` first to rewrite definitions and obvious identities, then call `ring_nf`, `norm_num`, `field_simp`, `linarith`, or similar tactics.
+- `should` `general` `69ffe7311148f3f657` — Space After ← in Do-Blocks In do blocks, use a space after the ← arrow for readability.
+- `should` `rewrite` `a61ddb561d3921f524` — Squeezing simp calls Unless performance is particularly poor or the proof breaks otherwise, *terminal simp calls* (a simp call is terminal if it closes the current goal or is only followed by flexible tactics such as ring, field_simp, aeso…
+- `should` `tactic` `8b6e1b7194df73204e` — Subtype.mk <| by Idiom for Readable toFun Writing action toFun as Subtype.mk (Y.ρ g y.val) <| by intro hx; ...
+- `should` `tactic` `cd3e805bfb78165095` — Suppress_compilation Attribute for Development Use suppress_compilation attribute to suppress compilation warnings during development of complex proofs.
+- `should` `tactic` `e16559f5e2517f90fd` — Use Arithmetic Solvers for Arithmetic Contradictions Arithmetic contradictions should use arithmetic tactics, not propositional fallback.
+- `should` `proof` `d43f8ca9916e4a0b27` — Use Explicit Terms for Data Fields Data-valued structure fields should be filled explicitly, not by proposition-oriented automation.
+- `should` `tactic` `3a4af922b8bd4238e8` — Use Interpolated Strings in throwError Messages When writing error messages in meta code, use interpolated strings (s!"...") for readable, variable-containing error output.
+- `should` `rewrite` `edbf0293958936920b` — Use `field_simp` only in its proper role Use `field_simp` to clear denominators in expressions involving division or inverses, typically near the end of a proof and often followed by `ring`.
+- `should` `rewrite` `de8e359d157bdbf885` — Use `field_simp` or `field` only when denominators are the issue Use `field_simp` as preprocessing to clear denominators once the goal is in the right shape, and provide the needed nonzero side conditions explicitly.
+- `should` `rewrite` `1fb8aaa0e2a9df90e4` — Use `norm_num` for concrete numerical goals When the goal is straightforward arithmetic with concrete numerals, prefer `norm_num`.
+- `should` `tactic` `0ad87bb964c66ac4a7` — Use `positivity` for positivity and nonnegativity side goals When the goal is of the form `0 ≤ _` or `0 < _`, especially after `gcongr` or algebraic preprocessing, try `positivity` first.
+- `should` `tactic` `65a5121cbde83fdb3e` — Use aesop_cat for Proposition Automation in Category Ports Category-port cleanup should replace legacy proposition automation with the current tactic.
+- `should` `rewrite` `21fbd693df914ca6ab` — Use dedicated automation for function properties For continuity, measurability, and similar goals, use the dedicated automation such as `fun_prop` and measurability tactics, and tag supporting lemmas with the appropriate attributes rather…
+- `should` `tactic` `9b285693e6fcd29860` — Use heavy automation sparingly and usually terminally Avoid search tactics when a short direct proof is clearer.
+- `should` `statement` `bc49996a8d6dbbb4e5` — Use theorem for Purely Propositional Declarations, def for Data When a declaration is purely propositional (no data is computed), use theorem rather than def.
+- `should` `general` `f47237923f0ccefa0a` — Use withUnpickle to Avoid Use-After-Free Bugs Calling .1 (projection) directly on unpickle results risks use-after-free bugs in the Lean 4 memory model.
+- `should` `tactic` `4eb92e6abc7e035340` — WithNewMCtxDepth Makes Most Metavariables Unassignable After withNewMCtxDepth, most existing metavariables become unassignable.
+- `should` `tactic` `753f74713cc0d8b254` — WithSynthesize for Meta/Elaborator Tactics Use withSynthesize | withMainContext pattern for elaborators that need to synthesize universe metavariables before pretty-printing.
+- `may` `instance` `d022720429bab04f87` — Compile-Time vs Runtime Instance Search Distinction in Qq Variants Qq variants can differ in when instance search happens: compile-time vs runtime.
+- `may` `naming` `5ea63d44090a55d6f3` — For Partial Definitions That Might Fail When defining a function that represents a partial algorithm (i.e., it may fail to find a result), use def fix?
+- `may` `tactic` `405c4f46abf8153e61` — Instantiate Metavariables Before Using Them in apply_fun and Similar Tactics When a metavariable appears in the goal type and apply_fun or congr fails, instantiate the metavariables first.
+- `may` `rewrite` `57c250a45ed5ecf231` — Make Internal Tactic Limits User-Settable Options When a tactic has an internal limit that may need adjustment (e.g., to handle large inputs), expose it as a user-settable option rather than changing the default.
+- `may` `rewrite` `c5d9933052a622eb90` — Use Explicit Automation Attributes for Reusable Measurability Paths For reusable measurability and strong-measurability lemmas, declare the intended automation entrypoint directly.
+- `may` `rewrite` `44c968de28ecaea190` — Use attribute [refl] Eq.refl for Focused rw?
+- `may` `tactic` `1d2730fab4e149df59` — Use initialize registerTraceClass Over Debug Flags When implementing tactics, use the standard initialize registerTraceClass interface instead of debug flags.
+- `may` `module` `600adfbae733248a4a` — Where Sections for Organizing Related Instance Sections When a file has multiple related section blocks (e.g., a theorem with multiple variable scopes), where blocks can provide better locality than top-level variable declarations.
+- `may` `tactic` `d272fb2265d97d2606` — Wrap Tactic Function Bodies in Id.run do for Early Returns When implementing multi-case tactic functions with early returns, wrap the body in Id.run do so that return exits early from the function rather than from the monad.
+
+## Angle 13 — Formatting And Readability
+
+- `must` `formatting` `5196f220b2b2f2a6b3` — Line length Lines should not be longer than 100 characters.
+- `must` `formatting` `7b8c7461b4440c775f` — Style Linter Auto-Fixes Are Advisory, Not Canonical Layout Rules Lint output is useful but not a full style oracle for indentation and layout.
+- `must` `formatting` `fc1786e4f89f3cb33f` — Tactic mode As we have already mentioned, when opening a tactic block, by is placed at the end of the line *preceding* the start of the tactic block, but not on its own line.
+- `should` `proof` `0b75023fec8fdd8735` — Avoid Gratuitous Vertical Expansion Port cleanups should not add extra blank-line blocks when the proof is already readable.
+- `should` `proof` `d5577c00f04d23bdec` — Avoid Hanging by in Tuple and Constructor Arguments Break before by so each tuple or constructor argument stays visually attached to its parent term.
+- `should` `rewrite` `7a91c5d1fe996c71cb` — Calculation Proofs (calc) Pattern: Key points: Align relation symbols (=, ≤, <) Justify each step Can use by for rewrites or direct proof terms
+- `should` `formatting` `26dba32b1f61f1e865` — Calculations There is some flexibility in how you write calculational proofs, although there are some rules enforced by the syntax requirements of calc itself.
+- `should` `formatting` `d86888683c642cb31d` — Continuation Indentation: 4 for Signatures, 2 for Bodies Use a consistent continuation offset in declarations and proofs.
+- `should` `documentation` `581e05f86cd719a669` — Docstring Wrapping at Semantic Boundaries Docstring fixes are reviewed for phrasing layout, not just wording correctness.
+- `should` `statement` `69b659a110b9c84d42` — Don't Force a Newline After : If It Already Fits If a declaration fits within the width limit, keep the return type on the same line.
+- `should` `formatting` `f9d79fa9652d0156cc` — Empty Lines No empty lines inside declarations — linter enforces this.
+- `should` `formatting` `f19839650f32944fbf` — Error Messages In linters and metaprogrammes, format printed data as: or indented multi-line:
+- `should` `formatting` `338ae438c829c89014` — Have and let Short justification: single line Long justification: put on next line, indented Tactic mode justification: by on same line regardless of length
+- `should` `formatting` `f29b6d03592339a5c1` — Keep Section-Level Indentation Flat Local sections organize declarations but do not change declaration indentation policy.
+- `should` `formatting` `38d4efcae429b51bd3` — Lean 4 Definition Bodies Use Indented Layout Lean 4 style enforces indented layouts in definition bodies, not just declaration signatures.
+- `should` `formatting` `9de7b07f6a6ad3780a` — Maintain Consistent calc Block Style Within a File When a file uses calc blocks, maintain consistent style (e.g., all left-aligned or all indented) within the same file.
+- `should` `formatting` `6f8fe226cb1f854ea3` — Prefer <| Over $ in New Application Rewrites Keep application style aligned with current Lean 4 mathlib conventions in new edits.
+- `should` `general` `8058d8686b1ffa14aa` — Structure Literals: Single-Line or One-Field-Per-Line When formatting structure literals, use one consistent layout strategy.
+- `should` `formatting` `84c06654837fcbc711` — Theorem and Definition Formatting Indent: 2 spaces additional indentation after theorem statement.
+- `should` `statement` `c9696243b238a38e9b` — Trailing : Over Leading : In theorem declarations, prefer trailing : (the Lean 4 standard) over leading :.
+- `should` `formatting` `db65e3b1d3ec504b03` — Two-Space Indentation Inside Proof Blocks Proof lines inside by blocks should use two spaces of indentation per nesting level, matching standard Lean 4 mathlib style.
+- `should` `formatting` `3e028812b1f7614c13` — Use one blank line between top-level declarations Separate consecutive top-level declarations with a single blank line.
+- `should` `formatting` `b1b32338746e129685` — ⟨{ + } for Anonymous Struct Constructor on Multiple Lines When constructing an anonymous struct with multiple fields across lines, use ⟨{ ...
+
+## Angle 14 — Tooling, Search, And Diagnostics
+
+- `must` `documentation` `65c3d1d55dd7d1c49e` — If the main entry is recall-only or #check-only, it must use a plain block comment /- ...
+- `should` `review_process` `d05f75ae55737d15be` — 10-official/ — 官方 Lean Community 规则 ✅ 本目录内容已从官方来源页面提取完成。 上次更新：2026-03-26
+- `should` `general` `d3e2d2fe3601fb4702` — > - Function arrow
+- `should` `review_process` `8b272edf1298847b49` — Appendix B: Rule Quality Guide | Status | Meaning | |--------|---------| | *(no marker)* | Official Lean Community rule, verified against source | | ⚠️ | Experience rule with known nuance — verify before applying | | 🔶 | Experience rule wi…
+- `should` `proof` `c62dd9ed987a6db553` — Calc：左对齐，· 不缩进
+- `should` `tooling` `7a5d46101cfac421e7` — Command-Line Search (For AI Assistants and Power Users) Basic file search: Example workflow:
+- `should` `module` `ccf1f08f358fc2970c` — Common Imports by Domain Analysis: Measure Theory: Probability: Algebra: Topology:
+- `should` `documentation` `a40defce6706bd58e3` — Diagnostics should name the exact local failure and expected correction, not merely echo a parser or elaborator symptom.
+- `should` `review_process` `2717d847d3793769a1` — Fix performance by removing wasted work, elaboration friction, and duplicated computation before raising budgets, timeouts, or heartbeats.
+- `should` `module` `1d6d59caba6e6c14c3` — Imports and module placement are part of the design: keep dependencies as light and local as the mathematics allows.
+- `should` `tactic` `33cc9422f5c72c5035` — In-Editor Search (For Human Users) VS Code with Lean extension: Note: This is for human users working in VS Code, not available to AI assistants.
+- `should` `review_process` `68b5f1969ebb96906a` — Keep debug tracing in trace infrastructure and reserve user-facing errors for actual semantic failures.
+- `should` `general` `ad87132c4d1fdd0a17` — Lean 标识符用反引号： foo
+- `should` `general` `95743fe7aa6616d62d` — Look for building blocks Mathlib might have pieces you can combine Example: No direct condExp_indicator but has condExp_const + condExp_mul
+- `should` `tooling` `5ef488d7c00de533e1` — Make diagnostics precise and allow justified suppressions Linter messages, review diagnostics, and automated checks should describe the actual problem directly, not a misleading proxy.
+- `should` `statement` `9c5bae55c53611e402` — Mathlib Integration Guide This reference provides comprehensive guidance for finding, importing, and using mathlib lemmas effectively.
+- `should` `tactic` `0e383a1c9ed0273a57` — Meta code and tooling should preserve goal state, context, and typed structure explicitly instead of relying on stringly conventions.
+- `should` `module` `5f18faed958b807538` — Missing Tactic Imports When you see "unknown identifier 'ring'":
+- `should` `naming` `c98c600080f46c5c18` — Naming Your Own Lemmas (Mathlib Style) Follow conventions for future mathlib contributions:
+- `should` `general` `6e92329981dcf403c9` — Normal forms：s.Nonempty 而非 ∃ x, x ∈ s
+- `should` `tooling` `0232a8a80c4c4428e8` — Philosophy: Search Before Prove DON'T: Spend hours proving something mathlib already has DO: Invest time in thorough searching first Mathlib contains over 100,000 theorems.
+- `should` `module` `990f77b17b53275c97` — Prefer Specific Imports
+- `should` `review_process` `be22e77d5dbfde9d1f` — Prefer reusable pure utilities and shared helpers over duplicated script-local logic, shell-fragile glue, or ad hoc IO wrappers.
+- `should` `module` `2d05dca03182882f8a` — Remove linter suppressions, temporary imports, and workaround flags only after verifying that the underlying issue is gone in the active toolchain.
+- `should` `instance` `b22482e87dba10d62c` — Search for existing API before adding anything new Before introducing a definition, lemma, instance, or helper, search Mathlib first (`exact?`, `apply?`, `library_search`, `#find`, `Loogle`, grep, `#synth`).
+- `should` `rewrite` `f9b744bb143e0105c1` — Simp：非终局 simp 不要 squeeze；终局 simp 可 squeeze
+- `should` `general` `5b7fd2b340874e2f8e` — Strategy 1: Keyword-Based Use domain keywords: Include alternative spellings:
+- `should` `tooling` `78d0d1b1b5e1861c8c` — Strategy 2: Type-Based Search by type signature: Use pattern matching:
+- `should` `naming` `dca32bcd20d679de5e` — Strategy 3: Type Signature-Based (Loogle's Killer Feature) When to use: You know what types should go in and out, but do not know the exact name.
+- `should` `naming` `ee09d5c6cc60f38113` — Strategy 4: Name Convention-Based (For Grep Search) Mathlib follows consistent naming conventions - useful for grep, not loogle: Implications: conclusion_of_hypothesis Equivalences: property_iff_characterization Properties: structure_prope…
+- `should` `general` `2304c193ae0e551c37` — Strategy 5: File Organization-Based Mathlib is organized hierarchically: Navigate by topic:
+- `should` `tactic` `bf6f761041cc8435d5` — Teach tooling about autogenerated declarations, formatting contracts, and expected syntactic forms instead of piling on manual exceptions.
+- `should` `naming` `c8417ce020bf09df9d` — Testing in isolation Note: the goal name is schematic here; replace it with the actual proposition you are testing.
+- `should` `general` `dc282ac0465158f1a9` — Tip 2: Limit Results
+- `should` `general` `764b4ed9046293f1ed` — Tip 5: Use #check After Finding
+- `should` `review_process` `b453ed580bd086388e` — Transparency：def = semireducible；abbrev = reducible（需性能证据）
+- `should` `general` `b708c87435729e863c` — Try alternative phrasings "continuous preimage compact" → "compact preimage continuous" "integral sum" → "sum integral"
+- `should` `instance` `15b53379f132794f9a` — Use `#synth` to check instance availability, and add only genuinely missing instances When deciding whether a new instance is needed, test with `#synth` rather than `#check`.
+- `should` `definition` `70cc33e8daff07b74a` — Verify No Custom Axioms Should show only standard mathlib axioms: Classical.choice propext Quot.sound
+- `should` `general` `5b65be7633df07d333` — _ - Wildcard for any term
+- `should` `general` `7c5e0eb0004ba2bc5f` — |- - Turnstile (for conclusions)
+- `should` `general` `9db7217ac6325ab44c` — 匿名函数：用 · 而非 λ；用 fun 而非 λ
+- `should` `general` `f7ccd81f03f1bcaea5` — 变量命名：G/H=群，R=环，K/𝕜=域，E/V=向量空间，μ/ν=测度
+- `should` `general` `d2af1504e61dd118bf` — 完整句以句号结尾；祈使描述不结尾
+- `should` `general` `6c16445c3323ab5908` — 数学术语正确大小写：subgroup 而非 SubGroup
+- `should` `review_process` `87259f97ed7d7c80a1` — 规则分层说明 | 层 | 定义 | 处理方式 | |----|------|---------| | 官方规则 | 直接来自官方来源页面 | 直接使用，以官方为准 | | 经验规则 | 从 57 批 PR review 中提炼 | 需对照官方，标注适用范围 | | 实现细节 | 与库贡献 taste 无关的内部实现 | 删除或移出 skill |
+- `may` `rewrite` `50f468f28cf094678b` — #guard_msgs in for Tactic Test Assertions When testing that a command or tactic produces expected output (error messages, suggestions), #guard_msgs in gives clean, direct assertions without complex MetaM wrappers.
+- `may` `review_process` `a90238aac665001466` — Check if it's a special case Maybe mathlib has more general version Check class hierarchy: Continuous vs ContinuousOn
+- `may` `instance` `93ca10f31b0583f846` — Inspect generated terms and exact errors when debugging When debugging elaboration, coercions, or proof-state issues, inspect what Lean actually produced instead of guessing.
+- `may` `review_process` `4e291803fe6c75a391` — Pp.unicode Settings Affect CI Test Behavior When submitting meta-level PRs (especially those changing printer behavior), be aware that CI may run with non-default pp.unicode settings.
+
+## Angle 15 — Review Process And Compatibility
+
+- `must` `naming` `3b79011fbb896896b1` — #align Names Must Be Fully Qualified Use fully qualified names on both sides of #align.
+- `must` `review_process` `8dbdabbc6211874dbd` — #align Targets Must Already Exist Only add #align entries when the target mathlib4 declaration is present.
+- `must` `naming` `3158417392265c8751` — Align to the Nearest Useful Generalized Statement #align targets do not need strict syntactic identity.
+- `must` `rewrite` `24ea1406da716346df` — Apply_congr Behavior Changed in Lean 4 apply_congr may not work as well in Lean 4 as in Lean 3.
+- `must` `rewrite` `cd10e035614bbd77b6` — Cache and CI Behavior Changes Need Reproducibility Checks Infrastructure patches that change cache upload/download behavior must show what happens on repeated runs, not only a single green run.
+- `must` `rewrite` `868e2e52a67476f9e7` — Commit Message Must Reflect All Changes Commit messages should list all significant changes in the PR, not just the main feature.
+- `must` `module` `02f16e4cc6868044f6` — Defer Specialized Side Modules to Focused Follow-Up PRs If a module is only future-useful and not required for the current payload, reviewers prefer splitting it out.
+- `must` `tactic` `f32f459d2dc0b7ea96` — Delaborator/Unexpander Demos Must Land as Tests Delaborator and unexpander behavior examples should be preserved as tests, not left as temporary reviewer scaffolding in source files.
+- `must` `naming` `86792e52b90f4734a0` — Deprecated Token Families Must Migrate to Canonical Replacements When a token family is deprecated, move new declarations to the canonical replacement family and keep compatibility via deprecations.
+- `must` `naming` `16a9c059cbbf3a0ae2` — Deprecation Deleting, renaming, or changing declarations can cause downstreams projects that rely on these definitions to fail to compile.
+- `must` `documentation` `93e7662029e3e2bc8e` — Disabled Tests Must Carry Explicit Capability Limits Temporarily disabled tests require visible rationale.
+- `must` `tactic` `d48f8c6f7f912fccbd` — Document positivity Exceptions with Porting Notes When a proof must avoid positivity (because it causes whnf timeouts), add a porting note documenting this.
+- `must` `review_process` `62ccec53aaea46d85b` — Don't Merge Before CI Finishes
+- `must` `naming` `95401517b9dce87786` — EtaExperiment Notes Must Name the Upstream Blocker Eta-experiment workarounds should stay searchable and removable.
+- `must` `module` `9f2d1c3e727c826277` — Integration Tests Are Required New files and commands must include integration tests before merge.
+- `must` `review_process` `a5f57035daab67c12a` — Justify Parallel API Additions in PR Description When a PR introduces a second API for the same concept, reviewers need concrete motivation.
+- `must` `module` `4fc78e5a050347be37` — Justify Why a Large Refactor Cannot Be Split Reviewers accept large PRs more readily when the author explains concrete coupling constraints.
+- `must` `review_process` `16e179383ab2861590` — Justify maxHeartbeats Increases Locally Heartbeat bumps are temporary performance workarounds and must be tracked for removal.
+- `must` `tactic` `810a9430a271472033` — Keep #align Out of Tactic-Internal Declarations Keep #align coverage on stable user-facing declarations.
+- `must` `naming` `2642c638ebc9da8825` — Keep #align Statements on One Line #align entries are easier to grep and audit when each entry is one physical line.
+- `must` `rewrite` `dea90e085cfa04eac5` — Keep Critical @[simp] Interfaces Stable During Porting When dropping a @[simp] attribute would break established downstream rewriting, keep the attribute and document the exception locally.
+- `must` `naming` `8cfcf546889e655c36` — Keep Existing #align Entries During Cleanup Cleanup PRs should preserve valid alignment metadata.
+- `must` `general` `27551fa7491591ce66` — Keep Mathport Baseline-to-Head Diff Reviewable Port review blocks when reviewers cannot isolate manual edits from generated baseline.
+- `must` `formatting` `75810561f34df1b818` — Keep Parallel API Family Files in Sync When one member of a synchronized file family changes, sibling files should be reviewed together.
+- `must` `documentation` `11a3b4955bc2df8bd8` — Keep Post-Review Updates as Incremental Commits Reviewers need a stable commit-to-comment mapping after review starts.
+- `must` `tactic` `c5c440f4b9a26daa86` — Keep Review-Queue Labels Current PRs should not sit unlabeled during active development/review.
+- `must` `tactic` `298b662e1c20611d9c` — Keep Scope Tight Unrelated files and features must be split into separate PRs.
+- `must` `notation` `b4cc21eb56789a846e` — Keep Stacked Port PRs Independently Mergeable Ports should be reviewable and mergeable without unrelated blockers whenever possible.
+- `must` `rewrite` `a0cfb06d3634f1fbae` — Keep Whitespace-Only Cleanup Out of Semantic Ports Formatting-only churn should be reviewed independently from semantic changes.
+- `must` `documentation` `11451d1e7987f2f7b5` — Keep documentation cleanup out of pure porting PRs; porting PRs should focus on semantic parity and staying easy to review.
+- `must` `rewrite` `a52e8245e7673dc063` — Lean Version Changes Can Make Porting Notes Obsolete New Lean versions may eliminate the need for workarounds that were required in earlier versions.
+- `must` `notation` `12401fa132ce902a68` — Link Deferred Blockers to a Tracking Issue When a PR leaves a known technical blocker unresolved, the blocker must be linked to a concrete tracker.
+- `must` `review_process` `c42c0cbc66dc682919` — Merge Only on Green CI Final merge commands should run only after required checks pass.
+- `must` `documentation` `169f0720d645615ac6` — Missing Conditions in Docstrings Should Be Added When a docstring is missing a necessary condition, add it.
+- `must` `naming` `1ce76d7f9f736f25fb` — Move-Only PRs Must Stay Move-Only When a PR only relocates declarations or files, keep names unchanged in that PR.
+- `must` `review_process` `57171bae1a7fba9e89` — New Linter Suppressions Must Be Local and Justified For new temporary lint suppressions, prefer explicit local @[nolint ...] with a reason and upstream tracking link.
+- `must` `rewrite` `2888ae0b465e5ff2da` — New Tactic Modules Need Dedicated Test Files Add a focused test/*.lean file that exercises each new tactic or elaborator module, including at least one edge-case or mixed-typing example.
+- `must` `tactic` `76607c7bdb5a001bc8` — No-Match Behavior Must Be Explicit for Search Tactics Tactic refactors must specify no-match semantics for each mode.
+- `must` `naming` `aac457f2fac7066e4a` — Official Lean Convention @[deprecated] on rename — always add deprecated alias with since date.
+- `must` `notation` `243c730234e307340e` — Open scoped Classical Only Around Definitions Needing It Never open Classical globally; scope it narrowly around definitions that need it in their statement.
+- `must` `rewrite` `b1fcabc0ba4c10f81c` — PR Titles Must Be Informative Titles should summarize the actual mathematical or technical change, not just tracking metadata.
+- `must` `formatting` `eb7ba7fe1f457cca93` — PR Titles Must Match Landed Scope Keep the PR title aligned with declarations and files that actually land.
+- `must` `documentation` `3ec95d25b14802d146` — Pair Automation Changes with Test Refresh Changes to automation priorities or rule sets must come with matching regression coverage.
+- `must` `review_process` `8ccc23bc68f9d4d6d4` — Port SHA Metadata Is Opt-In Porting SHAs in PR descriptions are not default-required metadata.
+- `must` `module` `e93c6a0931c0006c88` — Port-Status Tooling Must Include Every Sync-Header File Port-status automation should treat sync headers as authoritative, independent of directory.
+- `must` `general` `fb64b731ff53e45da5` — Port-Status Updates Must Include SHA and PR Link Port-status bookkeeping must preserve traceability in both directions.
+- `must` `rewrite` `d8e7be65328f0fd876` — Porting Bootstrap Scripts Must Avoid Unintended Working-Tree Mutation Port-start helpers should fail safely and isolate generated commits from the user current branch state.
+- `must` `rewrite` `a0a44fe805c4a979a6` — Porting Notes Must Explain the Local Diff Porting breadcrumbs should be readable against nearby code without reopening the full PR thread.
+- `must` `instance` `6ffdd941e51600693c` — Porting Notes Must Record Exact Error Kinds Porting breadcrumbs should preserve the real failure category for future debugging.
+- `must` `review_process` `6e2f447287d772e22a` — Porting PRs: Pure Porting Only Porting PRs must not include orthogonal refactors.
+- `must` `documentation` `be30fa310f9bb46890` — Porting Workarounds Must Be Documented In Source Porting workarounds and known elaboration issues must be documented next to the affected code.
+- `must` `module` `7f1278617fd9d3fd2e` — Preserve compatibility when renaming declarations or modules When renaming or moving declarations, provide `@[deprecated]` aliases; when moving files, leave a deprecated shim module at the old path when appropriate.
+- `must` `proof` `23cd3191ebe195ad2e` — Proof Golf Required Before Adding Lemmas Before adding new lemmas, golf the proof first — reviewers expect proof-level quality before new API is added.
+- `must` `review_process` `cf1e4f12bc8266f870` — Push Back on private Lemmas Reviewers question private on lemmas that might be needed downstream.
+- `must` `review_process` `8c0257087e43822471` — Refresh Long-Lived Branches Against master Long-running PR branches must stay conflict-manageable for reviewers.
+- `must` `naming` `14fbb7ce6e4c65a6dd` — Rename-Heavy PRs Must Enumerate Renamed Theorems in Commit Messages Large rename passes are easier to review when reviewers can quickly audit the rename surface from commit text.
+- `must` `general` `eee2eb180793cb1729` — Reset Temporary Git Environment Before Repository Queries Temporary git environment overrides must not leak into follow-up repository checks.
+- `must` `formatting` `f50785241b2f688520` — Revert Unintended File Edits Before Merge Incidental file changes outside the stated scope must not ride along.
+- `must` `naming` `887a32e209a9d4b3fe` — Separate renames from semantic changes A pure rename should not also change statement shape, argument order, or behavior.
+- `must` `instance` `c88bc662c7a3ccd870` — Set_option maxHeartbeats May Be Avoidable with deriveNat or letI Before adding set_option maxHeartbeats, check whether deriveNat or letI short-cut instances can avoid the timeout.
+- `must` `documentation` `bb1f84da3f9cca25be` — Stale Linter Comments Must Be Paired with Actual Attributes Comments about lower instance priority must be paired with explicit priority attribute.
+- `must` `rewrite` `20402ea04b2f6e4613` — Superseding PRs Must Summarize Delta from Prior Attempts When replacing an earlier PR with a new branch, reviewers need an explicit delta summary.
+- `must` `tactic` `6180888150886242f3` — Tactic Bugfix PRs Must Include Reporter Reproduction Cases When a tactic fix is motivated by real failing examples, those examples should become tests.
+- `must` `general` `d6e8706b47761773f9` — Test Files Belong in Test Directory Tests must be placed in the appropriate test directory, not alongside implementation.
+- `must` `review_process` `5eabd027c83cff45ce` — Time-Critical Infra Patches Need Explicit Follow-Up Ownership Emergency CI/cache patches can merge quickly, but they should carry explicit follow-up ownership for cleanup or partial revert if regressions appear.
+- `must` `naming` `87c2ac3a6fde49bdc1` — Timeout Porting Notes Must Enumerate Added Binders Timeout workarounds are reviewable only when structural edits are explicit.
+- `must` `review_process` `2008d2b887fea6f973` — Title/Commit Must Reflect Removals
+- `must` `module` `a40fffe8aec450b115` — Update Mathlib.lean for New Files New modules must be added to Mathlib.lean in the root directory.
+- `must` `naming` `1e1e3541054ee5b51c` — Use `alias` for pure renamings and standard deprecation attributes If a declaration is only another name for an existing theorem, use `alias` rather than restating or reproving it.
+- `must` `general` `ebeb169f1601c2e1d6` — Use scripts/add_deprecations.sh — Not Hand-Written Aliases Always use the automated script.
+- `must` `module` `e758336d5675d73bd4` — Utility Scripts Need Purpose Headers Automation scripts should state rewrite intent at the top of the file.
+- `must` `rewrite` `50548ba63a0f297e86` — When forward-porting from mathlib3, keep commits one-to-one with the original mathlib3 commits, and when updating forward-port SHA metadata, always use the newest available mathlib3 SHA rather than moving backward to an older SHA.
+- `should` `statement` `2018d9fdff4bc7cd73` — "When in Doubt, Create a New File" Heuristic for file organization: when declarations are too general for their current location, create a new file.
+- `should` `documentation` `c2f4b62447fad29a08` — #align ...ₓ Needs a Short Reason Comment If an ₓ alignment marker is unavoidable, add a short inline reason (reordered implicits, mismatching universes, etc.).
+- `should` `review_process` `a31612d3f73536eddd` — #align Duplication Check Should Stay in CI The #align duplication check should not be removed entirely — it catches mistakes such as blindly copying align statements or accidental find-and-replace that touches the LHS of an align.
+- `should` `review_process` `2c56fac964961a6781` — #align Placement: Immediately After the Declaration Place each #align right after the corresponding declaration, not in a distant block.
+- `should` `notation` `a6798024eb18f4c850` — Add Porting Note Tag When Commenting on Changes If you add a comment that describes the change you made, add a porting note tag.
+- `should` `rewrite` `3a847a65fd796171f2` — Additive Counterparts Need Their Own #align When a change introduces additive counterparts, align each counterpart explicitly.
+- `should` `documentation` `ae9011153f22c6942a` — After Failed Bors Runs, Explicitly Reset PR State Before Re-Queue When a queue run fails and the patch is rebased or renamed, reviewers expect an explicit “fixed + rebased” state reset before re-queueing.
+- `should` `rewrite` `529e3d4918b07465fd` — Appendix A: Systematic Bias Warning Reviewers are experienced formalizers — foundational taste issues (e.g., simple have usage) are not captured.
+- `should` `rewrite` `f45047fde3cf5a2dac` — Apply PR labels only when they communicate actionable workflow state Use labels sparingly and only when they indicate a concrete status or next action.
+- `should` `proof` `355c0fe76e9f52f4b1` — Archive Files Should Reflect Current Best Practices Archive/ entries should demonstrate the best way to do things with *current* mathlib, not just historical solutions.
+- `should` `rewrite` `6ce227487dfb489534` — Avoid Force Pushes on Shared Review Branches History rewrites during active review break reviewer local state and blur resolved discussion context.
+- `should` `tactic` `253ae23b88efb1207c` — Avoid Heavy Tactics for Trivial Goals
+- `should` `notation` `dba76253720d30967c` — Avoid Introducing Unnecessary Explicit Type Variables When porting, do not introduce explicit type variables that weren't in mathlib3.
+- `should` `review_process` `b7869f5d5ada3cc9da` — Avoid No-Op Pushes While a PR Is Already Queued When a PR is in the bors queue, pushing a no-op merge commit can cancel a healthy run and delay the whole batch.
+- `should` `naming` `52b79cbf8a3e1e5c57` — Avoid Numeric-Only Branch Names Numeric branch names can be confused with commit hashes in git workflows.
+- `should` `naming` `262d686b6eea651861` — Bad Variable Names for Specific Structures Some variable names are poor conventions for specific mathematical structures.
+- `should` `instance` `0d97a2a45d04885f70` — Bench Verification for Instance-Removal PRs Even small instance removals warrant !bench checks.
+- `should` `review_process` `776cbbfd7fcb1ac18c` — Bors r- for Explicit Review Hold Maintainers use bors r- to explicitly hold review time on large structural PRs.
+- `should` `rewrite` `957227620f3445fd29` — Breaking Changes
+- `should` `rewrite` `c6ab5c569b4a99fcf4` — CI Knob Changes Should Link Design Discussion in Commit Text Small CI config changes (for example bors.toml tuning) still need provenance for why the chosen value is justified.
+- `should` `rewrite` `3780cad8835c0ff814` — CI Script Changes Need Fresh-Environment Validation Plan When changing installation scripts or environment bootstrap logic, reviewers expect a plan for reproducible testing on a clean machine.
+- `should` `notation` `ac9106265de58ac01c` — Check Existing Open PRs Before Starting a Forward Port Port-status checks are necessary but not sufficient for avoiding duplicate work.
+- `should` `general` `c4e41f4fa8e21fc196` — Check Port-Status Claims Before Opening a Port PR Before starting a file port, verify claim/ownership in the port-status tracker to avoid duplicate PRs.
+- `should` `notation` `1561c19b1147a2fda1` — Close Superseded PRs Explicitly Add closes #...
+- `should` `documentation` `65145771a6be530be5` — Co-Authored "Whoops" Commits = Pair-Programming Style Maintainers directly edit contributor PRs for minor fixes via co-authored "whoops" commits rather than leaving review comments.
+- `should` `general` `4e53e51806563e01b4` — Code Structure: Bindings Inside Match Arms Local bindings that are only used within a match arm should be placed inside that arm.
+- `should` `review_process` `49adb1bc3341dfe7e7` — Confirm with Prior Authors Before Deprecating Their User-Facing Lemmas Deprecation of recently introduced lemmas should include explicit coordination with the original contributor when feasible.
+- `should` `notation` `2166234a15c60fee46` — Coordinate Before Pushing to Another Author Branch Cross-author branch edits require explicit owner coordination before pushing changes.
+- `should` `general` `8a60d8c3196b34f4d0` — Coordinate with Dependent/Overlapping PRs
+- `should` `documentation` `bce78105e7438a89af` — Coordinated PR Conflict Hygiene When multiple related PRs have merge conflicts, explicit comments about resolution before requeue.
+- `should` `formatting` `314fa7b9311881cb34` — Count sorries (should decrease over time): 5.
+- `should` `naming` `d47ae03486b5a3d65e` — Defer Naming Decisions to Mathlib-Wide Consensus When a naming question affects multiple files, defer rather than making unilateral choices.
+- `should` `review_process` `227e4d3ad1b19ca148` — Dependencies If PR depends on others, list in footer:
+- `should` `tactic` `c027312ddfa3125a8b` — Dependency Ordering Awareness When splitting PRs, be aware of merge order across related PRs — coordinate which PR should merge first.
+- `should` `module` `3e5cfe0d69f4b1a59b` — Dependency-Cleanup PRs Need Explicit Import-Delta Reporting PRs marketed as import cleanup should state exactly whether imports became weaker, stronger, or unchanged.
+- `should` `instance` `9ef7f2dd98c04129e5` — Deprecation over Deletion Prefer deprecating old names over deleting them.
+- `should` `naming` `3ff51ae115a06e3d8a` — Direct Rename Over Deprecation for Pre-Merge Naming Corrections Pre-merge naming nits caught in review should be corrected directly, without creating deprecation aliases.
+- `should` `naming` `5dc23e11911d7bb4cb` — Disambiguate Overloaded Terms in Merge-Bound Titles Terms like lift, map, or equiv are too vague on their own once they become commit text.
+- `should` `module` `95f62d7ee0e64fa01c` — Do Not #align Private Declarations #align metadata is for cross-file name mapping.
+- `should` `documentation` `b2d24a0c75b779906e` — Do Not Add library_note for Temporary Removal Hypotheses When a library is in flux and hypotheses are being removed/added frequently, avoid adding library_note comments for temporary changes.
+- `should` `documentation` `a24cbb8c3f75b7cd6c` — Do Not Change Case in Quoted Lean 3 Code in Comments Lean 3 quoted code in comments should preserve original casing.
+- `should` `review_process` `5bc8edd77c97ca9c16` — Do Not Combine Contradictory Readiness Labels Review-state labels should encode one clear state at a time.
+- `should` `rewrite` `3334a82f136d41c103` — Do Not Commit .olean Files in Feature PRs Compiled .olean files should not be checked into the repository in feature or refactor PRs.
+- `should` `naming` `2eb58add8afec2cd5d` — Do Not Stack Multiple PRs on Outdated Mathport When a PR depends on another Mathlib4 port that hasn't landed yet, do not port multiple stacked PRs on an old mathport binary.
+- `should` `rewrite` `50c02ef04f0aae23ec` — Do not bury semantic changes inside large cosmetic rewrites or unrelated modernization.
+- `should` `general` `e91787eb3f3b31dc97` — Do not capitalize first letter
+- `should` `general` `fb5f29f0a4c1d4e0fe` — Do not end with a period
+- `should` `documentation` `a863ee20acd754fd33` — Document Instance Strengthening Relationships on Weaker Instance When removing a weaker instance for a stronger one, add a doc note on the weaker location explaining the relationship.
+- `should` `rewrite` `52dfd10b9d03e001fa` — Don't Change Formatting Style During Forward-Port Don't change formatting (spaces around ;, line breaks, etc.) during forward-porting — it adds noise to the diff.
+- `should` `tactic` `55554098862d00708e` — Don't Remove #align Lines When Moving Files When relocating files, preserve all valid #align lines — removing them during move-only PRs is extra churn that serves no purpose.
+- `should` `review_process` `dd58789d123ab55d0d` — Emergency Infra Patches Need Explicit Follow-Up Ownership Treat urgent queue merges with known cleanup as pending follow-up, not final.
+- `should` `module` `aa6506128a9c13abad` — Enforce recurring structural rules with linters and CI If a style or hygiene issue recurs, prefer a linter or CI check over reviewer memory.
+- `should` `instance` `7720474aefb633c383` — Explain Performance Improvement Methodology in PR Description When a PR makes performance improvements (especially to structure instances), explain how the changes were discovered and whether they are expected to be comprehensive.
+- `should` `general` `fa3b110301b4167dfe` — Explain motivation and contrast with previous behavior
+- `should` `rewrite` `0018001edba19a175c` — Explain why the change improves the codebase, not only what text was edited.
+- `should` `notation` `ce1bf7ee4c7fb31366` — Extend Existing Linked Sync PRs Instead of Opening Parallel Ones When the upstream commit history already points to an existing sync PR, continue on that PR.
+- `should` `module` `26f9efe67bb00bd2fd` — Fewer Imports Preferable to More Accept explicit type annotations over adding transitive imports.
+- `should` `review_process` `c691b6cb0d26e34ff1` — Follow Dashboard Coordination Requests Before Porting Ping listed owners or blockers before porting a file when the dashboard requests coordination.
+- `should` `module` `d5324e0e2e95b50123` — Follow porting layout and alignment conventions During ports, first mirror the Lean 3 / Mathlib3 file layout and keep the Lean 4 file close to the source in order and structure.
+- `should` `rewrite` `b7fc58bd5444b73644` — Forward-Port PR Descriptions Should Include Port-Status Range Links Review speed improves when port scope is directly traceable to source ranges.
+- `should` `general` `102cd14080bde50120` — FunextN / funext1 MetaM Helpers New MetaM helpers for applying funext N times or once, respectively, introduced for the mk_eq attribute.
+- `should` `tactic` `a2b96f7ed47eaa5399` — Generalize Lemmas to Be Independently Useful When golfing or refactoring, generalize lemmas so they're independently useful.
+- `should` `review_process` `cd1d1a74211e07264a` — Generalize to Weakest Assumptions Before Merging Proactively generalize theorem families to weakest assumptions when reviewers confirm viability.
+- `should` `rewrite` `0afab33ad816924b7b` — Handle New Lemmas Introduced by Merged Code When a merge introduces new lemmas that require statement updates, the author who triggered the merge is responsible for handling those updates.
+- `should` `module` `e5d3e930802a07e72f` — Import Cycle Prevention with assert_not_exists Use assert_not_exists Field pattern to prevent import cycles.
+- `should` `review_process` `2e98da26db1304389d` — Include Motivation for Non-Obvious Utility APIs Explain concrete downstream use cases in the PR description when introducing a new utility API whose value is not immediately obvious.
+- `should` `module` `fbc1fd6e6be41aabed` — Justify New Imports During Review Each newly added import should have a concrete declaration-level reason.
+- `should` `formatting` `bc3f0888f75de07bca` — Keep Additive Alignments Instead of Convenience #noalign Expected additive counterparts should remain aligned.
+- `should` `review_process` `898034bedef2863f33` — Keep Autoport Baselines in a Separate Commit Reviewers need a clean diff between machine translation and manual edits.
+- `should` `rewrite` `cbd34852a2bdad40ae` — Keep Commit History Reviewable Dependency updates and review rewrites should preserve a readable commit graph.
+- `should` `review_process` `5ae3af74c8212329ea` — Keep Commit-Relevant Description Text Above the Separator For bors-style workflows, only the top PR description content is preserved into merge history.
+- `should` `tactic` `c4b919081c9b405fc7` — Keep Diff Reviewable: Rebase on Mathport, Don't Force Push When submitting a port, rebase on the latest mathport output rather than force-pushing.
+- `should` `review_process` `2a4b2756297c676fef` — Keep File-Split and Move PR Histories Commit-Reviewable When a PR mostly moves declarations across files, reviewers often read it commit-by-commit and need a clean history to track motion versus edits.
+- `should` `rewrite` `f7fe5892a6cd2ec776` — Keep Generated Manifest Churn Out of Port PRs Port PRs should not carry incidental dependency-manifest edits.
+- `should` `documentation` `56940ccec7d0e4e94c` — Keep High-Discussion Notation PRs Merge-Ready with Explicit Resolution Notes Notation-heavy PRs can accumulate long discussion threads; maintainers expect explicit closure signals before queueing (maintainer merge/bors) to show unresolved…
+- `should` `notation` `1c401c5b99d5ce2075` — Keep Large Mechanical Syntax Sweeps Script-Generated and Isolated Put broad syntax-only or punctuation-only rewrites in a dedicated PR and document the script or command that generated the edits.
+- `should` `notation` `b4b1535744f22ff651` — Keep Legacy Syntax During Migration If Immediate Removal Breaks Teaching Material Syntax modernization should include a transition window when current users depend on old syntax.
+- `should` `formatting` `497f3d5249016e0b57` — Keep PR Summary Aligned with the Actual Final Diff After review-driven direction changes (split/revert/rebundle), the PR description should be refreshed to match the current patch.
+- `should` `documentation` `089c4a3318de072910` — Keep PR metadata synchronized with the actual change If the scope of a PR changes, update the title, commit message, and summary to match what the PR now does.
+- `should` `naming` `50683e8c30a5341fba` — Keep PR scope focused Do not mix unrelated refactors, infrastructure changes, renames, and new theorems in a single PR.
+- `should` `documentation` `5643f633ccdfd34405` — Keep Porting Diffs Merge-Ready Committed diffs should not contain commented-out placeholders, parked declarations, or unresolved sorry.
+- `should` `documentation` `4446875485949732fd` — Keep Porting Notes for Active Blockers Only Porting notes should track unresolved blockers, not routine translation cleanup.
+- `should` `tactic` `757bbea54264ae3fd4` — Keep Reusable Subproofs When Justified When authoring bijectivity proofs, keeping explicit injective/surjective sublemmas is justified if they'll be used in future proofs, even if reviewer suggests inlining.
+- `should` `naming` `9a4772d687c5c0e621` — Keep Transitional Aliases for User-Facing Command Renames Command renames should preserve user workflows for one migration window.
+- `should` `review_process` `91431017254ee4e8df` — Label Protocol When addressed review feedback: remove awaiting-author, add awaiting-review.
+- `should` `module` `8efbca45a008a18346` — Land Core Result First, Queue API Expansion Follow-Up When a theorem PR becomes dense with secondary refactors and generalizations, keep the central result mergeable and move optional expansions to follow-up PRs.
+- `should` `review_process` `7171295769cc5123c0` — Large Feature PRs Can Merge Without Exhaustive Follow-Up Lemmas For deep feature PRs with heavy thread traffic, reviewers may approve a coherent core and explicitly defer extra lemmas to follow-ups.
+- `should` `statement` `28b80098af6e97f4d4` — Large Files Need Style Exception, Compression, or Split Files exceeding ~1500 lines need either style-exception, compression (group lemmas tightly), or split.
+- `should` `module` `f85e9eb14e86709353` — Large Refactor PRs Need Motivation and Review Map Early When posting a deliberately scary multi-file refactor diff, include motivation and review map before final polishing.
+- `should` `module` `d40dace2bd23bc4627` — Large Refactor/Deletion PRs Need Motivation and Review Map Upfront Large PRs without motivation prose block reviewer velocity.
+- `should` `rewrite` `2953d2168b5eeea5df` — Lean 4 No Longer Flags Unnecessary noncomputable Markers Lean 4's simp no longer flags unnecessary noncomputable markers.
+- `should` `notation` `2c1b2c726e297c59bb` — Leave TODO When Dot-Notation Refactor Is Deferred When a suggested improvement is declined, leave an explicit TODO.
+- `should` `review_process` `26531a76bfa61b513e` — Link prior discussion and keep follow-up in the relevant thread If a PR continues an earlier design discussion, link the relevant Zulip thread or prior discussion in the PR.
+- `should` `module` `8e8969bd8f91d72556` — Maintain Import Ordering from mathlib3 Import order can affect elaboration in subtle ways.
+- `should` `general` `e6733b327759ca2c2b` — Maintainer Self-Merge via bors d+ Delegation Delegated maintainer merges use bors d+ (delegated approval), not the maintainer's own bors r+.
+- `should` `module` `7bf229767159adf6c5` — Match File Placement to Existing Module Conventions When adding to a module family, follow existing file organization patterns.
+- `should` `review_process` `0f0a7a1c918ec14547` — Mathlib Taste — Skill Reference Condensed from Official Lean Community Guidelines + 57 batches of PR review analysis Last updated: 2026-03-26
+- `should` `formatting` `79b3e0077950fac7d0` — Mechanical Style Sweeps Need Manual Exception Passes After bulk style rewrites, run a manual pass for misleading indentation and argument-layout exceptions before merge.
+- `should` `naming` `52b077b3a5373b3a8a` — Mechanical Sweeps Need Selective Rollback When Needed Large mechanical style sweeps should prioritize reviewability over total churn completion.
+- `should` `module` `1c21549d1c944f0501` — Merge-Queue Discipline for Ongoing Review Even after bors interaction starts, reviewers expect active maintenance of description quality and quick conflict/build follow-up.
+- `should` `naming` `deee1b61c240ffc32f` — Mono_ac Naming Convention Use mono_ac as naming convention for monotonicity with algebraic manipulations.
+- `should` `module` `ea73b6d1fcdd7306a1` — Namespace Moves — Only First Alias Needed During namespace moves, use the script output to determine which aliases are actually needed.
+- `should` `rewrite` `1324ca40d4149131d1` — New @[csimp] Rewrites Need Runtime Witness Tests @[csimp] changes are performance-sensitive and need executable evidence.
+- `should` `notation` `a5821f2a8f6a5f43eb` — New Theory Directions Need Explicit Reviewer/Maintainer Coverage Large PRs that open new theory areas should confirm technical-review and maintenance ownership before extended review cycles.
+- `should` `rewrite` `6ae8c0686ba35ba497` — No Code-Style Changes in Doc-Only PRs Doc PRs should not contain code-style changes like set_option autoImplicit — keep them separate.
+- `should` `statement` `7d228bf4b7a988b693` — No Lemmas "Just in Case"; Wait for Downstream Demand Don't add lemmas speculatively — wait for actual downstream use before adding.
+- `should` `rewrite` `71259549b935e7d2f5` — No Whitespace-Only Changes in Unrelated Files in Large PRs In large PRs with many changed files, avoid making whitespace or formatting changes to files that are not otherwise modified.
+- `should` `module` `3d70692ea5ac079241` — Notation/Precedence PRs Need Docstring + Parsing Notes Before Merge Notation rollouts that change precedence should ship with explicit parsing guidance in module/operator docs.
+- `should` `naming` `a43901c56b82741823` — Official Lean Convention Deprecation format: Use ISO date format YYYY-MM-DD.
+- `should` `review_process` `bef2bec6c3e8c9f76a` — One Source File Per Port PR by Default Port review quality is higher when each PR tracks one source file against mathport baseline.
+- `should` `review_process` `893c5fec068f643274` — PR Description Conventions Same format as commit messages applies to PR descriptions.
+- `should` `review_process` `cd2d89bfedd87831bf` — PR Description: Curated Summary, Not Porting Dump PR descriptions should stay concise and decision-focused.
+- `should` `module` `bc92d9ccbca07d79f6` — PR Title Convention Use canonical prefixes: feat:, refactor:, chore:, fix:.
+- `should` `general` `061a8b9f124d5d4576` — PRs Doing Too Many Things → Split
+- `should` `rewrite` `da06a41fd1eeebe3a3` — Performance Patches: Leave Headroom on maxHeartbeats When reducing maxHeartbeats to fix a slow proof, leave some margin rather than cutting to exactly the observed minimum.
+- `should` `review_process` `dc693cb79eaaae0d1c` — Performance Regressions Need Source-Level Porting Notes When a port compiles with significant elaboration slowdown, leave an explicit in-source breadcrumb.
+- `should` `notation` `e31632326b51324ce6` — Port First, Upstream Fixes Separately When a port exposes suspicious legacy behavior, keep the port faithful and track fixes upstream.
+- `should` `instance` `42e845b0ff89615a8c` — Porting Note for Classical Instance Workarounds When a missing instance needs a shortcut instance, add a porting note.
+- `should` `rewrite` `c27982030fcf1749c9` — Porting Note for Deleted @[simp] Lemmas When removing a @[simp] lemma that was in mathlib3, add a porting note explaining why.
+- `should` `review_process` `bb826b902c699eda58` — Porting Notes Should Be Cleaned Up Porting notes like clear x y, have : Nonempty := ...
+- `should` `documentation` `f2496e9216fc14ead4` — Porting Notes Should Be Precise: State What Was Added vs.
+- `should` `notation` `d69ed93964479a4a04` — Post-Review Extras Belong in Follow-Up PRs After substantive review has started, keep new changes narrowly tied to existing review feedback.
+- `should` `naming` `1d95f037ccd1f3fa1e` — Prefer Structured Variables over Ad-hoc Names Prefer structured variables like c₁ : Cofan f₁ over X₁, g₁ etc.
+- `should` `module` `3882a2b52dccca8374` — Prefer Tiny New Files Over Changing Imports in Basic Files Reference (PR 10390, dagurtomas): "I prefer creating tiny new files rather than modifying import chains in basic files"
+- `should` `module` `dc466c0d7f0b406c94` — Prefer explicit type signatures on new public declarations Give new public definitions and lemmas clear type signatures rather than relying on inference.
+- `should` `module` `fffa0a8d48fbffb2fd` — Preserve Canonical Port Header Text Keep the standard port header block intact and update only source module and upstream commit id fields.
+- `should` `formatting` `baf90c66c312b0db03` — Preserve Declaration Kind During Mechanical Ports Mechanical ports should preserve declaration categories unless a design change is intentional and documented.
+- `should` `review_process` `1cc8462edc72b5171c` — Preserve compatibility with likely upstream `Std` conventions when relevant If a feature plausibly belongs in `Std`, avoid Mathlib-specific design choices that would block future upstreaming.
+- `should` `naming` `b5dadd7d1040e232f4` — Prime Notation (') for Variants vs Explicit Names for Different Functions Adding ' to a name indicates a variant of the same function, not a completely different function.
+- `should` `proof` `c6860c976007d5a479` — Proof_wanted for Unproven Theorems Use proof_wanted instead of sorry for theorems that should be proven but aren't yet.
+- `should` `documentation` `3a23e8fe7bec48924b` — Publish Cumulative Benchmark Narratives for Linter/Perf PRs Long-running linter or performance PRs tend to run many benchmark permutations; reviewers need one cumulative summary before merge decisions.
+- `should` `review_process` `96f0de4c61f3c0b2ca` — Put Pure File Moves in an Isolated First Commit Make the first commit move files without semantic edits, then stack semantic commits.
+- `should` `review_process` `89c0ad2ded8431150c` — Re-Queue Only After Latest Green Build For delegated/queue-driven PRs, merge commands should target the latest post-fix head, not an older successful run.
+- `should` `rewrite` `0c2fb9a1a10f5d6b79` — Rebase Branches Without Follow-Up Merge Commits After rebasing a port branch, keep history linear.
+- `should` `module` `e61705578735abe3e7` — Relax Assumptions as Part of Generalization-Focused Review When reviewing generalization PRs, actively ask whether assumptions can be weakened.
+- `should` `documentation` `d4c0404e01ba1ab041` — Remove Stale Porting Notes Once Blockers Are Gone Porting breadcrumbs are temporary and should be cleaned when they stop describing a live issue.
+- `should` `general` `d9dc60b86c234392ed` — Remove Temporary Attempt Markers from Titles Before Merge Final PR titles should be stable and release-quality.
+- `should` `documentation` `7daf0ab794d5184221` — Remove stale comments, resolved TODOs, obsolete porting notes, and dead suppressions promptly once they stop being true.
+- `should` `naming` `5e40cc93e92d47bd6f` — Require Consensus Before Sweeping Naming Renames Convention-level rename campaigns should be agreed before code churn starts.
+- `should` `review_process` `2d03dee2a62ffb32c8` — Require Independent Final Approval When Reviewer Wrote Major Patch Content If a reviewer authored substantial code in review suggestions or direct pushes, final merge approval should come from another maintainer/reviewer.
+- `should` `notation` `260385807369ae5d15` — Resolve Review Threads with Ownership Discipline Thread resolution should reflect whether the topic is a mechanical fix or an open discussion.
+- `should` `rewrite` `18a2b6e1170b193e63` — Restart Stale Ports from a Fresh Baseline When a port branch drifts far behind upstream changes, reset the porting baseline.
+- `should` `rewrite` `3e73adc5f20b343552` — Revert Temporary Workarounds After Upstream Fixes Land Temporary proof or elaboration workarounds should not outlive their blocker.
+- `should` `review_process` `705d8aaa651c6ef579` — Review the refined Lean file {{TARGET_FILE}}.
+- `should` `documentation` `f2610290a4a86125b9` — Reviewers Proactively Flag Outdated Doc Comments
+- `should` `general` `7f72e50c9e589a76d1` — Run lake exe shake --fix Before Merging Lie Algebra PRs
+- `should` `naming` `c7356570b0f3df4c00` — Scope linter.uppercaseLean3 Exceptions to One Site Uppercase Lean 3 naming compatibility should be a narrow local exception.
+- `should` `rewrite` `e8e9d0ddbc1906be35` — Separate Mechanical Codemods from Tooling Incubation PRs Repository-wide mechanical rewrites and the script/tool under development should be reviewed as separate artifacts.
+- `should` `review_process` `ab96b99986c84a571d` — Set Explicit Priorities on ext Lemmas That Need to Fire First When the wrong extensionality lemma fires and manual ext calls are needed, add a local priority attribute instead.
+- `should` `documentation` `b4728ff435d996425b` — Set_option synthInstance.eta as Temporary Workaround When instance synthesis causes problems, set_option synthInstance.eta false (or true) can be a temporary workaround.
+- `should` `documentation` `fec1b06d1010c20c45` — Silent Approval by Silent Merge Reviewers sometimes do thorough review without commenting and silently merge.
+- `should` `rewrite` `bf9730e18d165710ee` — Simps (config := { rhsMd := semireducible }) Replaced by simps!
+- `should` `module` `3b18a76e754b9f24e2` — Skip Ports That Are Intentionally Deferred Upstream Some Lean 3 modules are intentionally deferred because Lean 4 replacements are in flight.
+- `should` `proof` `49504c27dd8b4594ef` — Source-Divergent Helper Lemmas Need Explicit Porting Context Add a local Porting note: when introducing helper lemmas that do not exist in the source file, including why they are needed.
+- `should` `review_process` `60cd311565b89a7f18` — Split Fix PRs from Porting PRs Bug fixes should be separate from porting PRs.
+- `should` `review_process` `f3ad0f69a1ed20de12` — Split Large PRs Large PRs should be split into smaller pieces.
+- `should` `review_process` `cc20fdcdc1683816e8` — Split Large PRs by Quick-Reviewable Chunks First When review load is super-linear in PR size, isolate easy components into smaller PRs.
+- `should` `rewrite` `e70d5fea47ad940273` — Split Orthogonal Style Churn from Semantic Refactors When a PR changes hierarchy/semantics, orthogonal style normalization should be split out.
+- `should` `instance` `e297eece0e274b2001` — Split Subparts to Match Reviewer Competence When a PR mixes domain-heavy and domain-light files, reviewers may ask for a split so available reviewers can unblock the parts they can assess.
+- `should` `naming` `e6db8b168249645bf7` — Stage Large Refactors in Reviewable Passes For big API refactors, sequence work into mechanical and semantic phases.
+- `should` `module` `fa2ccba419576a584b` — Submodule.Pcomap: Add Complementary Lemma When Adding Submodule.map When adding a lemma involving Submodule.map, consider whether the complementary Submodule.pcomap lemma should also be added or documented.
+- `should` `review_process` `ac3e9b85773e9ba9b8` — Suggestions from review as Commit Message Common commit message for incorporating reviewer suggestions.
+- `should` `naming` `f2f3e47e3494d9a12b` — Termination_by Explicit Param Prefer termination_by x => x over termination_by _ => x — explicit naming is expected style.
+- `should` `statement` `c3cd249fdaa7aaddb2` — Theorem Over lemma for Top-Level Declarations Prefer theorem over lemma for declarations visible at the top level of a theory file.
+- `should` `review_process` `41d437f80a0b734dce` — Theorem Strengthening Obligation Reviewers won't let weaker theorems merge when stronger forms are provable — author has obligation to strengthen before merge.
+- `should` `instance` `ca98370266db5b318a` — Trans Instance for Custom Relations Add Trans instance for custom relations to enable trans syntax.
+- `should` `module` `f9f90ac3a89e427a70` — Treat File-Length Linter Hits as Scope Signals When a file-size linter triggers, reviewers treat that as a cue to plan a structural split, not as a reason to add more exceptions.
+- `should` `tactic` `8d1d1749eb74e44fbe` — Use #noalign for Intentional Non-Correspondence When a Lean 3 declaration no longer has a direct Lean 4 counterpart, mark that explicitly.
+- `should` `notation` `abd0e084b384cc41f2` — Use Exact Queue Command Spelling Expected by Bots Queue command variants that look equivalent to humans can be ignored by automation.
+- `should` `tactic` `00ff42dec63972e298` — Use Temporary Example Comment-Outs with Restoration Notes When only examples are blocked by a known porting gap, keep theorem/API work moving with explicit local breadcrumbs.
+- `should` `documentation` `321088a5d149e2161b` — Use ` documentation COVERED pr_reviews_only
+- `should` `module` `a8e63559c2a4982816` — Use `abbrev` for lightweight aliases If a definition is just a convenient synonym and does not need its own reducibility or API story, prefer `abbrev` over a new `def`.
+- `should` `naming` `d5e141b25ec00c0228` — Use `map_...` for homomorphism-preservation lemmas For lemmas stating that a homomorphism preserves an operation or constant, use the standard `map_*` pattern, such as `map_add`, `map_mul`, or `map_zero`.
+- `should` `instance` `60172ef0ded6c79c11` — Use `nontriviality` for `Nontrivial` assumptions When a proof needs `[Nontrivial α]`, use `nontriviality α` early rather than manually constructing the instance.
+- `should` `review_process` `daf8cf499c3d870f90` — Use `Π` for type-valued dependent function types Prefer `Π` when the quantified expression is type-valued rather than proposition-valued.
+- `should` `notation` `631e7c122c991ded5f` — Use a New PR for Post-Merge Fixups Once a PR is merged, follow-up corrections should be tracked in a fresh PR.
+- `should` `general` `f74ba8c3f8c854d42c` — Use imperative present tense
+- `should` `rewrite` `28a7df9984a6531342` — Use let Over have for Simple Value Extraction When extracting a simple value from an exists-witness or destructuring, prefer let over have for data values.
+- `should` `module` `fc86a8bb0aca12479d` — Use protected def for Structure Projection Names in Helper Namespaces When defining a helper def inside a namespace that coincides with a structure projection name, make it protected def so #print doesn't show it by default.
+- `should` `module` `22e1fdc3330e2d0a90` — Use reviewdog for Automated Style and Import Checks reviewdog provides automated lint-style and import checks on PR diffs.
+- `should` `rewrite` `e60d41ab5d54c01d7a` — Use runLinter --update for Nolints When bulk ports change lint outputs, use runLinter --update to update the nolints file — do not edit manually.
+- `should` `rewrite` `c30312d77180abf580` — Use standardized `Porting note:` comments for intentional port divergences When a Lean 4 port intentionally differs from the source in a non-mechanical way, add a nearby comment beginning exactly with `Porting note:` and explain what chang…
+- `should` `rewrite` `d69916c247cf703a22` — Validate Linter Findings Before Refactoring for Them Some lint diagnostics are false positives in porting contexts.
+- `should` `rewrite` `2f2a577fcc8c523231` — Verify Revert PRs Don't Revert Content That Should Stay When a PR reverts an earlier change, verify that the content being reverted should actually be removed — not content that was corrected and needs to remain.
+- `should` `general` `25315e3b308f8dc056` — Wait for Mathport Baseline After mathlib3 Merge Sync-sensitive ports should not be merged by timing coordination alone.
+- `should` `rewrite` `480dabc62c8b071a47` — Wait for Upstream Mathlib3 PR to Land Before Porting When a Mathlib4 file depends on a Mathlib3 change, wait for the Mathlib3 change to go through mathport first.
+- `should` `formatting` `df06b3a81936760998` — [ ] Copyright header at top [ ] Imports immediately after copyright (no blank line) [ ] Module docstring with /-!
+- `may` `proof` `c09e0c1142f9780903` — Aesop_cat Automation as PR Deliverable When asked whether aesop_cat can handle proofs, adding or improving aesop_cat rules is an acceptable PR deliverable.
+- `may` `documentation` `a63e37ae905b481eaf` — After Edited/Deleted Status Comments, Post an Explicit Readiness Reset When review-state comments are edited or deleted (especially after notification emails were already sent), reviewers can get conflicting readiness signals.
+- `may` `definition` `4f7eaecd7147c3724b` — Bounded ∃ Quantifier Elaboration Differs in Lean 4 Lean 3 ∃ x ∈ s, p x elaborates differently than Lean 4 ∃ x ∈ s, p x.
+- `may` `review_process` `44894265ea88da7933` — Clean Lake Cache Before Fetching on Persistent CI Runners Persistent runner disks can retain stale cache state across jobs.
+- `may` `review_process` `7ff1ca7aa7fdde6ea1` — Continuity Attributes May Be Needed in Lean 4 Where Lean 3 Didn't Need Them Lean 4 aesop may need explicit [ continuity] attributes where Lean 3 elaborated differently.
+- `may` `notation` `9f6b1fd27e67663b40` — DRY Across Coordinate Files When Introducing Shorthand Notations When introducing a shorthand for a complex expression, use it consistently across dblX, dblY, etc.
+- `may` `review_process` `10fc03a14e5ee1b5fe` — Do not run bare `lake update` Do not run `lake update` without the intended package arguments.
+- `may` `naming` `8ce7d46d1e68855b98` — Force Explicit to_additive Targets on Name Collisions Automatic additive-name inference can point at unrelated declarations.
+- `may` `review_process` `4a4fb8e85b8c941f70` — Heavy Optional Dependencies: Opt-In Do not make heavy dependencies download-and-build by default.
+- `may` `review_process` `47caa18a8d3a948c58` — Maintainer merge Is Final-Review Intent, Not Immediate Queue Lock maintainer merge indicates maintainer intent to perform the final merge step; it does not mean no more review edits are allowed on the PR.
+- `may` `module` `4eb01291a44898405e` — Mathport Output May Need Header/SHA Updates Mathport output may miss header comments, SHA, and import changes.
+- `may` `notation` `b4d741ca1dc48eb634` — Non-Commutative Generalizations Need Separate PRs with Zulip Discussion When a PR proposes to remove commutativity assumptions (e.g., generalizing from CommRing to Ring), this is a significant API change that requires careful review.
+- `may` `notation` `8c893ef7ff459fb7ae` — Open Port PRs from the start_port.sh Link Port bootstrap tooling emits the canonical PR creation link and metadata context.
+- `may` `documentation` `1c679c60a391b35c91` — Parser and Metadata Migrations Need Targeted Regression Tests Small parser or metadata cleanups can have non-obvious tooling fallout.
+- `may` `rewrite` `404713c65628a122cc` — Re-Benchmark Performance Patches When Lean Core Updates When a performance-related patch may depend on Lean core internals, bench the patch again after bumping Lean to a new version.
+- `may` `module` `4efb998cb5ac152a4e` — Re-Run Mechanical Scripts After Rebasing Onto master Script-generated cleanup PRs can go stale quickly after upstream changes.
+- `may` `rewrite` `b815ab2d8c85c43fad` — Rebase or Merge Master to Shrink Artificial Diffs Before Final Review Cherry-picks and stale branches can inflate diffs with already-merged changes.
+- `may` `module` `2273a689218847bec9` — Scope optional-scope is the module or directory name.
+- `may` `rewrite` `1ab6f90216efccae80` — Split Foundational Prerequisites from Feature Payload Large foundational PRs review faster when low-level prerequisites land first and feature files follow separately.
+- `may` `notation` `cea5d55b4f233641fa` — Split Prerequisites into Preliminary PRs and Declare Dependencies When a main theorem PR needs preparatory lemmas or definitions, separate them.
+- `may` `tactic` `74870001226c202c2c` — To_additive Cannot Handle Semiring-Related Transformations to_additive does not handle CommSemiring.toCommMonoid → AddCommMonoid or similar Semiring-classified structures.
+- `may` `module` `0d2e4eb4c4b0524803` — Use assert_not_exists as Import Regression Guard When a chore PR removes an import dependency (e.g., ensuring Ring/Defs doesn't depend on Group/Basic), add an assert_not_exists declaration as a regression guard.
+- `may` `tactic` `b459f9337599fba597` — Use pp.all for Debugging and Record the Result Deep elaboration mismatches are easier to diagnose with fully explicit pretty-printing.
+- `may` `rewrite` `b47245818865c456cc` — Variable Scoping Inside Sections Can Be Subtle When a variable is updated inside a section, it doesn't affect the outer variable binding.
+

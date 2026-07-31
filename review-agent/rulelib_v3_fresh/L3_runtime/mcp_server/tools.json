@@ -1,0 +1,44 @@
+{
+  "server_name": "mathlib_rules",
+  "transport": "stdio",
+  "database": "data/rules.sqlite",
+  "tools": [
+    {
+      "name": "search_rules",
+      "description": "Search consolidated rules with optional FTS query plus angle/scope/severity filters.",
+      "parameters": {
+        "angle": "optional angle slug",
+        "query": "optional free-text query",
+        "scope": "optional scope filter",
+        "severity": "optional severity filter",
+        "limit": "optional integer, default 10, max 50"
+      }
+    },
+    {
+      "name": "get_rule",
+      "description": "Fetch one consolidated rule by rule_id, including provenance and examples.",
+      "parameters": {
+        "rule_id": "required rule id"
+      }
+    },
+    {
+      "name": "list_angles",
+      "description": "List all 15 frozen angles with counts and definitions.",
+      "parameters": {}
+    },
+    {
+      "name": "get_angle_rulebook",
+      "description": "Read the markdown rulebook for one angle from shared_artifacts/rulebooks.",
+      "parameters": {
+        "angle": "required angle slug"
+      }
+    },
+    {
+      "name": "get_source_excerpt",
+      "description": "Fetch the original L0 source excerpt for one provenance atom.",
+      "parameters": {
+        "atom_id": "required atom id"
+      }
+    }
+  ]
+}

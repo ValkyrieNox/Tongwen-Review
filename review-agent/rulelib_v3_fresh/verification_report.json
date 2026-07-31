@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "issues": [],
+  "l0_atom_count": 2883,
+  "l1_atom_count": 2883,
+  "l1_meta_atom_count": 12,
+  "l2_rule_count": 1639,
+  "l2_rules_by_angle": {
+    "abstraction_and_api_ownership": 128,
+    "automation_and_tactic_choice": 68,
+    "bridges_and_api_completeness": 38,
+    "definitions_and_constructive_design": 41,
+    "documentation_and_exposition": 82,
+    "formatting_and_readability": 23,
+    "instances_and_typeclass_design": 117,
+    "module_structure_and_imports": 63,
+    "naming_and_identifiers": 158,
+    "notation_and_namespace_surface": 118,
+    "proof_structure_and_helper_lemmas": 206,
+    "review_process_and_compatibility": 283,
+    "rewriting_and_normal_forms": 114,
+    "statement_shape_and_generality": 150,
+    "tooling_search_and_diagnostics": 50
+  },
+  "reviewer_pack_rule_count": 1639,
+  "modifier_pack_rule_count": 1639,
+  "sqlite_rule_count": 1639,
+  "sqlite_atom_count": 2883,
+  "sqlite_angle_count": 15
+}

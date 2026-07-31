@@ -1,0 +1,13 @@
+[project]
+name = "mathlib-reviewer-mcp"
+version = "0.1.0"
+description = "MCP wrapper around the mathlib reviewer agent"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.0",
+  "pydantic>=2.0",
+  "uvicorn>=0.30",
+]
+
+[project.scripts]
+mathlib-reviewer-mcp = "reviewer_mcp_server.server:main"

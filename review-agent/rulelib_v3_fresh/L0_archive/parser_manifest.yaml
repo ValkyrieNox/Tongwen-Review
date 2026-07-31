@@ -1,0 +1,195 @@
+ingestion_version: l0_parser_v1
+source_root: source-families
+included_source_file_count: 42
+source_families:
+  - agent_b_prompt.core
+  - mathlib_conventions
+  - mathlib_guide
+  - mathlib_official_style
+  - mathlib_style
+  - mathlib_taste
+  - mathlib_taste_loop_abstract
+parser_spec:
+  markdown:
+    - A heading plus the narrative blocks that immediately follow it form one atom until the next heading or explicit bullet/numbered item.
+    - Each explicit bullet or numbered item forms its own atom; nested bullets and fenced code under that item stay attached to the parent item.
+    - "For mathlib-style.md and mathlib-official-style.md only, contiguous short bullets under the same heading are merged into one markdown_bullet_group atom when each bullet stays below the frozen token threshold."
+    - Standalone prose outside headings is preserved as a prose atom.
+  json:
+    - Each top-level JSON array element is one atom.
+    - The atom keeps the exact source substring for that record.
+  checklist:
+    - Checkbox-style bullets would be emitted as checklist_bullet atoms.
+    - This dataset currently uses ordinary bullets more often than checkbox bullets.
+  exclusions:
+    - "mathlib-taste/INDEX.md and mathlib-taste/PROJECT.md are metadata manifests, not normative source files."
+    - "mathlib-taste/eval/, mathlib-taste/show/, and __pycache__ artifacts are excluded because the frozen scheme says the family/file list should follow the parser manifest rather than incidental byproducts."
+source_files:
+  - source_family: mathlib_official_style
+    source_path: mathlib-official-style.md
+    parser: markdown
+    reason: Official style guideline source text.
+  - source_family: mathlib_style
+    source_path: mathlib-style.md
+    parser: markdown
+    reason: Condensed mathlib style guide.
+  - source_family: mathlib_conventions
+    source_path: mathlib-conventions.json
+    parser: json
+    reason: Convention records curated as JSON objects.
+  - source_family: mathlib_guide
+    source_path: mathlib-guide.md
+    parser: markdown
+    reason: Search and import workflow guidance.
+  - source_family: agent_b_prompt.core
+    source_path: agent_b_prompt.core.txt
+    parser: markdown
+    reason: Reviewer prompt and checklist text.
+  - source_family: mathlib_taste_loop_abstract
+    source_path: mathlib_taste_loop_abstract.json
+    parser: json
+    reason: Abstracted taste-loop rules stored as JSON records.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/SKILL.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/01-naming/identifiers.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/01-naming/imports.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/01-naming/lemmas.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/02-proofs/calc-blocks.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/02-proofs/constructors.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/02-proofs/tactic-selection.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/02-proofs/use-for-iffs.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/03-generalization/constructive-definitions.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/03-generalization/hypothesis-minimization.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/03-generalization/type-classes.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/computability.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/defeq-abuse.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/instance-style.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/namespaces.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/notation-vs-definition.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/04-api-design/struct-transition.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/05-documentation/docstrings.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/05-documentation/line-breaking.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/05-documentation/long-proofs.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/05-documentation/setoptions.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/05-documentation/standards.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/06-deprecation-and-notes/meta-code.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/06-deprecation-and-notes/porting-notes.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/06-deprecation-and-notes/rapid-rename.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/07-common-patterns/dual-involutive.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/07-common-patterns/instance-composition.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/07-common-patterns/measurable-set-of.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/07-common-patterns/ofnat-lemmas.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/07-common-patterns/reuse-core-apis.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/08-pr-process/review-hygiene.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/09-official/OFFICIAL_SKILL.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/09-official/code-style.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/09-official/commit-conventions.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/09-official/documentation-style.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.
+  - source_family: mathlib_taste
+    source_path: mathlib-taste/09-official/naming-conventions.md
+    parser: markdown
+    reason: Curated mathlib-taste source file. Metadata-only INDEX/PROJECT and eval/show artifacts are intentionally excluded.

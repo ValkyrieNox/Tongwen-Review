@@ -1,0 +1,299 @@
+{
+  "atom_count": 2883,
+  "sources": [
+    {
+      "source_family": "mathlib_official_style",
+      "source_path": "mathlib-official-style.md",
+      "parser": "markdown",
+      "atom_count": 36,
+      "output_path": "L0_archive/per_source/mathlib_official_style/mathlib-official-style.jsonl"
+    },
+    {
+      "source_family": "mathlib_style",
+      "source_path": "mathlib-style.md",
+      "parser": "markdown",
+      "atom_count": 21,
+      "output_path": "L0_archive/per_source/mathlib_style/mathlib-style.jsonl"
+    },
+    {
+      "source_family": "mathlib_conventions",
+      "source_path": "mathlib-conventions.json",
+      "parser": "json",
+      "atom_count": 792,
+      "output_path": "L0_archive/per_source/mathlib_conventions/mathlib-conventions.jsonl"
+    },
+    {
+      "source_family": "mathlib_guide",
+      "source_path": "mathlib-guide.md",
+      "parser": "markdown",
+      "atom_count": 32,
+      "output_path": "L0_archive/per_source/mathlib_guide/mathlib-guide.jsonl"
+    },
+    {
+      "source_family": "agent_b_prompt.core",
+      "source_path": "agent_b_prompt.core.txt",
+      "parser": "markdown",
+      "atom_count": 85,
+      "output_path": "L0_archive/per_source/agent_b_prompt.core/agent_b_prompt.core.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste_loop_abstract",
+      "source_path": "mathlib_taste_loop_abstract.json",
+      "parser": "json",
+      "atom_count": 80,
+      "output_path": "L0_archive/per_source/mathlib_taste_loop_abstract/mathlib_taste_loop_abstract.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/SKILL.md",
+      "parser": "markdown",
+      "atom_count": 28,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/SKILL.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/01-naming/identifiers.md",
+      "parser": "markdown",
+      "atom_count": 85,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/01-naming/identifiers.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/01-naming/imports.md",
+      "parser": "markdown",
+      "atom_count": 33,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/01-naming/imports.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/01-naming/lemmas.md",
+      "parser": "markdown",
+      "atom_count": 196,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/01-naming/lemmas.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/02-proofs/calc-blocks.md",
+      "parser": "markdown",
+      "atom_count": 30,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/02-proofs/calc-blocks.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/02-proofs/constructors.md",
+      "parser": "markdown",
+      "atom_count": 54,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/02-proofs/constructors.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/02-proofs/tactic-selection.md",
+      "parser": "markdown",
+      "atom_count": 309,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/02-proofs/tactic-selection.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/02-proofs/use-for-iffs.md",
+      "parser": "markdown",
+      "atom_count": 8,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/02-proofs/use-for-iffs.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/03-generalization/constructive-definitions.md",
+      "parser": "markdown",
+      "atom_count": 12,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/03-generalization/constructive-definitions.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/03-generalization/hypothesis-minimization.md",
+      "parser": "markdown",
+      "atom_count": 34,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/03-generalization/hypothesis-minimization.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/03-generalization/type-classes.md",
+      "parser": "markdown",
+      "atom_count": 59,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/03-generalization/type-classes.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/computability.md",
+      "parser": "markdown",
+      "atom_count": 15,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/computability.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/defeq-abuse.md",
+      "parser": "markdown",
+      "atom_count": 5,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/defeq-abuse.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/instance-style.md",
+      "parser": "markdown",
+      "atom_count": 8,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/instance-style.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/namespaces.md",
+      "parser": "markdown",
+      "atom_count": 102,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/namespaces.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/notation-vs-definition.md",
+      "parser": "markdown",
+      "atom_count": 35,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/notation-vs-definition.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/04-api-design/struct-transition.md",
+      "parser": "markdown",
+      "atom_count": 12,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/04-api-design/struct-transition.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/05-documentation/docstrings.md",
+      "parser": "markdown",
+      "atom_count": 15,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/05-documentation/docstrings.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/05-documentation/line-breaking.md",
+      "parser": "markdown",
+      "atom_count": 14,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/05-documentation/line-breaking.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/05-documentation/long-proofs.md",
+      "parser": "markdown",
+      "atom_count": 20,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/05-documentation/long-proofs.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/05-documentation/setoptions.md",
+      "parser": "markdown",
+      "atom_count": 30,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/05-documentation/setoptions.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/05-documentation/standards.md",
+      "parser": "markdown",
+      "atom_count": 17,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/05-documentation/standards.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/06-deprecation-and-notes/meta-code.md",
+      "parser": "markdown",
+      "atom_count": 48,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/06-deprecation-and-notes/meta-code.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/06-deprecation-and-notes/porting-notes.md",
+      "parser": "markdown",
+      "atom_count": 48,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/06-deprecation-and-notes/porting-notes.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/06-deprecation-and-notes/rapid-rename.md",
+      "parser": "markdown",
+      "atom_count": 15,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/06-deprecation-and-notes/rapid-rename.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/07-common-patterns/dual-involutive.md",
+      "parser": "markdown",
+      "atom_count": 3,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/07-common-patterns/dual-involutive.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/07-common-patterns/instance-composition.md",
+      "parser": "markdown",
+      "atom_count": 37,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/07-common-patterns/instance-composition.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/07-common-patterns/measurable-set-of.md",
+      "parser": "markdown",
+      "atom_count": 1,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/07-common-patterns/measurable-set-of.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/07-common-patterns/ofnat-lemmas.md",
+      "parser": "markdown",
+      "atom_count": 3,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/07-common-patterns/ofnat-lemmas.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/07-common-patterns/reuse-core-apis.md",
+      "parser": "markdown",
+      "atom_count": 86,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/07-common-patterns/reuse-core-apis.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/08-pr-process/review-hygiene.md",
+      "parser": "markdown",
+      "atom_count": 334,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/08-pr-process/review-hygiene.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/09-official/OFFICIAL_SKILL.md",
+      "parser": "markdown",
+      "atom_count": 21,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/09-official/OFFICIAL_SKILL.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/09-official/code-style.md",
+      "parser": "markdown",
+      "atom_count": 37,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/09-official/code-style.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/09-official/commit-conventions.md",
+      "parser": "markdown",
+      "atom_count": 19,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/09-official/commit-conventions.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/09-official/documentation-style.md",
+      "parser": "markdown",
+      "atom_count": 36,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/09-official/documentation-style.jsonl"
+    },
+    {
+      "source_family": "mathlib_taste",
+      "source_path": "mathlib-taste/09-official/naming-conventions.md",
+      "parser": "markdown",
+      "atom_count": 28,
+      "output_path": "L0_archive/per_source/mathlib_taste/mathlib-taste/09-official/naming-conventions.jsonl"
+    }
+  ]
+}

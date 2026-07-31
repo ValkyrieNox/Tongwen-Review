@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+.codex/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs and generated evaluation corpora
+*.log
+review-agent/rulelib_v3_fresh/progress/
+review-agent/rulelib_v3_fresh/evaluation/cases*/
+review-agent/rulelib_v3_fresh/evaluation/reports*/
+review-agent/rulelib_v3_fresh/evaluation/round*_expert_handoff/
+review-agent/rulelib_v3_fresh/evaluation/*probe*

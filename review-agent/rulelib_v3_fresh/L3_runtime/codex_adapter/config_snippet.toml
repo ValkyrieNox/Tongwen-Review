@@ -1,0 +1,3 @@
+[mcp_servers.mathlib_rules]
+command = "python3"
+args = ["/absolute/path/to/Tongwen-review/review-agent/rulelib_v3_fresh/L3_runtime/mcp_server/server.py"]

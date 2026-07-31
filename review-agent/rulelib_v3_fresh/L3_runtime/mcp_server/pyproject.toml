@@ -1,0 +1,9 @@
+[project]
+name = "mathlib-review-mcp"
+version = "0.1.0"
+description = "Frozen MCP runtime for mathlib review rules"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.0", "exceptiongroup>=1.0; python_version < \"3.11\""]
+
+[tool.setuptools]
+py-modules = []
