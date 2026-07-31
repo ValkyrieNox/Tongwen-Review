@@ -14,6 +14,27 @@
 
 迭代规则实验得到的当前高层 skill 文档，共 80 条 governing rules，分为 10 个类别。它由完整 master rule corpus 和聚类结果继续抽象而来；本仓库只保留最终文档，不包含训练循环、中间轮次、缓存或模型输出。
 
+### `reference-materials/`
+
+与 review 规则直接相关、但不属于 `rulelib_v3_fresh` 冻结输入面的背景材料。这些文件用于理解工作流和来源，不参与当前 1,639 条运行时规则的构建。
+
+`reference-materials/lean4-skills/` 包含：
+
+| 文件 | 内容 |
+|---|---|
+| `SKILL.md` | Lean 4 skill 的能力、工作流、质量门槛和参考资料入口 |
+| `review-command.md` | `/lean4:review` 的范围、检查项、输出结构和外部 review 接口 |
+| `review-hook-schema.md` | review hook 的 JSON 输入输出约定 |
+| `proof-refactoring.md` | proof refactoring、现有 API 复用和辅助引理整理参考 |
+
+`reference-materials/mathlib-conventions/` 包含：
+
+| 文件 | 内容 |
+|---|---|
+| `README.md` | 792 条 conventions 的来源、提取方法和统计说明 |
+| `conventions.md` | `conventions.json` 的人类可读规则版本 |
+| `comparison-with-botbaki.md` | conventions 与 BotBaki review 规则的对照 |
+
 ### `review-agent/source-families/`
 
 `rulelib_v3_fresh` 的冻结输入，共 7 个 source families、42 个输入文件：
@@ -53,5 +74,7 @@
 | `rules/iterative-skill/SKILL.md` | `mathlib-taste-loop/skills/SKILL_abstract.md` | 当前最终高层文档的原样副本 |
 | `review-agent/source-families/` | `mathlib-review-agent/source-families` 及其对应原始目录 | 42 个冻结输入；与对应原始文件内容一致 |
 | `review-agent/rulelib_v3_fresh/` | `mathlib-review-agent/rulelib_v3_fresh` | 去除本机缓存、批量评测语料和生成报告后的可移植发行目录 |
+| `reference-materials/lean4-skills/` | `lean4-skills` | 与 review 直接相关的 skill、command 和参考文档原样副本 |
+| `reference-materials/mathlib-conventions/` | `mathlib-conventions` | 方法说明、人类可读规则和对照报告原样副本 |
 
 `mathlib_conventions` 对应 [Vilin97/mathlib-conventions](https://github.com/Vilin97/mathlib-conventions) 的 `conventions.json`；`mathlib_style` 与 `mathlib_guide` 来自 [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills) 的参考文档；官方 style 内容对应 [mathlib4](https://github.com/leanprover-community/mathlib4) 的贡献规范。其余 source families 是本仓库所列早期规则、迭代规则和 reviewer prompt 的冻结版本。
